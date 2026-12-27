@@ -3,6 +3,12 @@
 Stage: plan
 Scene type:
 
+## Production desk
+
+| Cut | Owner | Source range | Design and prompt versions | Entry and exit | Audio cue | Dependencies and next decision | Quote and actual spend |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
 ## Plan
 
 **The one moment this scene exists for**

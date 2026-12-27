@@ -5,6 +5,39 @@ An anime production house you direct from Claude Code or Codex. Specialists hand
 You make the creative choices. Nothing is bought, and no rule is added, without your yes.
 
 <!-- chart: python tools/studio.py sync -->
+## The studio
+
+One orchestrator handles film direction and the production desk. The six owners carry decisions between shots. Reviewers report independently to the director.
+
+```mermaid
+flowchart TD
+  director(["Director"]) --> parent["Orchestrator"]
+  parent --> film["Film direction"] & desk["Production desk"]
+  film --> d0["Development<br/>· Story editor ·"]
+  film --> d1["Direction<br/>and storyboarding<br/>· Shot director ·"]
+  film --> d2["Art<br/>and design<br/>· Layout director ·"]
+  desk --> d3["Prompts<br/>and animation<br/>· Motion director ·"]
+  desk --> d4["Editing<br/>and finishing<br/>· Picture editor ·"]
+  desk --> d5["Sound<br/>· Sound director ·"]
+  classDef head fill:#f6d58a,stroke:#8a5a00,color:#2b1c00
+  classDef job fill:#cfe3d4,stroke:#2f6b45,color:#10281a
+  class director head
+  class film,desk job
+```
+
+| Department | Owner | Other contributors | Delivers |
+|---|---|---|---|
+| Development | Story editor | Reference researcher, Screenwriter, Dialogue editor | Premises, evidence, dialogue and complete story map |
+| Direction and storyboarding | Shot director | Action director, Comedy director, Slice of life director, Dialogue director | Connected boards and the performance across cuts |
+| Art and design | Layout director | Space director | Character, prop, palette, location and blocking sheets |
+| Prompts and animation | Motion director | — | Still and motion packages with exact reference order |
+| Editing and finishing | Picture editor | — | Timeline, composites, subtitles and master playback |
+| Sound | Sound director | Music director, Sound designer | Voice plan, music, effects and final listening pass |
+
+**Independent checks** · Script doctor · Pacing editor · Style reviewer · Production supervisor · Mix checker
+
+Call the specialists needed for the decision. Each scene has one performance lead. The shot director owns continuity across the sequence. See [handoffs](docs/departments.md).
+
 ## How a scene moves
 
 ```mermaid
@@ -45,65 +78,18 @@ flowchart TD
   class log,s_lessons,rules,shelf learn
 ```
 
-| Stage | Who works, in order | Must pass | You |
-|---|---|---|---|
-| **Idea** | Reference researcher | Your choice | Choose the idea. |
-| **Plan** | Scene's lead, then music director and sound designer, then sound director | Your choice | Choose the moment, the angles to try and the feeling of the music. |
-| **Script** | Screenwriter, then script doctor, then story editor and dialogue editor and scene's lead, then pacing editor | script doctor (READY), pacing editor (READY) | Approve the script. |
-| **Shots** | Reference researcher, then space director, then shot director and music director, then layout director and scene's lead and pacing editor | pacing editor (READY) | Pick references and camera angles, and approve the shot list. |
-| **Pictures** | Style reviewer and production supervisor | style reviewer (PASS), production supervisor (PASS) | Choose the pictures. Approve any paid API use. |
-| **Animatic** | Picture editor and sound director and music director, then scene's lead and pacing editor | pacing editor (READY) | Approve the timing and the music idea. |
-| **Motion** | Motion director, then style reviewer and production supervisor | style reviewer (PASS), production supervisor (PASS) | Approve the exact paid run. |
-| **Takes** | Style reviewer and production supervisor, then picture editor | style reviewer (PASS), production supervisor (PASS) | Keep, recut or redo. Say when one is a benchmark. |
-| **Cut** | Picture editor and dialogue editor, then music director and sound designer, then sound director, then scene's lead and pacing editor and mix checker | pacing editor (READY), mix checker (PASS) | Approve the scene, with your own ears. |
-| **Lessons** | Production supervisor | Your choice | Pick between blind pairs. Only you make a rule. |
-
-The orchestrator calls two to four specialists for a decision, never the whole list.
-
-## The team
-
-Rounded boxes lead, six-sided boxes check, square boxes make.
-
-```mermaid
-flowchart LR
-  boss["Orchestrator"]
-  subgraph story_d["Story"]
-    reference_researcher["Reference researcher"]
-    screenwriter["Screenwriter"]
-    script_doctor{{"Script doctor"}}
-    story_editor["Story editor"]
-    dialogue_editor["Dialogue editor"]
-  end
-  boss --> story_d
-  subgraph scene_d["Scene directors"]
-    action_director(["Action director"])
-    comedy_director(["Comedy director"])
-    slice_of_life_director(["Slice of life director"])
-    dialogue_director(["Dialogue director"])
-  end
-  boss --> scene_d
-  subgraph shots_d["Shots and time"]
-    pacing_editor{{"Pacing editor"}}
-    shot_director["Shot director"]
-    space_director["Space director"]
-    layout_director["Layout director"]
-  end
-  boss --> shots_d
-  subgraph pictures_d["Pictures and motion"]
-    style_reviewer{{"Style reviewer"}}
-    motion_director["Motion director"]
-    picture_editor["Picture editor"]
-    production_supervisor{{"Production supervisor"}}
-  end
-  boss --> pictures_d
-  subgraph sound_d["Sound"]
-    sound_director(["Sound director"])
-    music_director["Music director"]
-    sound_designer["Sound designer"]
-    mix_checker{{"Mix checker"}}
-  end
-  boss --> sound_d
-```
+| Stage | Owner | Who works, in order | Must pass | You |
+|---|---|---|---|---|
+| **Idea** | Story editor | Reference researcher, then screenwriter, then story editor | Your choice | Choose the idea. |
+| **Plan** | Shot director | Scene's lead, then music director and sound designer, then sound director | Your choice | Choose the moment, the angles to try and the feeling of the music. |
+| **Script** | Story editor | Screenwriter, then script doctor, then story editor and dialogue editor and scene's lead, then pacing editor | script doctor (READY), pacing editor (READY) | Approve the script. |
+| **Shots** | Shot director | Reference researcher, then space director, then shot director and music director, then layout director and scene's lead and pacing editor | pacing editor (READY) | Pick references and camera angles, and approve the shot list. |
+| **Pictures** | Motion director | Layout director, then motion director, then style reviewer and production supervisor | style reviewer (PASS), production supervisor (PASS) | Choose the pictures. Approve any paid API use. |
+| **Animatic** | Picture editor | Picture editor and sound director and music director, then scene's lead and pacing editor | pacing editor (READY) | Approve the timing and the music idea. |
+| **Motion** | Motion director | Motion director, then style reviewer and production supervisor | style reviewer (PASS), production supervisor (PASS) | Approve the exact paid run. |
+| **Takes** | Picture editor | Style reviewer and production supervisor, then picture editor | style reviewer (PASS), production supervisor (PASS) | Keep, recut or redo. Say when one is a benchmark. |
+| **Cut** | Picture editor | Picture editor and dialogue editor, then music director and sound designer, then sound director, then scene's lead and pacing editor and mix checker | pacing editor (READY), mix checker (PASS) | Approve the scene, with your own ears. |
+| **Lessons** | Orchestrator | Production supervisor | Your choice | Pick between blind pairs. Only you make a rule. |
 <!-- end chart -->
 
 ## New here: your first film
@@ -130,7 +116,7 @@ flowchart LR
 
    > I want a two-minute film about a girl who finds out her little brother has been lying to protect her.
 
-5. **Make one short scene all the way through** before planning the rest. You will learn more from one finished scene than from ten plans.
+5. **Plan the whole story before buying motion.** Use one short scene to test the approach against the ending.
 
 | You decide | When |
 |---|---|

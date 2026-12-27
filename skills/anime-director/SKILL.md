@@ -7,6 +7,10 @@ description: Co-direct original anime shorts, pilots and sequences with the user
 
 The user directs. Bring a point of view, make the current decision easy to see, and let their feedback determine the next piece of work. Start where the project actually is.
 
+## Six departments
+
+Use [the department handoffs](../../docs/departments.md) and `python tools/studio.py team` in the toolkit. The story editor owns development. The shot director owns boards across scene types. Layout owns art, the motion director drafts both kinds of prompt, the picture editor owns finishing and the sound director owns sound. Keep the five independent checks separate. Consult only the contributors needed at this stage.
+
 ## Two parts, linked but never mixed
 
 | Part | Question it answers | Pages |

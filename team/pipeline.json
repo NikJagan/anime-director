@@ -3,15 +3,22 @@
  "stages": [
   {
    "name": "idea",
-   "goal": "One sentence for what changes, and the final image.",
+   "goal": "Define the central choice, consequence and final image. Distinguish new premises from new ways to tell one story.",
    "waves": [
     [
      "reference-researcher"
+    ],
+    [
+     "screenwriter"
+    ],
+    [
+     "story-editor"
     ]
    ],
    "deliverable": "templates/scene.md, Decision and scope",
    "gate": {},
-   "director": "Choose the idea."
+   "director": "Choose the idea.",
+   "owner": "story-editor"
   },
   {
    "name": "plan",
@@ -30,7 +37,8 @@
    ],
    "deliverable": "templates/scene.md, Plan, and a first templates/cues.csv, and a scene record from templates/scene-record.json",
    "gate": {},
-   "director": "Choose the moment, the angles to try and the feeling of the music."
+   "director": "Choose the moment, the angles to try and the feeling of the music.",
+   "owner": "shot-director"
   },
   {
    "name": "script",
@@ -57,7 +65,8 @@
     "pacing-editor": "READY"
    },
    "director": "Approve the script.",
-   "whole_film": "Trace each setup, escalation and payoff, voice and viewer feeling. Check every scene with story.py review --stage script --version ID before approval."
+   "whole_film": "Trace each setup, escalation and payoff, voice and viewer feeling. Check every scene with story.py review --stage script --version ID before approval.",
+   "owner": "story-editor"
   },
   {
    "name": "shots",
@@ -84,23 +93,31 @@
     "pacing-editor": "READY"
    },
    "director": "Pick references and camera angles, and approve the shot list.",
-   "whole_film": "Protect the listener, cue and gesture that change what the audience knows. Flag missing setup across scenes."
+   "whole_film": "Protect the listener, cue and gesture that change what the audience knows. Flag missing setup across scenes.",
+   "owner": "shot-director"
   },
   {
    "name": "pictures",
    "goal": "Approved boards in the film's own drawing style.",
    "waves": [
     [
+     "layout-director"
+    ],
+    [
+     "motion-director"
+    ],
+    [
      "style-reviewer",
      "production-supervisor"
     ]
    ],
-   "deliverable": "One package per picture, made with tools/make_image.py",
+   "deliverable": "Design packet or approved version, still prompt, ordered references and settings. Review exact inputs and again on the actual picture.",
    "gate": {
     "style-reviewer": "PASS",
     "production-supervisor": "PASS"
    },
-   "director": "Choose the pictures. Approve any paid API use."
+   "director": "Choose the pictures. Approve any paid API use.",
+   "owner": "motion-director"
   },
   {
    "name": "animatic",
@@ -121,7 +138,8 @@
     "pacing-editor": "READY"
    },
    "director": "Approve the timing and the music idea.",
-   "whole_film": "Play the joins with sound. Check the audience can notice the clue, feel the turn and read its aftermath."
+   "whole_film": "Play the joins with sound. Check the audience can notice the clue, feel the turn and read its aftermath.",
+   "owner": "picture-editor"
   },
   {
    "name": "motion",
@@ -141,7 +159,8 @@
     "style-reviewer": "PASS",
     "production-supervisor": "PASS"
    },
-   "director": "Approve the exact paid run."
+   "director": "Approve the exact paid run.",
+   "owner": "motion-director"
   },
   {
    "name": "takes",
@@ -160,7 +179,8 @@
     "style-reviewer": "PASS",
     "production-supervisor": "PASS"
    },
-   "director": "Keep, recut or redo. Say when one is a benchmark."
+   "director": "Keep, recut or redo. Say when one is a benchmark.",
+   "owner": "picture-editor"
   },
   {
    "name": "cut",
@@ -183,13 +203,14 @@
      "mix-checker"
     ]
    ],
-   "deliverable": "Review cut and change list, and an up-to-date story board page",
+   "deliverable": "Playback-checked master, sound and subtitle versions, change list and current story map.",
    "gate": {
     "pacing-editor": "READY",
     "mix-checker": "PASS"
    },
    "director": "Approve the scene, with your own ears.",
-   "whole_film": "Watch the assembly from the opening. Recheck the distant consequences. Run story.py review --stage cut --version ID before sign-off."
+   "whole_film": "Watch the assembly from the opening. Recheck the distant consequences. Run story.py review --stage cut --version ID before sign-off.",
+   "owner": "picture-editor"
   },
   {
    "name": "lessons",
@@ -201,7 +222,8 @@
    ],
    "deliverable": "At most three proposed changes from tools/learn.py review",
    "gate": {},
-   "director": "Pick between blind pairs. Only you make a rule."
+   "director": "Pick between blind pairs. Only you make a rule.",
+   "owner": "orchestrator"
   }
  ]
 }

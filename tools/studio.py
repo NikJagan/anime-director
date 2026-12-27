@@ -9,6 +9,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 TEAM = json.loads((ROOT / "team/roles.json").read_text(encoding="utf-8"))
+OWNERSHIP = TEAM["ownership"]
 ROLES, ROUTES = TEAM["roles"], TEAM["routes"]
 DEPARTMENTS, KINDS = TEAM["departments"], TEAM["kinds"]
 SCENES = json.loads((ROOT / "team/scenes.json").read_text(encoding="utf-8"))["scenes"]
@@ -19,7 +20,7 @@ PIPELINE = json.loads((ROOT / "team/pipeline.json").read_text(encoding="utf-8"))
 SKILLS = {
     "anime-director": ("Direct an original anime production, route specialists and check scripts, boards, shots or edits.",
         "From the toolkit root, read AGENTS.md and skills/anime-director/SKILL.md. "
-        "Read team/pipeline.json for the order of work and team/roles.json for assignments. "
+        "Read docs/departments.md, team/pipeline.json for the order of work and team/roles.json for assignments. "
         "Read the active film's own direction. "
         "Apply the relevant stage to the requested work. Keep film files out of this checkout."),
     "humanizer": ("Rewrite AI-sounding text so it reads like a person wrote it. Use on scripts, dialogue, subtitles and prose.",
@@ -40,7 +41,13 @@ def plan(tags):
 
 def instruct(slug):
     role = ROLES[slug]
-    return "\n\n".join((TEAM["common"], KINDS[role["kind"]], role["brief"]))
+    key = role["department"]
+    job = OWNERSHIP[key]
+    assignment = ("Independent reviewer. Report directly to the orchestrator. Do not make the work you check."
+                  if role["kind"] == "reviewer" else
+                  f"{DEPARTMENTS[key]} · {job['delivery']}. Department owner is anime-{job['owner']}. "
+                  "Return your contribution to the orchestrator.")
+    return "\n\n".join((TEAM["common"], assignment, KINDS[role["kind"]], role["brief"]))
 
 
 def adapters():
@@ -93,6 +100,7 @@ def who(item, scene=None):
 
 def describe(item, scene=None):
     lines = [f"{item['name'].upper()}: {item['goal']}"]
+    lines.append("  Responsible for delivery: " + label(item["owner"]))
     if item.get("whole_film"):
         lines.append("  Whole-film review by the orchestrator: " + item["whole_film"])
     for number, wave in enumerate(who(item, scene), 1):
@@ -108,6 +116,66 @@ def describe(item, scene=None):
 
 def label(slug):
     return slug.replace("-", " ").capitalize()
+
+
+def department_team(key):
+    return [slug for slug, role in ROLES.items()
+            if role["department"] == key and role["kind"] != "reviewer"]
+
+
+def organization():
+    lines = ["Director decides. Orchestrator coordinates film direction and the production desk."]
+    for key, name in DEPARTMENTS.items():
+        job = OWNERSHIP[key]
+        lines.append(f"{name} | anime-{job['owner']} | {job['delivery']}")
+        lines.append("  " + ", ".join(department_team(key)))
+    lines.append("Independent checks | " + ", ".join(GATES))
+    return "\n".join(lines)
+
+
+def organization_chart():
+    lines = ["## The studio", "", "One orchestrator handles film direction and the production desk. "
+             "The six owners carry decisions between shots. Reviewers report independently to the director.",
+             "", "```mermaid", "flowchart TD", '  director(["Director"]) --> parent["Orchestrator"]',
+             '  parent --> film["Film direction"] & desk["Production desk"]']
+    for idx, (key, name) in enumerate(DEPARTMENTS.items()):
+        owner = label(OWNERSHIP[key]["owner"])
+        branch = "film" if key in {"development", "direction", "art"} else "desk"
+        heading = name.replace(" and ", "<br/>and ")
+        lines.append(f'  {branch} --> d{idx}["{heading}<br/>· {owner} ·"]')
+    lines.extend(["  classDef head fill:#f6d58a,stroke:#8a5a00,color:#2b1c00",
+                  "  classDef job fill:#cfe3d4,stroke:#2f6b45,color:#10281a",
+                  "  class director head", "  class film,desk job", "```", "",
+                  "| Department | Owner | Other contributors | Delivers |", "|---|---|---|---|"])
+    for key, name in DEPARTMENTS.items():
+        owner = OWNERSHIP[key]["owner"]
+        other = ", ".join(label(slug) for slug in department_team(key) if slug != owner)
+        lines.append(f"| {name} | {label(owner)} | {other or '—'} | {OWNERSHIP[key]['delivery']} |")
+    lines.extend(["", "**Independent checks** · " + " · ".join(label(slug) for slug in GATES),
+                  "", "Call the specialists needed for the decision. Each scene has one performance lead. "
+                  "The shot director owns continuity across the sequence. See [handoffs](docs/departments.md)."])
+    return "\n".join(lines)
+
+
+def verify_ownership():
+    if set(OWNERSHIP) != set(DEPARTMENTS):
+        raise ValueError("Every department needs an owner")
+    if set(GATES) != {slug for slug, role in ROLES.items() if role["kind"] == "reviewer"}:
+        raise ValueError("Reviewers must be independent")
+    for key, job in OWNERSHIP.items():
+        if job.get("owner") not in department_team(key) or not job.get("delivery", "").strip():
+            raise ValueError("Bad department owner or delivery for " + key)
+    owners = {entry["owner"] for entry in OWNERSHIP.values()} | {"orchestrator"}
+    for item in PIPELINE:
+        if item.get("owner") not in owners:
+            raise ValueError("Bad stage owner for " + item["name"])
+    for name in ("pictures", "motion"):
+        item = stage(name)
+        required = {"style-reviewer": "PASS", "production-supervisor": "PASS"}
+        if (item["owner"] != "motion-director" or item["gate"] != required
+                or not item["waves"] or set(item["waves"][-1]) != set(required)
+                or ["motion-director"] not in item["waves"][:-1]):
+            raise ValueError("Prompt drafting must precede both independent checks in " + name)
 
 
 def charts():
@@ -131,22 +199,13 @@ def charts():
              "  classDef person fill:#f6d58a,stroke:#8a5a00,color:#2b1c00", "  classDef lead fill:#cfe3d4,stroke:#2f6b45,color:#10281a",
              "  classDef learn fill:#d9dcf5,stroke:#4a51a8,color:#171a45", "  class you person",
              "  class sound," + ",".join(name.replace("-", "_") for name in SCENES) + " lead", f'  class log,{node["lessons"]},rules,shelf learn']
-    table = ["| Stage | Who works, in order | Must pass | You |", "|---|---|---|---|"]
+    table = ["| Stage | Owner | Who works, in order | Must pass | You |", "|---|---|---|---|---|"]
     for item in PIPELINE:
         work = ", then ".join(" and ".join("scene's lead" if role == LEAD else role.replace("-", " ") for role in wave) for wave in item["waves"])
         gate = ", ".join(f"{role.replace('-', ' ')} ({verdict})" for role, verdict in item["gate"].items())
-        table.append(f"| **{item['name'].capitalize()}** | {work[0].upper() + work[1:]} | {gate or 'Your choice'} | {item['director']} |")
-    house = ["flowchart LR", '  boss["Orchestrator"]']
-    for key, name in DEPARTMENTS.items():
-        house += [f'  subgraph {key}_d["{name}"]']
-        for slug, role in ROLES.items():
-            if role["department"] == key:
-                shape = {"lead": ('(["', '"])'), "reviewer": ('{{"', '"}}'), "craft": ('["', '"]')}[role["kind"]]
-                house.append(f"    {slug.replace('-', '_')}{shape[0]}{label(slug)}{shape[1]}")
-        house += ["  end", f"  boss --> {key}_d"]
-    return "\n".join(("## How a scene moves", "", "```mermaid", *flow, "```", "", *table, "",
-                      "The orchestrator calls two to four specialists for a decision, never the whole list.", "",
-                      "## The team", "", "Rounded boxes lead, six-sided boxes check, square boxes make.", "", "```mermaid", *house, "```"))
+        table.append(f"| **{item['name'].capitalize()}** | {label(item['owner'])} | {work[0].upper() + work[1:]} | {gate or 'Your choice'} | {item['director']} |")
+    return "\n".join((organization_chart(), "", "## How a scene moves", "",
+                      "```mermaid", *flow, "```", "", *table))
 
 
 def readme():
@@ -158,6 +217,7 @@ def readme():
 
 
 def verify():
+    verify_ownership()
     for slug, role in ROLES.items():
         if role["kind"] not in KINDS or role["department"] not in DEPARTMENTS or not role["description"] or len(role["brief"].split()) > 170:
             raise ValueError("Bad role " + slug)
@@ -198,7 +258,7 @@ def verify():
             item = tomllib.loads(body)
             if item["sandbox_mode"] != "read-only" or item["name"] != Path(path).stem:
                 raise ValueError("Bad reviewer " + path)
-    print(f"Checked {len(ROLES)} roles, {len(ROUTES)} routes, {len(PIPELINE)} stages, both adapter sets and skill entry points.")
+    print(f"Checked {len(DEPARTMENTS)} departments, {len(ROLES)} roles, {len(ROUTES)} routes, {len(PIPELINE)} stages, both adapter sets and skill entry points.")
 
 
 def stamp(paths):
@@ -213,6 +273,7 @@ def stamp(paths):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     command = parser.add_subparsers(dest="command", required=True)
+    command.add_parser("team", help="Show department owners, deliveries and independent reviewers")
     command.add_parser("sync", help="Rebuild toolkit adapters from team/roles.json")
     command.add_parser("check", help="Verify role routes, entry points and adapter content")
     command.add_parser("plan").add_argument("tags", nargs="+", choices=list(ROUTES))
@@ -232,6 +293,8 @@ def main():
         (ROOT / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
     elif args.command == "check":
         verify()
+    elif args.command == "team":
+        print(organization())
     elif args.command == "stage":
         print("\n\n".join(describe(item, args.scene) for item in ([stage(args.name)] if args.name else PIPELINE)))
     elif args.command == "scene":
