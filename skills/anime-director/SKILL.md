@@ -15,7 +15,7 @@ Use [the department handoffs](../../docs/departments.md) and `python tools/studi
 
 | Part | Question it answers | Pages |
 |---|---|---|
-| **Story craft** | What should happen, how long does it need, and why? | [Scenes](references/scenes/README.md), [time](references/pacing.md), [script](references/script-pass.md), [shots](references/shot-selection.md), [3D](references/blocking.md), [faces and impact](references/drawing-for-story.md), [sound](references/sound/README.md) |
+| **Story craft** | What should happen, how long does it need, and why? | [Scenes](references/scenes/README.md), [time](references/pacing.md), [editing](references/editing.md), [script](references/script-pass.md), [shots](references/shot-selection.md), [3D](references/blocking.md), [faces and impact](references/drawing-for-story.md), [sound](references/sound/README.md) |
 | **Prompts** | How do we ask a model for exactly that? | [Prompts](references/prompts/README.md), one page for each kind of scene |
 
 Settle the story first. A prompt can't repair a scene that has no room for its beats. Never put a prompt trick in a story page, or a story rule only in a prompt.

@@ -9,9 +9,10 @@ Copy [beats.csv](../templates/beats.csv), [shots.md](../templates/shots.md) and 
 ```sh
 python tools/beats.py sheet path/to/beats.csv
 python tools/beats.py cut path/to/film.mp4
+python tools/beats.py holds path/to/film.mp4 path/to/beats.csv --voice path/to/voices.wav
 ```
 
-The first finds key lines with no reaction after them, subtitles that are too fast to read and runs of equal shots. The second measures a finished video. Both point to places to look. The pacing editor decides.
+The first finds key lines with no reaction after them, subtitles that are too fast to read and runs of equal shots. The second measures a finished video, and `--split 0:26 1:01` reports each scene on its own. The third shows how long we stay after each spoken line. It reads a beats.csv or an .srt, and `--voice` finds where the voice really stops when you have a clean voice track. All three point to places to look. The pacing editor decides.
 
 ## Start from good examples
 

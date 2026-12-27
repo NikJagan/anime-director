@@ -48,4 +48,6 @@ Play it with voices only first. If it needs a sting to be funny, fix the picture
 
 Make the odd face as its own still and cut to it. Asking a video model to morph gives you a different person.
 
+**Still a test:** should the painted room stay behind a big face? In the stills we have from one series, a joke between two people keeps the room, and only a daydream loses it. Make both and let the director choose.
+
 **Usual mistakes:** everyone clowning, explaining the joke, holding a face because the drawing is nice, joking straight after an injury.

@@ -24,9 +24,16 @@ python tools/cut_trial.py prepare FILM BASE_ID ALT_ID --change "One extra step" 
 python tools/cut_trial.py record FILM TRIAL reviewer A --why "Their exact independent reason"
 python tools/cut_trial.py record FILM TRIAL director B --why "Director's exact feedback"
 python tools/cut_trial.py report FILM TRIAL
+python tools/cut_trial.py score FILM
 ```
 
 Replace the examples, including A and B, with real choices. Either may choose same. Give only the Watch folder to each viewer. Keep the key, notes, timing measurements and other votes away from them. This is local label blinding, not access control. Each vote is write-once. The report waits for both. If the director has not replied, leave that slot empty. The report cannot approve a take, create a lesson, change a live skill or authorize spending.
+
+## Teach the reviewer from real choices
+
+A description of somebody's taste is a weak guide. Their actual picks, with their reasons, are a better one. Before a new trial, run `score` and give its list to the reviewer as past choices. Never include the open trial. Where the reviewer missed, ask what they looked at and what the director saw instead. Keep the answer as a guess.
+
+`score` counts finished trials only and never shows an open vote. Under ten trials it proves nothing. Even a good score only helps to sort drafts. The director still picks.
 
 ## Improve the work method
 

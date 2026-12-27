@@ -18,7 +18,10 @@ Every script and every changed line goes through this pass before anyone draws a
 | What does the speaker want from the listener right now? | To inform the audience | Give the speaker a want, or cut |
 | Can the audience already see this? | "You're hurt!" over a visible wound | Let the listener act |
 | Who says this? Cover the names. | Any character could have said it | Use this person's habit, rank, age or nerve |
-| Does the reply answer the words or the person? | Neat question, neat answer, repeated | Dodge, interrupt, change the subject, stay quiet |
+| Does the reply answer the words or the person? | Neat question, neat answer, repeated | Dodge, interrupt, change the subject, stay quiet. In ten lines, let about two fail to answer |
+| Does the reply repeat an idea from the line before? | "The bus is late." "Yes, it's always so late." | Bring something new, or cut it |
+| Is the line longer than one breath? | Over about 20 words | Split it, or let it be the one long line of the scene |
+| Could the body answer first? | "No, sorry, I forgot" | They pat the empty pocket |
 | Would someone say this to a person they have known for years? | Names and shared history explained aloud | Cut to the part they would argue about |
 | Is the joke meant sincerely by the person saying it? | A quip that any character could throw in | Give the funny line to the one who is serious |
 | Does the scene need its first and last lines? | A greeting, a summary | Start later, leave earlier |
@@ -26,6 +29,19 @@ Every script and every changed line goes through this pass before anyone draws a
 | Does another line already do this job? | Two lines, one fact or feeling | Merge them |
 | Who carries this fact? | One person explains alone | Let someone's greed, fear or refusal bring it out |
 | Is the reply the right size for the joke? | A shout at a small oddity | Match them. Try silence, then one echoed word, then a sentence |
+
+## Silence, hands and objects
+
+- **Write silence as that person's line.** Name, three dots, then what the body does. Someone who reads the script can then time it and draw it.
+
+> BROTHER: …
+> *He folds the cloth again. It was already folded.*
+
+- **Fast yes, slow no.** On the timed board, write the gap before each reply. An easy answer comes almost at once. An unwelcome one often waits, starts with a breath, or both. A quick refusal is fine too. If every gap is the same, the talk is stiff.
+- **Hands have a job, and stop once.** People cook, sew or carry while they talk. Circle the one line where the hands stop.
+- **Give one object or gesture three uses:** funny, then ordinary, then heavy. Nobody explains the third. Track it on the [story board](story-board.md).
+- **Let somebody else notice the love.** A person who sees it and says nothing is stronger than a person who declares it.
+- **Mark insurance lines.** A line that is there in case the drawing fails gets the tag INSURANCE. At the boards, fix the drawing or delete the line.
 
 ## Marks of a machine-written scene
 

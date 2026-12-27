@@ -10,6 +10,7 @@ import json
 import mimetypes
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -112,6 +113,16 @@ def check_settings(folder):
     return settings
 
 
+def original(answer):
+    """The picture Codex says it made, only if it lies in Codex's own picture folder."""
+    home = (Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "generated_images").resolve()
+    for line in reversed(answer.splitlines()):
+        found = re.search(r"((?:[A-Za-z]:[\\/]|/|~).*?\.(?:png|jpe?g|webp))", line, re.I)
+        if found and (path := Path(found.group(1)).expanduser().resolve()).is_relative_to(home):
+            return path
+    return None
+
+
 def by_codex(prompt, images, settings, target):
     order = "\n".join(f"{index}. {item.name}" for index, item in enumerate(images, 1)) or "none"
     # An empty folder, so the picture run can't touch the prompt, references, reviews or approvals.
@@ -120,11 +131,17 @@ def by_codex(prompt, images, settings, target):
             "Use your built-in image generation tool exactly once. Do not draw with code, use an API key, use another "
             "provider or make a second attempt. Pass the attached pictures as references in this order:\n"
             f"{order}\n\nAim for this shape: {settings['size']}. Send the prompt between the markers word for word. Then copy "
-            f"the generated file into the current folder as {target.name}. If the image tool is unavailable, say so and stop.\n\n"
+            f"the generated file into the current folder as {target.name}. End your answer with the full path where the image tool "
+            "saved the original, on its own line. If the image tool is unavailable, say so and stop.\n\n"
             f"--- PROMPT START\n{prompt}\n--- PROMPT END", empty, images, write=True, effort="low")
-        made = Path(empty) / target.name
-        if made.is_file():
-            shutil.copyfile(made, target)
+        # On Windows the copy can belong to Codex's own sandbox user and refuse to open. The original is still ours.
+        for made in (Path(empty) / target.name, original(answer)):
+            try:
+                if made and made.is_file():
+                    shutil.copyfile(made, target)
+                    break
+            except PermissionError:
+                target.unlink(missing_ok=True)
     if not target.is_file():
         raise ValueError("Codex returned no picture. It said: " + answer)
     return {"answer": answer}
@@ -220,7 +237,7 @@ def remember(folder, target, inputs, maker, cost=None):
         print(f"Picture saved, but not logged: {error}", file=sys.stderr)
 
 
-def accept(folder, picture):
+def accept(folder, picture, maker="chatgpt"):
     folder, _, images, digest = package(folder)
     missing = cleared(folder, digest, "input")
     if missing:
@@ -229,11 +246,11 @@ def accept(folder, picture):
     picture = Path(picture)
     if picture.suffix.lower() not in PICTURES:
         raise ValueError("Save the picture as PNG, JPG or WebP.")
-    record = {"digest": digest, "backend": "chatgpt", "status": "started", "references": [item.name for item in images]}
+    record = {"digest": digest, "backend": maker, "status": "started", "references": [item.name for item in images]}
     target = new_take(folder, record).with_suffix(picture.suffix.lower())
     shutil.copyfile(picture, target)
     write(target.with_suffix(".json"), {**record, "status": "made", "ended": now(), "output": studio.stamp([target])})
-    remember(folder, target, [folder / "prompt.txt", folder / "settings.json", *images], "chatgpt")
+    remember(folder, target, [folder / "prompt.txt", folder / "settings.json", *images], maker)
     return target
 
 
@@ -304,6 +321,7 @@ def main():
     item = command.add_parser("accept", help="File a picture you made in ChatGPT")
     item.add_argument("folder")
     item.add_argument("picture")
+    item.add_argument("--made-by", default="chatgpt", choices=["chatgpt", "codex"], help="codex when you save a picture Codex made but could not hand over")
     args = parser.parse_args()
     if args.command == "status":
         status(args.folder)
@@ -316,7 +334,7 @@ def main():
     elif args.command == "make":
         print(make(args.folder, args.backend, args.expected_cost))
     else:
-        print(accept(args.folder, args.picture))
+        print(accept(args.folder, args.picture, args.made_by))
 
 
 if __name__ == "__main__":

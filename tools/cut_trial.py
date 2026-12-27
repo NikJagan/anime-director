@@ -3,6 +3,7 @@
 Use 'prepare FILM BASELINE_ID VARIANT_ID --change ... --question ...'.
 Show only the two media files and the question. After separate votes use
 'record FILM TRIAL reviewer|director A|B|same --why ...' and 'report FILM TRIAL'.
+'score FILM' shows how often reviewers matched the director, and where they missed.
 No accounts, paid calls, promotions or writes to the learning rules.
 """
 import argparse
@@ -107,10 +108,38 @@ def report(film, trial):
             f"Agreement: {winner == votes[1]['choice']}. Advisory only.")
 
 
+def score(film):
+    """How far to trust the reviewer, from finished trials only. Give it to a reviewer before a new trial."""
+    rows, waiting, broken = [], 0, []
+    for folder in sorted((learn.home(film) / "trials").glob("T*")):
+        try:
+            key = verified(folder)
+        except (ValueError, OSError):
+            broken.append(folder.name)
+            continue
+        votes = [records.read(folder / (role + ".json")) for role in ("director", "reviewer")]
+        if not all(votes):
+            waiting += 1
+            continue
+        rows.append((key, *votes))
+    matched = sum(mine["choice"] == theirs["choice"] for _, mine, theirs in rows)
+    lines = [f"Reviewer matched the director in {matched} of {len(rows)} finished trials. {waiting} still waiting."]
+    if len(rows) < 10:
+        lines.append("Too few to trust yet. The director judges every cut.")
+    if broken:
+        lines.append("Not counted, files missing or changed: " + ", ".join(broken))
+    for key, mine, theirs in rows:
+        same = mine["choice"] == theirs["choice"]
+        lines += ["", f"{'Matched' if same else 'MISSED'}: {key['question']}", f"  Director {mine['choice']}: {mine['why']}"]
+        if not same:
+            lines.append(f"  Reviewer {theirs['choice']}: {theirs['why']}")
+    return "\n".join(lines)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     actions = cli.add_subparsers(dest="action", required=True)
-    for name, fn in [("prepare", prepare), ("record", record), ("report", report)]:
+    for name, fn in [("prepare", prepare), ("record", record), ("report", report), ("score", score)]:
         p = actions.add_parser(name)
         p.set_defaults(fn=fn)
         p.add_argument("film", type=Path)
@@ -119,7 +148,7 @@ def main():
             p.add_argument("variant")
             p.add_argument("--change", required=True)
             p.add_argument("--question", required=True)
-        else:
+        elif name != "score":
             p.add_argument("trial")
             if name == "record":
                 p.add_argument("role", choices=["director", "reviewer"])

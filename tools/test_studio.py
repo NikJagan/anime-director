@@ -71,6 +71,30 @@ class BeatTests(unittest.TestCase):
         self.assertEqual(beats.similar_runs([2.6, 3.0, 2.7, 2.8, 6.0]), [(0, 3)])
         self.assertEqual(beats.similar_runs([1.0, 3.0, 2.0, 5.0]), [])
 
+    def test_holds(self):
+        lines = [[0, 2, "I was starting to like it here.", True], [3, 4, "Again?", False], [8, 9, "Yes.", False]]
+        rows = beats.measure_holds(lines, [2.5, 4.2, 7.0], 12)
+        self.assertEqual([round(row["cut"], 2) for row in rows], [0.5, 0.2, 3.0])
+        self.assertEqual([round(row["room"], 2) for row in rows], [0.5, 2.8, 3.0])
+        messages = [message for _, message in beats.check_holds(rows)]
+        self.assertEqual(len(messages), 2)
+        self.assertTrue(messages[0].startswith("KEY") and "5 frames" in messages[1])
+        # A clean voice track shows that the voice stopped before the caption did.
+        self.assertEqual(beats.measure_holds(lines, [2.5], 12, [0.05, 1.2])[0]["stop"], 1.2)
+        # A cut on the listener is fine when that shot gets time.
+        self.assertEqual(beats.check_holds(beats.measure_holds([[0, 2, "Go home.", True]], [2.0], 6)), [])
+
+    def test_captions_and_parts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "a.srt"
+            file.write_text("1\n00:01:02,500 --> 00:01:04,000\nGo on\nhome.\n\n2\n00:01:05,000 --> 00:01:06,000\nAgain?\n", encoding="utf-8")
+            self.assertEqual(beats.lines_of(file)[0], [62.5, 64.0, "Go on home.", False])
+            self.assertEqual(len(beats.lines_of(file)), 2)
+            (Path(folder) / "cuts.txt").write_text("1:02.5  the door\n\n4\n", encoding="utf-8")
+            with mock.patch.object(beats, "find_cuts", return_value=([9.0], 80.0)):
+                self.assertEqual(beats.cuts_of("film.mp4", listed=Path(folder) / "cuts.txt"), ([4.0, 62.5], 80.0))
+        self.assertEqual(beats.by_part([(0, 2), (2, 4), (6, 1)], [6], 7), [(0.0, 6, 2, 3.0, 3.0, 4), (6, 7, 1, 1.0, 1, 1)])
+
     def test_next_line_cuts_in(self):
         rows = [row(0, 2, "1", "line", key=True, text="I lied"), row(1.6, 3, "1", "line", text="What?"), row(3, 4, "1", "reaction")]
         self.assertTrue(any("before the next line" in text for _, text in beats.check_sheet(rows)))
@@ -132,6 +156,33 @@ class PictureTests(unittest.TestCase):
             target = make_image.make(self.folder, "codex")
         self.assertEqual(run.call_count, 1)
         self.assertEqual(json.loads(target.with_suffix(".json").read_text(encoding="utf-8"))["status"], "made")
+
+    def test_locked_copy_falls_back_to_the_original(self):
+        """On Windows the copy can belong to another user. One request must still end in one picture."""
+        self.clear()
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        home = Path(temp.name)
+        first = home / "generated_images/run/exec-1.png"
+        first.parent.mkdir(parents=True)
+        first.write_bytes(b"original")
+        secret = home / "other.png"
+        secret.write_bytes(b"x")
+
+        def fake(prompt, folder, images, **options):
+            (Path(folder) / "take-01.png").write_bytes(b"locked")
+            return f"Done.\n{first}"
+        copy = make_image.shutil.copyfile
+
+        def locked(source, target):
+            if Path(source).name == "take-01.png":
+                raise PermissionError(13, "Permission denied")
+            return copy(source, target)
+        with mock.patch.dict(make_image.os.environ, {"CODEX_HOME": str(home)}), mock.patch.object(make_image.shutil, "copyfile", side_effect=locked), \
+                mock.patch.object(codex_cli, "run", side_effect=fake) as run:
+            target = make_image.make(self.folder, "codex")
+            self.assertIsNone(make_image.original(f"Saved at {secret}"))
+        self.assertEqual((run.call_count, target.read_bytes()), (1, b"original"))
 
     def test_picture_run_never_sees_the_reviews(self):
         self.clear()

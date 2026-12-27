@@ -49,6 +49,8 @@ The tool flags places to look. It cannot tell a good short pause from a bad one,
 | A lie or a reveal | Can the audience get there just before the character? |
 | A fast exchange | Is there one still moment before the decision or after contact? |
 
+The editor's own guide to joins, holds and music is [cutting the film together](editing.md). `python tools/beats.py holds` measures what follows each line.
+
 ## Finding time in existing footage
 
 Try these in order. Each costs less than the next.

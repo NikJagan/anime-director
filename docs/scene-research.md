@@ -99,6 +99,31 @@ Rules in the scene pages come from working directors, animators, editors and man
 | Write the pair, size the reply | Kenta Shinohara on [pairs](https://www.jump-mangasho.com/chair/image/shinsekai/shinohara_jump_no052/052_02/) and [replies](https://www.jump-mangasho.com/chair/image/shinsekai/shinohara_jump_no111/111_04/) |
 | Who controls the fight | [Gege Akutami](https://www.jump-mangasho.com/chair/image/shinsekai/akutami_jump_no055/055_02/) |
 | Marks of a machine-written scene | Ours, built from the rules above |
+| Some replies don't answer | [Ten languages](https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608): 13 to 36% of replies to yes or no questions. As a target for scripts it is our own |
+| Don't echo the last line | [Study of talk by people and language models](https://pmc.ncbi.nlm.nih.gov/articles/PMC12401190/), one study |
+| Short lines | Our count of four released animated film scripts: middle line 5 to 7 words. The limit of 20 is ours |
+| Silence as a line | Seven TV anime scripts their writers posted, such as [Shingu 12](https://note.com/seitenhyohyo/n/n2542935b05ee) and [Digimon Tamers](http://www.konaka.com/alice6/tamers/scenarios.html). 120 of 1,592 lines are silent, and 72 of those are followed by an action |
+| Fast yes, slow no | [English phone calls](https://eprints.whiterose.ac.uk/116177/1/Kendrick_and_Torreira_2015_.pdf). Late replies are more often unwelcome, but many refusals are quick |
+| One object, three uses | Our reading of [Naruto chapter 3](https://www.viz.com/shonenjump/naruto-chapter-3/chapter/3531?action=read), pages 2, 21 and 23: a carton of milk |
+
+## Editing
+
+| Rule | Where it comes from |
+|---|---|
+| Length set on boards, lines read aloud | [Keiko Onodera](https://gigazine.net/news/20201230-orphen-kimluck-keiko-onodera-interview/), [Yoichi Fujita and Kumiko Sakamoto](https://animeanime.jp/article/2016/04/12/28030.html) |
+| Stay for the look after the line, and board it | [Bob Fisher on Spider-Verse](https://www.provideocoalition.com/aotc-spiderverse/amp/), [Axel Geddes on Toy Story 4](https://www.provideocoalition.com/aotc-toy-story-4/) |
+| A pace for each scene | Onodera above. [Vinland Saga episode 14 storyboard](https://vinlandsaga.jp/special/special_interview/vol3_board_a.html), our count: about 6.3 seconds a shot for dinner jokes and 2.3 for the order to kill. One episode, and our target numbers are our own |
+| Cut on a finished thought | [Walter Murch on blinks](https://www.webofstories.com/play/56382) |
+| Sound and movement hide a join | [Smith and Martin-Portugues Santacreu](https://eprints.bbk.ac.uk/id/eprint/14904), read as a summary |
+| A small mismatch hardly shows | [Study from 2025](https://experts.illinois.edu/en/publications/action-mismatches-across-movie-edits-minimally-impact-perceived-s/), read as a summary. [Takeshi Seyama, retold](https://www.ghibli.jp/ged_02/20director/000364.html) |
+| No doubled movement | [Onodera, English version](https://gigazine.net/gsc_news/en/20201230-orphen-kimluck-keiko-onodera-interview), [Yoshitake on Gundam The Origin](https://www.gundam-the-origin.net/en/special/interview38.html) |
+| Let a blow rest, keep the eye in place | [David Bordwell](https://www.davidbordwell.net/blog/2010/09/15/bond-vs-chan-jackie-shows-how-its-done/), [Vashi Nedomansky on Fury Road](https://vashivisuals.com/?p=5288) |
+| Tight comedy, one stop | Fujita and Sakamoto above, [Mary Blee on The Wild Robot](https://borisfx.com/blog/aotc/art-of-the-cut-the-wild-robot/) |
+| Cut without music, then voices, effects, music | Blee above, [Margaret Sixel](https://www.provideocoalition.com/art-cut-margaret-sixel-editor-mad-max-fury-road/) |
+| Music starts on a decision, and can be left out | [Keiichiro Saito and Shoji Hata on Frieren](https://shinseiki.blog/2024/04/07/saito-hata-interview-frieren/), a fan translation. [Masafumi Mima](https://en.jff.jpf.go.jp/article/masafumimima/) |
+| Bad ends of generated clips | [A toolmaker's tutorial](https://hackernoon.com/how-to-chain-ai-video-clips-into-one-shot-without-the-hidden-stutter-at-every-cut), who sells a tool. In our own 20 clips the final holds shrank |
+
+The order for repairing joins is our own and still untested.
 
 ## Sound
 

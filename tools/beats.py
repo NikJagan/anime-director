@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 
@@ -136,6 +137,14 @@ def find_cuts(film, threshold=0.25):
     return [float(item) for item in re.findall(r"pts_time:([0-9.]+)", scan.stderr)], float(probe.stdout)
 
 
+def cuts_of(film, threshold=0.25, listed=None):
+    """Cuts found by FFmpeg, or read from a checked list. Fast movement in drawn shots often looks like a cut."""
+    cuts, duration = find_cuts(film, threshold)
+    if listed:
+        cuts = sorted(clock(row.split()[0]) for row in Path(listed).read_text(encoding="utf-8-sig").splitlines() if row.strip())
+    return cuts, duration
+
+
 def check_cut(cuts, duration, short=0.6):
     edges = [0.0, *[cut for cut in cuts if 0 < cut < duration], duration]
     shots = [(start, end - start) for start, end in zip(edges, edges[1:])]
@@ -144,6 +153,73 @@ def check_cut(cuts, duration, short=0.6):
         sizes = ", ".join(f"{length:.1f}" for _, length in shots[first:last + 1])
         flags.append((shots[first][0], f"{last - first + 1} shots of about the same length ({sizes} s). Is that on purpose, and what breaks it?"))
     return shots, sorted(flags)
+
+
+def by_part(shots, splits, duration):
+    """Average, middle and longest shot in each part of the film. A shot belongs to the part it starts in."""
+    edges = [0.0, *sorted(item for item in splits if 0 < item < duration), duration]
+    parts = []
+    for start, end in zip(edges, edges[1:]):
+        lengths = [length for when, length in shots if start <= when < end]
+        if lengths:
+            parts.append((start, end, len(lengths), sum(lengths) / len(lengths), statistics.median(lengths), max(lengths)))
+    return parts
+
+
+def lines_of(path):
+    """Spoken lines as [start, end, text, key], from a beats sheet or an .srt file."""
+    path = Path(path)
+    if path.suffix.lower() != ".srt":
+        return [[row["start"], row["end"], row["text"], row["key"]] for row in load(path) if row["kind"] == "line"]
+    found = []
+    for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8-sig").replace("\r", "").strip()):
+        rows = block.split("\n")
+        at = next((number for number, row in enumerate(rows) if "-->" in row), None)
+        if at is not None:
+            start, end = (clock(item.strip().split()[0].replace(",", ".")) for item in rows[at].split("-->"))
+            found.append([start, end, " ".join(rows[at + 1:]).strip(), False])
+    return sorted(found)
+
+
+def find_silences(voice, level=-38.0, least=0.15):
+    """Where a clean voice track goes quiet. Background sound or music in the file makes this useless."""
+    scan = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(voice), "-vn", "-af",
+                           f"silencedetect=noise={level}dB:d={least}", "-f", "null", "-"],
+                          capture_output=True, text=True, errors="replace")
+    if scan.returncode:
+        raise ValueError("FFmpeg could not read the sound in " + str(voice))
+    return [float(item) for item in re.findall(r"silence_start: (-?[0-9.]+)", scan.stderr)]
+
+
+def measure_holds(lines, cuts, duration, silences=None):
+    """What follows each line: seconds to the next cut and next line, and the longest unbroken shot in between."""
+    rows = []
+    for number, (start, end, text, key) in enumerate(lines):
+        following = lines[number + 1][0] if number + 1 < len(lines) else duration
+        stops = [item for item in silences or [] if start + 0.1 < item <= min(end + 1.0, max(following, start + 0.2))]
+        stop = max(stops) if stops else end
+        quiet = max(following - stop, 0.0)
+        # A caption often leaves on the cut itself, so allow one frame.
+        edges = [stop, *[cut for cut in cuts if stop - 0.045 < cut < following], max(following, stop)]
+        rows.append({"start": start, "stop": stop, "text": text, "key": key, "heard": bool(stops), "quiet": quiet,
+                     "cut": next((max(cut - stop, 0.0) for cut in cuts if cut > stop - 0.045), duration - stop),
+                     "room": max(max(b - a, 0.0) for a, b in zip(edges, edges[1:]))})
+    return rows
+
+
+def check_holds(rows, key=1.5, plain=0.5):
+    flags = []
+    for row in rows:
+        label = f'"{row["text"]}"'
+        if row["key"] and row["room"] < key:
+            flags.append((row["stop"], f"KEY {label}: the longest quiet shot after it is {row['room']:.2f} s"))
+        elif not row["key"] and row["cut"] < plain and row["cut"] < row["quiet"]:
+            flags.append((row["stop"], f"{label}: we cut {round(row['cut'] * 24)} frames after it, before anyone replies"))
+    for one, two, three in zip(rows, rows[1:], rows[2:]):
+        trio = [item["cut"] for item in (one, two, three)]
+        if max(trio) - min(trio) <= 0.125 and max(trio) < 2:
+            flags.append((one["stop"], f"Three lines in a row are followed by a cut after the same time ({min(trio):.2f} to {max(trio):.2f} s)"))
+    return sorted(flags)
 
 
 def report(flags):
@@ -164,16 +240,39 @@ def main():
     cut.add_argument("--threshold", type=float, default=0.25, help="Scene change sensitivity, lower finds more cuts")
     cut.add_argument("--short", type=float, default=0.6, help="Flag shots shorter than this many seconds")
     cut.add_argument("--list", action="store_true", help="Print every shot")
+    cut.add_argument("--split", nargs="+", type=clock, default=[], metavar="TIME", help="Report each part on its own, for example 0:26 1:01")
+    holds = command.add_parser("holds", help="Measure what follows each spoken line in a finished video")
+    holds.add_argument("file")
+    holds.add_argument("lines", help="The lines with their times: a beats.csv with key lines marked, or an .srt")
+    holds.add_argument("--voice", help="A clean voice track of the same length, to find where each voice really stops")
+    holds.add_argument("--level", type=float, default=-38.0, help="Quieter than this many dB counts as silence in the voice track")
+    holds.add_argument("--key", type=float, default=1.5, help="Seconds of quiet shot wanted after a key line (default 1.5, our own number)")
+    holds.add_argument("--threshold", type=float, default=0.25, help="Scene change sensitivity, lower finds more cuts")
+    for item in (cut, holds):
+        item.add_argument("--cuts", help="A text file with one checked cut time on each line, used in place of the search")
     args = parser.parse_args()
-    if args.command == "sheet":
+    if args.command == "holds":
+        cuts, duration = cuts_of(args.file, args.threshold, args.cuts)
+        rows = measure_holds(lines_of(args.lines), cuts, duration, find_silences(args.voice, args.level) if args.voice else None)
+        for row in rows:
+            mark = "KEY" if row["key"] else "   "
+            print(f"{show(row['stop'])}  {mark}  cut after {row['cut']:.2f} s, next line after {row['quiet']:.2f} s, "
+                  f"longest quiet shot {row['room']:.2f} s  {row['text'][:48]}")
+        guessed = sum(not row["heard"] for row in rows)
+        if guessed:
+            print(f"{guessed} of {len(rows)} lines are timed from the caption or the sheet. Captions often stay after the voice, so the real hold may be longer.")
+        report(check_holds(rows, args.key))
+    elif args.command == "sheet":
         report(check_sheet(load(args.file), args.after, args.speed))
     else:
-        shots, flags = check_cut(*find_cuts(args.file, args.threshold), args.short)
+        shots, flags = check_cut(*cuts_of(args.file, args.threshold, args.cuts), args.short)
         if args.list:
             for start, length in shots:
                 print(f"{show(start)}  {length:.2f} s")
         print(f"{len(shots)} shots, average {sum(length for _, length in shots) / len(shots):.1f} s. "
               "Soft transitions and flashes can be miscounted.")
+        for start, end, count, average, middle, longest in by_part(shots, args.split, sum(length for _, length in shots)) if args.split else []:
+            print(f"{show(start)} to {show(end)}: {count} shots, average {average:.1f} s, middle {middle:.1f} s, longest {longest:.1f} s")
         report(flags)
 
 

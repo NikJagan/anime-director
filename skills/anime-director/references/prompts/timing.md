@@ -22,6 +22,16 @@ So a rushed reaction usually starts in our prompt. We gave it no time, or too li
 6. **Put the important beat before the end.** Add a spare second after it that you can lose. Never let the final hold carry the point.
 7. **Too many beats? Split the clip.** Don't shorten the reactions to make it fit.
 
+8. **Write "cut" or a shot number where you want a cut.** The model's guide says a time range alone doesn't mean one. For no cuts, write "one continuous shot".
+9. **When a key moment gets rushed, remove an action before it.** The guide says adjectives won't fix it, and neither will "slowly".
+10. **Put silence in the sound part too, with its times.** Otherwise music or a voice may fill the pause.
+
+11. **Add up the order:** action, line, hold, spare. The [editing guide](../editing.md) says what the hold is for.
+
+## Shot length, a suggestion to test
+
+One storyboard we studied, an everyday and battle episode of a TV series, averages 5.5 seconds a shot. Its dinner jokes average 6.3 and its order to kill 2.3. The writer also marks one or two seconds of waiting after some lines. A second reader still has to check those counts, and it is one episode. If your quiet scenes average under three seconds a shot, try one version with fewer and longer shots before writing new material.
+
 ## Check before sending
 
 Make one row for each beat: what happens, from, to, and what the viewer must notice. Add the lines at reading speed. If a key reaction has no seconds of its own, the prompt isn't ready.

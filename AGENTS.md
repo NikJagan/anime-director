@@ -45,7 +45,7 @@ Start at the stage the film has reached and keep the `Stage:` line in scene.md c
 2. Call only the specialists that decision needs, two to four, three at once. The stages list who may help, not who must.
 3. Give each one the version, exact files or time range, beats before and after, locked decisions and open questions. Give a reviewer the work and the checks, never your opinion or the maker's reasons. Most roles can only read, so run `tools/beats.py` or `tools/sound.py` first and attach the output.
 4. Run independent reviews at the same time. Allow one review and one recheck, then decide or ask the director.
-5. Settle disagreements against the director's latest words and the actual film. Bring one recommendation, and a second option only when the choice is theirs.
+5. Settle disagreements against the director's latest words and the actual film. Another agent's confidence is not evidence, so don't change course only because it disagrees. Ask what it opened. Bring one recommendation, and a second option only when the choice is theirs.
 
 If the host has no agent with a role's name, start a read-only agent with the text from `team/roles.json`. Never write a verdict yourself or change a reviewer's words. In Codex, run reviewers through `tools/codex_cli.py`, because agents inside a session can still edit.
 

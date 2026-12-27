@@ -37,6 +37,20 @@ class CutTrialTests(unittest.TestCase):
         self.assertFalse(learn.pairs(self.root))
         self.assertFalse(learn.result(self.root, self.a)["director"])
 
+    def test_score_counts_only_finished_trials(self):
+        tid = self.start().parent.name
+        trial.record(self.root, tid, "reviewer", "B", "secret reviewer words")
+        early = trial.score(self.root)
+        self.assertIn("0 of 0", early)
+        self.assertIn("1 still waiting", early)
+        self.assertNotIn("secret reviewer words", early)
+        trial.record(self.root, tid, "director", "A", "lets the look land")
+        late = trial.score(self.root)
+        self.assertIn("0 of 1", late)
+        self.assertIn("MISSED", late)
+        self.assertIn("lets the look land", late)
+        self.assertIn("Too few", late)
+
     def test_mismatched_or_known(self):
         self.b = self.log("other", "different")
         with self.assertRaisesRegex(ValueError, "same shot"):
