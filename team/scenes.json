@@ -1,0 +1,33 @@
+{
+  "about": "What the viewer should feel change picks the lead. 'scene-director' in pipeline.json means this lead.",
+  "scenes": {
+    "action": {
+      "changes": "Who has the upper hand",
+      "lead": "action-director",
+      "page": "action.md",
+      "add": [
+        "space-director"
+      ]
+    },
+    "comedy": {
+      "changes": "How we see someone, through a laugh",
+      "lead": "comedy-director",
+      "page": "comedy.md",
+      "add": []
+    },
+    "slice-of-life": {
+      "changes": "How close we feel to a person or place",
+      "lead": "slice-of-life-director",
+      "page": "slice-of-life.md",
+      "add": []
+    },
+    "dialogue": {
+      "changes": "What two people know or want from each other",
+      "lead": "dialogue-director",
+      "page": "dialogue.md",
+      "add": [
+        "dialogue-editor"
+      ]
+    }
+  }
+}

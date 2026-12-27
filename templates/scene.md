@@ -1,5 +1,24 @@
 # Scene and version
 
+Stage: plan
+Scene type:
+
+## Plan
+
+**The one moment this scene exists for**
+
+**What the viewer believes before it, and after it**
+
+**Beats that lead there, and what each prepares**
+
+**What stays ordinary so the moment stands out**
+
+**Music: where it enters, changes and stops. The one place that needs silence**
+
+**Riskiest shot, and a simpler way to get the same feeling**
+
+## Version
+
 **Decision**
 
 **Protected material and scope**

@@ -10,6 +10,23 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 TEAM = json.loads((ROOT / "team/roles.json").read_text(encoding="utf-8"))
 ROLES, ROUTES = TEAM["roles"], TEAM["routes"]
+DEPARTMENTS, KINDS = TEAM["departments"], TEAM["kinds"]
+SCENES = json.loads((ROOT / "team/scenes.json").read_text(encoding="utf-8"))["scenes"]
+PAGES = "skills/anime-director/references/"
+LEAD = "scene-director"  # Stands for the lead of whatever kind of scene this is.
+START, END = "<!-- chart: python tools/studio.py sync -->", "<!-- end chart -->"
+PIPELINE = json.loads((ROOT / "team/pipeline.json").read_text(encoding="utf-8"))["stages"]
+SKILLS = {
+    "anime-director": ("Direct an original anime production, route specialists and check scripts, boards, shots or edits.",
+        "From the toolkit root, read AGENTS.md and skills/anime-director/SKILL.md. "
+        "Read team/pipeline.json for the order of work and team/roles.json for assignments. "
+        "Read the active film's own direction. "
+        "Apply the relevant stage to the requested work. Keep film files out of this checkout."),
+    "humanizer": ("Rewrite AI-sounding text so it reads like a person wrote it. Use on scripts, dialogue, subtitles and prose.",
+        "From the toolkit root, read skills/humanizer/SKILL.md. For scripts, dialogue and subtitles also read "
+        "skills/anime-director/references/script-pass.md, which says which rules change in speech."),
+}
+GATES = {"script-doctor": "READY", "pacing-editor": "READY", "style-reviewer": "PASS", "production-supervisor": "PASS", "mix-checker": "PASS"}
 
 
 def plan(tags):
@@ -21,15 +38,20 @@ def plan(tags):
     return [role for role in ROLES if role in order]
 
 
+def instruct(slug):
+    role = ROLES[slug]
+    return "\n\n".join((TEAM["common"], KINDS[role["kind"]], role["brief"]))
+
+
 def adapters():
-    for slug, (description, brief) in ROLES.items():
+    for slug, role in ROLES.items():
         if not re.fullmatch(r"[a-z][a-z-]+", slug):
             raise ValueError(slug)
         name = "anime-" + slug
         tools = "Read, Grep, Glob"
         if slug == "reference-researcher":
             tools += ", WebSearch, WebFetch"
-        instructions = TEAM["common"] + "\n\n" + brief
+        description, instructions = role["description"], instruct(slug)
         quote = lambda s: json.dumps(s, ensure_ascii=False)
         yield f".codex/agents/{name}.toml", (
             f'name = "{name}"\ndescription = {quote(description)}\n'
@@ -40,16 +62,106 @@ def adapters():
             f"{instructions}\n"
         )
     for host in (".agents", ".claude"):
-        yield f"{host}/skills/anime-director/SKILL.md", (
-            "---\nname: anime-director\ndescription: Direct an original anime production, "
-            "route specialists and check scripts, boards, shots or edits.\n---\n\n"
-            "From the toolkit root, read AGENTS.md and skills/anime-director/SKILL.md. "
-            "Read team/roles.json for assignments and the active film's own direction. "
-            "Apply the relevant stage to the requested work. Keep film files out of this checkout.\n"
-        )
+        for name, (description, body) in SKILLS.items():
+            yield f"{host}/skills/{name}/SKILL.md", (
+                f"---\nname: {name}\ndescription: {description}\n---\n\n{body}\n"
+            )
+
+
+def leftovers():
+    wanted = {path for path, _ in adapters()}
+    return [path for folder in (".codex/agents", ".claude/agents") for path in (ROOT / folder).glob("anime-*")
+            if path.relative_to(ROOT).as_posix() not in wanted]
+
+
+def stage(name):
+    for item in PIPELINE:
+        if item["name"] == name:
+            return item
+    raise ValueError("Unknown stage. Choose from " + ", ".join(item["name"] for item in PIPELINE))
+
+
+def who(item, scene=None):
+    """The stage's roles in order, with the scene's lead filled in."""
+    lead = SCENES[scene]["lead"] if scene else LEAD
+    waves = [[lead if role == LEAD else role for role in wave] for wave in item["waves"]]
+    if scene and item["name"] == "plan":
+        extra = [role for role in SCENES[scene]["add"] if role not in sum(waves, [])]
+        waves[1:1] = [extra] if extra else []
+    return waves
+
+
+def describe(item, scene=None):
+    lines = [f"{item['name'].upper()}: {item['goal']}"]
+    for number, wave in enumerate(who(item, scene), 1):
+        for role in wave:
+            lines.append(f"  {number}. " + (f"The scene's lead: " + ", ".join(one["lead"] for one in SCENES.values()) if role == LEAD
+                                           else f"anime-{role}  {ROLES[role]['description']}"))
+    lines.append("  Leaves behind: " + item["deliverable"])
+    if item["gate"]:
+        lines.append("  Do not go on without: " + ", ".join(f"{verdict} from {role}" for role, verdict in item["gate"].items()))
+    lines.append("  Director: " + item["director"])
+    return "\n".join(lines)
+
+
+def label(slug):
+    return slug.replace("-", " ").capitalize()
+
+
+def charts():
+    """The flow chart, team chart and stage table in the README, drawn from the team files so they can't fall behind."""
+    node = {item["name"]: "s_" + item["name"] for item in PIPELINE}
+    flow = ["flowchart TD", '  you(["You, the director"]) <-->|"choices and approvals"| boss["Orchestrator"]',
+            f'  boss --> {node["idea"]}["Idea"]', f'  {node["idea"]} --> pick{{"What should the<br/>viewer feel change?"}}']
+    for name, scene in SCENES.items():
+        lead = name.replace("-", "_")
+        flow += [f'  pick -->|"{scene["changes"]}"| {lead}(["{label(scene["lead"])}"])', f'  {lead} --> {node["plan"]}']
+    for last, item in zip(PIPELINE[1:], PIPELINE[2:]):
+        gate = "|" + " + ".join(sorted(set(last["gate"].values()))) + "|" if last["gate"] else ""
+        flow.append(f'  {node[last["name"]]}["{last["name"].capitalize()}"] -->{gate} {node[item["name"]]}["{item["name"].capitalize()}"]')
+    lead = next(slug for slug, role in ROLES.items() if role["department"] == "sound" and role["kind"] == "lead")
+    team = [slug for slug, role in ROLES.items() if role["department"] == "sound"]
+    used = [node[item["name"]] for item in PIPELINE if set(sum(item["waves"], [])) & set(team)]
+    flow += [f'  sound(["{DEPARTMENTS["sound"]} department<br/>led by the {lead.replace("-", " ")}"]) -.-> ' + " & ".join(used),
+             f'  log[("Learning log:<br/>every result and<br/>what you said")] --> {node["lessons"]}', f'  {node["cut"]} -.-> log', f'  {node["takes"]} -.-> log', f'  {node["pictures"]} -.-> log',
+             f'  {node["lessons"]} -->|"wins on fresh shots, and you say yes"| rules["Better prompts, agents<br/>and order of work"]', "  rules -.->|next shot| boss",
+             f'  shelf[("Clips you approved,<br/>and a real example<br/>for every shot")] -.-> {node["shots"]} & {node["motion"]}', f'  {node["takes"]} -.->|"you call it a benchmark"| shelf',
+             "  classDef person fill:#f6d58a,stroke:#8a5a00,color:#2b1c00", "  classDef lead fill:#cfe3d4,stroke:#2f6b45,color:#10281a",
+             "  classDef learn fill:#d9dcf5,stroke:#4a51a8,color:#171a45", "  class you person",
+             "  class sound," + ",".join(name.replace("-", "_") for name in SCENES) + " lead", f'  class log,{node["lessons"]},rules,shelf learn']
+    table = ["| Stage | Who works, in order | Must pass | You |", "|---|---|---|---|"]
+    for item in PIPELINE:
+        work = ", then ".join(" and ".join("scene's lead" if role == LEAD else role.replace("-", " ") for role in wave) for wave in item["waves"])
+        gate = ", ".join(f"{role.replace('-', ' ')} ({verdict})" for role, verdict in item["gate"].items())
+        table.append(f"| **{item['name'].capitalize()}** | {work[0].upper() + work[1:]} | {gate or 'Your choice'} | {item['director']} |")
+    house = ["flowchart LR", '  boss["Orchestrator"]']
+    for key, name in DEPARTMENTS.items():
+        house += [f'  subgraph {key}_d["{name}"]']
+        for slug, role in ROLES.items():
+            if role["department"] == key:
+                shape = {"lead": ('(["', '"])'), "reviewer": ('{{"', '"}}'), "craft": ('["', '"]')}[role["kind"]]
+                house.append(f"    {slug.replace('-', '_')}{shape[0]}{label(slug)}{shape[1]}")
+        house += ["  end", f"  boss --> {key}_d"]
+    return "\n".join(("## How a scene moves", "", "```mermaid", *flow, "```", "", *table, "",
+                      "The orchestrator calls two to four specialists for a decision, never the whole list.", "",
+                      "## The team", "", "Rounded boxes lead, six-sided boxes check, square boxes make.", "", "```mermaid", *house, "```"))
+
+
+def readme():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    if text.count(START) != 1 or text.count(END) != 1:
+        raise ValueError("README.md has lost its chart markers")
+    head, rest = text.split(START)
+    return head + START + "\n" + charts() + "\n" + END + rest.split(END)[1]
 
 
 def verify():
+    for slug, role in ROLES.items():
+        if role["kind"] not in KINDS or role["department"] not in DEPARTMENTS or not role["description"] or len(role["brief"].split()) > 170:
+            raise ValueError("Bad role " + slug)
+    for name, scene in SCENES.items():
+        if ROLES[scene["lead"]]["kind"] != "lead" or not (ROOT / PAGES / "scenes" / scene["page"]).is_file() or not set(scene["add"]) <= set(ROLES):
+            raise ValueError("Bad scene type " + name)
     for tag, roles in ROUTES.items():
         if set(plan([tag])) != set(roles) or len(roles) != len(set(roles)):
             raise ValueError("Bad route " + tag)
@@ -58,10 +170,25 @@ def verify():
     for gate in ("input", "output"):
         if not {"style-reviewer", "production-supervisor"} <= set(ROUTES[gate]):
             raise ValueError("Missing independent reviewers")
-    for path in ("AGENTS.md", "CLAUDE.md", "skills/anime-director/SKILL.md",
-                 "skills/anime-director/references/supervisor.md"):
+    for item in PIPELINE:
+        used = [role for wave in item["waves"] for role in wave]
+        if len(used) != len(set(used)) or not set(used) <= set(ROLES) | {LEAD}:
+            raise ValueError("Bad stage " + item["name"])
+        if any(role not in used or GATES.get(role) != verdict for role, verdict in item["gate"].items()):
+            raise ValueError("Bad gate in " + item["name"])
+    for path in ("AGENTS.md", "CLAUDE.md", "skills/anime-director/SKILL.md", "skills/humanizer/SKILL.md",
+                 "skills/humanizer/LICENSE", PAGES + "supervisor.md", PAGES + "script-pass.md",
+                 PAGES + "pacing.md", PAGES + "shot-selection.md", PAGES + "blocking.md", PAGES + "drawing-for-story.md",
+                 PAGES + "learning.md", PAGES + "scenes/README.md", PAGES + "sound/README.md", PAGES + "sound/music.md"):
         if not (ROOT / path).is_file():
             raise ValueError("Missing " + path)
+    for page in set(re.findall(r"references/([\w/-]+\.md)", json.dumps(TEAM))):
+        if not (ROOT / PAGES / page).is_file():
+            raise ValueError("A role points to a missing page: " + page)
+    if leftovers():
+        raise ValueError("Adapter drift: a removed role still has " + leftovers()[0].name)
+    if readme() != (ROOT / "README.md").read_text(encoding="utf-8"):
+        raise ValueError("The flow chart in README.md is out of date. Run python tools/studio.py sync")
     for path, body in adapters():
         if (ROOT / path).read_text(encoding="utf-8") != body:
             raise ValueError("Adapter drift in " + path)
@@ -69,7 +196,7 @@ def verify():
             item = tomllib.loads(body)
             if item["sandbox_mode"] != "read-only" or item["name"] != Path(path).stem:
                 raise ValueError("Bad reviewer " + path)
-    print(f"Checked {len(ROLES)} roles, {len(ROUTES)} routes, both adapter sets and skill entry points.")
+    print(f"Checked {len(ROLES)} roles, {len(ROUTES)} routes, {len(PIPELINE)} stages, both adapter sets and skill entry points.")
 
 
 def stamp(paths):
@@ -87,6 +214,10 @@ def main():
     command.add_parser("sync", help="Rebuild toolkit adapters from team/roles.json")
     command.add_parser("check", help="Verify role routes, entry points and adapter content")
     command.add_parser("plan").add_argument("tags", nargs="+", choices=list(ROUTES))
+    item = command.add_parser("stage", help="Show who works on a stage, in order, and what must pass")
+    item.add_argument("name", nargs="?", choices=[item["name"] for item in PIPELINE])
+    item.add_argument("--scene", choices=list(SCENES), help="Fill in the lead for this kind of scene")
+    command.add_parser("scene", help="Show who leads a kind of scene").add_argument("type", nargs="?", choices=list(SCENES))
     command.add_parser("stamp").add_argument("files", nargs="+")
     args = parser.parse_args()
     if args.command == "sync":
@@ -94,13 +225,24 @@ def main():
             target = ROOT / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(body, encoding="utf-8", newline="\n")
+        for path in leftovers():
+            path.unlink()
+        (ROOT / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
     elif args.command == "check":
         verify()
+    elif args.command == "stage":
+        print("\n\n".join(describe(item, args.scene) for item in ([stage(args.name)] if args.name else PIPELINE)))
+    elif args.command == "scene":
+        for name in [args.type] if args.type else SCENES:
+            scene = SCENES[name]
+            print(f"{name}: {scene['changes']}\n  Lead: anime-{scene['lead']}, {PAGES}scenes/{scene['page']}")
+            if scene["add"]:
+                print("  Bring in early: " + ", ".join("anime-" + role for role in scene["add"]))
     elif args.command == "stamp":
         print(stamp(args.files))
     else:
         for role in plan(args.tags):
-            print(f"anime-{role}  {ROLES[role][0]}")
+            print(f"anime-{role}  {ROLES[role]['description']}")
 
 
 if __name__ == "__main__":

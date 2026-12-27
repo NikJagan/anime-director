@@ -1,0 +1,7 @@
+start,end,shot,kind,key,who,text,note
+0:00.0,0:02.5,1,action,,Sister,,She walks up and looks at him sitting alone
+0:02.5,0:04.0,1,line,,Sister,Do you know how late it is?,
+0:04.5,0:06.0,2,line,y,Brother,I was helping at the temple.,The lie
+0:06.0,0:07.5,3,reaction,,Sister,,She looks up at the tree and back at him
+0:07.5,0:09.0,3,line,y,Sister,So this is the temple now?,
+0:09.0,0:10.8,4,reaction,,Brother,,He has no answer. He sticks out his tongue

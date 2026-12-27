@@ -1,0 +1,63 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(python tools/spend.py approve:*)",
+      "Bash(python3 tools/spend.py approve:*)",
+      "PowerShell(python tools/spend.py approve:*)",
+      "Bash(python tools/benchmarks.py approve:*)",
+      "PowerShell(python tools/benchmarks.py approve:*)",
+      "Bash(python tools/learn.py approve:*)",
+      "PowerShell(python tools/learn.py approve:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=$(command -v python || command -v python3) && \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" spend claude",
+            "timeout": 15,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=$(command -v python || command -v python3) && \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" stop claude",
+            "timeout": 90
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=$(command -v python || command -v python3) && \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" start claude",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=$(command -v python || command -v python3) && \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" keep claude",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

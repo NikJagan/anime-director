@@ -14,6 +14,48 @@ These are design decisions for a small agent-assisted film team. The sources des
 
 Example exercise. A child insists the homework is done. The adult slides a still-wrapped pencil across the table. The child quietly switches the subject. Test the scene without the adult saying a word. If the audience cannot see the wrapper, fix the staging before writing a new explanation.
 
+## Give the beat its after
+
+Hayao Miyazaki, talking to Roger Ebert, calls the time between claps *ma* and says constant tension leaves an audience numb ([excerpt](https://vanderburg.org/blog/2002/09/23/emptiness.html), [original](https://www.rogerebert.com/interviews/hayao-miyazaki-interview)). Naoko Yamada describes stretching a single-page slap in *A Silent Voice* so the audience could follow both people before, during and after it ([interview](https://anime-etc.net/p/6880d3ca/)). Anna Nagase recalls director Tatsuo Sato leaving a short gap where a character would be thinking ([interview in Japanese](https://entax.news/interview/202612271200.html)).
+
+So one role owns time and nothing else, and it reads the script, the boards and the cut. We tested the idea on a finished cut. Most of the rushing came straight after important lines, and much less of it between scenes.
+
+## Cut the explanation, then listen to the line
+
+Screenwriter Kenta Ihara was told to write *Sentenced to Be a Hero* with no internal monologue, which ruled out explaining the world that way ([interview](https://www.animenewsnetwork.com/interview/2026-05-27/show-dont-tell-sentenced-to-be-a-hero-director-hiroyuki-takashima-screenwriter-kenta-ihara/.237128)). Deko Akao warns that swapping a character's words can stop them being that character, and asks the director how fast each person talks before writing ([interview](https://en.mantan-web.jp/e_article/20250816dog00m200012000c.html)). Isamu Ueno recorded his gag show's actors first and drew to their timing ([interview in Japanese](https://www.shopro.co.jp/tv/jimoto-anime/interview.html)).
+
+So a second person reads each draft cold, and the timing follows a real read of the lines. The humanizer finds the habits of AI prose. The script pass says which of its rules change in speech.
+
+## Comedy needs someone who means it
+
+Taichi Ishidate says pushing hard for laughs would have sunk his adaptation of *CITY* ([interview](https://en.mantan-web.jp/e_article/20250726dog00m200050000c.html)). A Precure episode is praised for a pause in the middle of a shot that lets viewers enjoy the absurdity ([Sakuga Blog](https://blog.sakugabooru.com/2021/09/23/i-just-love-tanaka-and-soty/)).
+
+## Keep the team small on any one shot
+
+Anthropic reports that agents split by job title can spend more on coordination than on work, and that a separate checking agent works well across many kinds of task ([article](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them)). The roles are a list to choose from. Two to four on one decision is usual. Checkers get clear criteria, because their most common failure is passing work too early.
+
+We found no director interview that gives frame counts for pauses or a rule for choosing shot sizes. The numbers in the pacing guide and the tables in the shot guide are our working advice.
+
+## A director for each kind of scene
+
+A fight, a joke, a quiet meal and an argument fail in different ways, so each has a lead with a page of its own. The lead gives a direction at five points and never approves the work. We keep one lead per scene, because Anthropic's account above warns about the cost of handing work around. The rules behind each page are in [scene research](scene-research.md).
+
+## Sound joins at the plan
+
+Japanese sound teams hold a sound meeting and a music meeting before the voices are recorded ([order of work](https://onseiren.com/onseiseisaku/douga)), and [Junichi Sato](http://animestyle.jp/2022/01/17/21317/) draws music on the storyboard itself. So the sound department joins at the plan, and a separate reviewer measures the final mix.
+
+## Rules, and checks that run by themselves
+
+Shared rules stay near 100 words and each role under 170. In one test with 500 instructions at once the best model followed 68% ([study](https://arxiv.org/abs/2507.11538)). Agents also praise their own work ([Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps)), so makers never issue a verdict. One exception: the script doctor may rewrite lines, so the editors and the scene's lead read them before you approve the script.
+
+Only three checks run by themselves: spending, broken team files, and the newest note. A rule that a script can check belongs in a script.
+
+## A team that learns
+
+Loops that write notes from feedback can improve agents ([Reflexion](https://arxiv.org/abs/2303.11366), [GEPA](https://arxiv.org/abs/2507.19457)). They can also make them worse. Notes that a model kept rewriting ended below having no notes in some tests ([study](https://arxiv.org/abs/2605.12978)), and one rewrite shrank a rulebook from 18,282 tokens to 122 ([study](https://arxiv.org/abs/2510.04618)). Chance alone changes picture quality ([study](https://arxiv.org/abs/2405.14828)).
+
+So we log everything, change single lessons, test each on fresh shots with the new side hidden, cap the number and let only the director make a rule. We read these papers as summaries, apart from parts of two, and none tested film work. Three wins in a row still happen by luck one time in eight, so rules stay easy to remove.
+
 ## Exaggeration needs a return
 
 [Junichi Sato](https://note.com/moviage/n/nfc2d6ecddc0b) discusses how strongly to exaggerate and how the character's earnestness matters. The [Robotics;Notes production interview](https://roboticsnotes.tv/special/interview2.html) offers a useful comparison for restrained acting and a larger comic beat. The [Kimi ni Todoke production material](https://cdnc.heyzine.com/files/uploaded/306baf0788009de355dacf2acbb9260f58dd8f2f.pdf#page=128) offers examples of ordinary, abstract and mixed backgrounds.

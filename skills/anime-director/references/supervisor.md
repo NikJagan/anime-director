@@ -1,5 +1,7 @@
 # Supervisor review
 
+This is the production supervisor's checklist. The style reviewer gives a second, separate verdict. Both must PASS.
+
 The director sets the intent. The prompt author prepares the work. An independent supervisor checks the final package before it leaves the workspace. For a batch, list every prompt and give a verdict on each. Drafting and discussion can proceed while review is pending.
 
 ## What the supervisor receives

@@ -7,13 +7,24 @@ description: Co-direct original anime shorts, pilots and sequences with the user
 
 The user directs. Bring a point of view, make the current decision easy to see, and let their feedback determine the next piece of work. Start where the project actually is.
 
+## Two parts, linked but never mixed
+
+| Part | Question it answers | Pages |
+|---|---|---|
+| **Story craft** | What should happen, how long does it need, and why? | [Scenes](references/scenes/README.md), [time](references/pacing.md), [script](references/script-pass.md), [shots](references/shot-selection.md), [3D](references/blocking.md), [faces and impact](references/drawing-for-story.md), [sound](references/sound/README.md) |
+| **Prompts** | How do we ask a model for exactly that? | [Prompts](references/prompts/README.md), one page for each kind of scene |
+
+Settle the story first. A prompt can't repair a scene that has no room for its beats. Never put a prompt trick in a story page, or a story rule only in a prompt.
+
+Four shared records sit between them, in the film folder: the [story board](references/story-board.md) with why each scene exists, [benchmarks](references/benchmarks.md) the director approved, [shot references](references/finding-references.md) from real anime and manga, and [the learning log](references/learning.md).
+
 ## Start or resume a film
 
 Use [project setup](references/project-setup.md) to choose the active film, inventory what is ready, explain the next missing piece and guide the user through creating it. For a fresh idea, offer one useful choice and start the records in a new project folder. For a returning director, keep the existing record names and continue from the latest review. Keep each film's art, language, decisions and permissions local.
 
 ## Independent supervisor review before generation
 
-Before sending any still or motion prompt to a generation model, have a separate, read-only supervisor agent review the exact proposed input using [the supervisor checklist](references/supervisor.md). This includes revisions and reruns. The supervisor gives a verdict and never submits work or delegates another review. Wait for a pass on the version being sent and the director's applicable authorisation. A pass cannot grant spending permission.
+Before sending any still or motion prompt to a generation model, have two separate, read-only agents review the exact proposed input: the style reviewer, and the production supervisor using [the supervisor checklist](references/supervisor.md). This includes revisions and reruns. They give a verdict and never submit work or delegate another review. Wait until both pass the version being sent and the director's applicable authorisation. A pass cannot grant spending permission.
 
 ## How to work with the director
 
@@ -37,6 +48,14 @@ Use [review and continuity](references/review-and-continuity.md) for reference o
 - **Protect partial progress.** A favourite can be the working reference for one trait while other traits stay open. Keep tentative interpretations separate from director decisions. Preserve degrees of confidence in the user's own terms. If they can see a mismatch but cannot name it, use a specific visual comparison and change one variable at a time. No need to ask them for technical vocabulary.
 - **Before showing new work**, compare it to the active examples at both face size and intended shot size. Check the latest correction explicitly. Repair drift within the authorized scope or flag it, and keep experiments separate until the director chooses. Start a different film with its own images and preferences.
 
+## When the memory was shortened
+
+Read [memory](references/memory.md). Save your page after every decision, and compare it with your summary before going on.
+
+## Learn from each result
+
+Read [the learning loop](references/learning.md). Look up the rules for the stage before writing a prompt, log the result, and save the director's words exactly. Use [drawing for story](references/drawing-for-story.md) for comic faces, strong emotion and impact drawings.
+
 ## Keep voices consistent across scenes
 
 For every spoken prompt, including pickups and revisions, load the film's voice records from its guide. If absent, create them there or link one cast file. Give each speaker a stable name with aliases, a short reusable description in the prompt language, and a listening reference when available. Use a clear line from a retained take with the file and time range. Record the performance language, accent, apparent age, register, timbre, articulation, pace, cadence and relevant pronunciations. Mark untested casting as provisional. Keep voices and clips specific to this film.
@@ -53,7 +72,7 @@ Adapt the sequence to the request. For example, a director can approve character
 
 Establish the emotional premise, intended format, length range, language, audience and practical limits as they become relevant. Start from a first image and an ending. A useful five-beat draft is a hook, personal stakes, a change the lead cannot undo, a choice or discovery, and its aftermath. Use the story's own structure when that fits better. Give proposed start and end times, check their sum and mark optional changes.
 
-Write one scene at a time when requested. Give each line a physical action and leave room for the listener's reaction. Try the lines aloud before committing seconds. Make silence available. A mother straightening a pleat can be the opening action. Ask about the relationship, the change or the final feeling before polishing camera details.
+Write one scene at a time when requested. Give each line a physical action and leave room for the listener's reaction. Try the lines aloud before committing seconds. Every draft and changed line goes through [the script pass](references/script-pass.md) before boards, and the pacing editor checks it against [giving beats time](references/pacing.md). Make silence available. A mother straightening a pleat can be the opening action. Ask about the relationship, the change or the final feeling before polishing camera details.
 
 ### 2. Establish the drawing style
 
@@ -69,11 +88,13 @@ For recurring rooms, establish doors, windows, practical lights, travel routes a
 
 ### 4. Direct the scene
 
-Once the user is ready for boards, break the approved scene into readable shots. Map screen direction, eye lines, geography and what changes. Choose where a held wide can carry more than a string of cuts. Compose actual start and end pictures where needed. Time the dialogue in the intended language, including pauses and subtitle reading space. Review the board or a rough timed sequence with the director before committing motion.
+Pick [who leads the scene](references/scenes/README.md) by what the viewer should feel change, and bring in [sound](references/sound/README.md) at the plan. When distance, height or a camera move matters, [block it in 3D](references/blocking.md) so the director can try angles before anything is drawn.
+
+Once the user is ready for boards, break the approved scene into readable shots. Choose what each shot is for with [choosing shots](references/shot-selection.md). Map screen direction, eye lines, geography and what changes. Choose where a held wide can carry more than a string of cuts. Compose actual start and end pictures where needed. Time the dialogue in the intended language, including pauses and subtitle reading space. Review the board or a rough timed sequence with the director before committing motion.
 
 ### 5. Choreograph and write timed prompts
 
-Read [directing a take with numbered pictures](references/numbered-boards.md) before preparing a model input or writing a multi-shot prompt. Choose between native reference slots, real start and end frames, or a numbered board with a removable leader. Make the roles explicit and save the reviewed input order, timing and edit plan.
+Read [directing a take with numbered pictures](references/prompts/numbered-boards.md) before preparing a model input or writing a multi-shot prompt. Choose between native reference slots, real start and end frames, or a numbered board with a removable leader. Make the roles explicit and save the reviewed input order, timing and edit plan.
 
 Work backwards from the decisive image. For each movement specify preparation, action, contact or decision, consequence and recovery. Each clash must change something. Use hair, cloth and weight transfer to show momentum. Vary spacing and holds to help the audience read both action and stillness. A video prompt follows the approved direction. Avoid assuming the model can enforce frame timing. Ask whether the essential change reads clearly.
 

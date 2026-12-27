@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story board</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbf8f2;--ink:#241c17;--soft:#6d6057;--line:#ddd3c5;--card:#fff;--warn:#9a3412;--plant:#2f6b45;--remind:#6b5a2f;--turn:#8a3b12;--pay:#4a51a8}
+@media(prefers-color-scheme:dark){:root{--bg:#16130f;--ink:#efe7dc;--soft:#ab9d8f;--line:#3a322a;--card:#1f1b16;--warn:#f0a07a;--plant:#8fcfa8;--remind:#d9c48a;--turn:#f0a07a;--pay:#aab0f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:1120px;margin:auto;padding:24px 16px 80px}h1{font-size:1.7rem;margin:0 0 4px}h2{font-size:1.3rem;margin:0}h3{font-size:.95rem;margin:18px 0 4px}
+p{margin:.4em 0}small,.meta{color:var(--soft)}a{color:inherit}ul{margin:.3em 0;padding-left:1.2em}.plain{list-style:none;padding:0}
+section,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.85rem}th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top;overflow-wrap:normal}th[scope=row]{min-width:9em}
+.r{font-size:.78rem;font-weight:600;white-space:nowrap;display:inline-block}.plants{color:var(--plant)}.reminds{color:var(--remind)}.turns{color:var(--turn)}.pays-off{color:var(--pay)}
+.tags button,#clear{font:inherit;font-size:.85rem;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:5px 9px;margin:0 6px 6px 0;cursor:pointer}.tags button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}figure{margin:0}img,.none{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+.none{display:grid;place-items:center;border:1px dashed var(--line);color:var(--soft)}figcaption{font-size:.88rem;margin-top:6px}.warn{color:var(--warn)}[hidden]{display:none}
+</style></head><body><main>
+<h1>{{TITLE}} · Story board</h1><p class="meta">Why each scene exists, what it prepares or pays off, and the real examples behind each shot. Press a tag to filter.</p>
+<p id="now" hidden><span></span> <button type="button" id="clear">Show all scenes</button></p>
+<div class="box"><h2>Threads through the story</h2><div class="scroll"><table><thead><tr><th></th>{{GRID}}</tr></thead><tbody>{{ROWS}}</tbody></table></div></div>
+<details class="box"><summary><b>Still open</b></summary><ul>{{HOLES}}</ul></details>
+{{BODY}}
+</main><script>
+const all=[...document.querySelectorAll('section')],now=document.getElementById('now');
+function pick(tag){for(const s of all)s.hidden=!!tag&&!s.dataset.tags.split('|').includes(tag);for(const b of document.querySelectorAll('.tags button'))b.setAttribute('aria-pressed',b.textContent===tag);now.hidden=!tag;now.firstElementChild.textContent=tag?'Showing: '+tag:'';}
+document.addEventListener('click',e=>{if(e.target.matches('.tags button')){pick(e.target.getAttribute('aria-pressed')==='true'?'':e.target.textContent)}else if(e.target.id==='clear'||e.target.closest('th a'))pick('')});
+</script></body></html>

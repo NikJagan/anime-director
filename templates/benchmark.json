@@ -1,0 +1,16 @@
+{
+  "scene": "action",
+  "beat": "A near miss, then the answer",
+  "clip": "Scenes/Yard/take-01.mp4",
+  "from": 0.25,
+  "to": 6.5,
+  "prompt": "Scenes/Yard/prompt.txt",
+  "references": ["Scenes/Yard/board.png"],
+  "settings": {"model": "the exact model name", "seconds": 9, "size": "1080p"},
+  "timing": [
+    {"part": "The blade passes her ear", "asked": [1.2, 2.2], "got": [1.1, 1.3]},
+    {"part": "He slides back and stops", "asked": [5.0, 6.5], "got": [4.2, 6.4]}
+  ],
+  "works": ["The high angle shows the distance first, so we know how little she moved"],
+  "avoid": ["The face she pulls after the hit"]
+}

@@ -1,58 +1,229 @@
 # Anime Director
 
-A portable production team for original animated films. Start with a creative question, work through a timed scene and compare the finished cut with the intended performance. The same briefs work in Codex, Claude Code or a plain chat with file access.
+An anime production house you direct from Claude Code or Codex. Specialists handle story, scenes, shots, pictures and sound, separate reviewers check their work, and every result teaches the next one.
 
-## Start here
+You make the creative choices. Nothing is bought, and no rule is added, without your yes.
 
-1. Open this checkout as the project. Keep film materials, review evidence, provider settings and secrets in a separate directory. Give the host read access to the specific film when required.
-2. In Claude Code use `/anime-director`. In Codex use `$anime-director`. In other hosts load [AGENTS.md](AGENTS.md), the [director skill](skills/anime-director/SKILL.md) and [role instructions](team/roles.json). The host must support delegation to run reviewers separately.
-3. Try this assignment with a short scene you own.
+<!-- chart: python tools/studio.py sync -->
+## How a scene moves
 
-> Find the first frame where the listener knows the speaker is lying. Give me a silent staging and the shortest spoken version. Have comedy, dialogue and picture assess it separately. Preserve the current artwork. Report a specific edit and the evidence that would justify a pickup. No generation.
+```mermaid
+flowchart TD
+  you(["You, the director"]) <-->|"choices and approvals"| boss["Orchestrator"]
+  boss --> s_idea["Idea"]
+  s_idea --> pick{"What should the<br/>viewer feel change?"}
+  pick -->|"Who has the upper hand"| action(["Action director"])
+  action --> s_plan
+  pick -->|"How we see someone, through a laugh"| comedy(["Comedy director"])
+  comedy --> s_plan
+  pick -->|"How close we feel to a person or place"| slice_of_life(["Slice of life director"])
+  slice_of_life --> s_plan
+  pick -->|"What two people know or want from each other"| dialogue(["Dialogue director"])
+  dialogue --> s_plan
+  s_plan["Plan"] --> s_script["Script"]
+  s_script["Script"] -->|READY| s_shots["Shots"]
+  s_shots["Shots"] -->|READY| s_pictures["Pictures"]
+  s_pictures["Pictures"] -->|PASS| s_animatic["Animatic"]
+  s_animatic["Animatic"] -->|READY| s_motion["Motion"]
+  s_motion["Motion"] -->|PASS| s_takes["Takes"]
+  s_takes["Takes"] -->|PASS| s_cut["Cut"]
+  s_cut["Cut"] -->|PASS + READY| s_lessons["Lessons"]
+  sound(["Sound department<br/>led by the sound director"]) -.-> s_plan & s_animatic & s_cut
+  log[("Learning log:<br/>every result and<br/>what you said")] --> s_lessons
+  s_cut -.-> log
+  s_takes -.-> log
+  s_pictures -.-> log
+  s_lessons -->|"wins on fresh shots, and you say yes"| rules["Better prompts, agents<br/>and order of work"]
+  rules -.->|next shot| boss
+  shelf[("Clips you approved,<br/>and a real example<br/>for every shot")] -.-> s_shots & s_motion
+  s_takes -.->|"you call it a benchmark"| shelf
+  classDef person fill:#f6d58a,stroke:#8a5a00,color:#2b1c00
+  classDef lead fill:#cfe3d4,stroke:#2f6b45,color:#10281a
+  classDef learn fill:#d9dcf5,stroke:#4a51a8,color:#171a45
+  class you person
+  class sound,action,comedy,slice_of_life,dialogue lead
+  class log,s_lessons,rules,shelf learn
+```
 
-Use the [scene card](templates/scene.md) in your film folder. Read the [studio research](docs/studio.md) for the decisions behind the team and the [failure checks](docs/checks.md) for concrete tests.
+| Stage | Who works, in order | Must pass | You |
+|---|---|---|---|
+| **Idea** | Reference researcher | Your choice | Choose the idea. |
+| **Plan** | Scene's lead, then music director and sound designer, then sound director | Your choice | Choose the moment, the angles to try and the feeling of the music. |
+| **Script** | Screenwriter, then script doctor, then story editor and dialogue editor and scene's lead, then pacing editor | script doctor (READY), pacing editor (READY) | Approve the script. |
+| **Shots** | Reference researcher, then space director, then shot director, then layout director and scene's lead and pacing editor | pacing editor (READY) | Pick references and camera angles, and approve the shot list. |
+| **Pictures** | Style reviewer and production supervisor | style reviewer (PASS), production supervisor (PASS) | Choose the pictures. Approve any paid API use. |
+| **Animatic** | Picture editor and sound director, then scene's lead and pacing editor | pacing editor (READY) | Approve the timing and the music idea. |
+| **Motion** | Motion director, then style reviewer and production supervisor | style reviewer (PASS), production supervisor (PASS) | Approve the exact paid run. |
+| **Takes** | Style reviewer and production supervisor, then picture editor | style reviewer (PASS), production supervisor (PASS) | Keep, recut or redo. Say when one is a benchmark. |
+| **Cut** | Picture editor and dialogue editor, then music director and sound designer, then sound director, then scene's lead and pacing editor and mix checker | pacing editor (READY), mix checker (PASS) | Approve the scene, with your own ears. |
+| **Lessons** | Production supervisor | Your choice | Pick between blind pairs. Only you make a rule. |
 
-## Who does what
+The orchestrator calls two to four specialists for a decision, never the whole list.
 
-The parent directs, records decisions and allocates work. Twelve roles are available on demand.
+## The team
 
-| Stage | Members | Deliverable |
-|---|---|---|
-| Development | Reference researcher, screenwriter, story editor | Evidence, a playable scene, continuity and payoff |
-| Performance | Dialogue editor, comedy editor | Timed delivery, audience knowledge and reactions |
-| Staging | Layout director, action editor, motion director | Geography, contact, camera and prompt |
-| Edit | Picture editor, sound editor | Cut boundaries, breathing room, voice, effects and score |
-| Independent checks | Style reviewer, production supervisor | Two decisions at input and again on the actual result |
+Rounded boxes lead, six-sided boxes check, square boxes make.
 
-Each role has its own [brief](team/roles.json). The central instructions define dependencies. A reviewer may ask for missing material. A review never authorizes spending.
+```mermaid
+flowchart LR
+  boss["Orchestrator"]
+  subgraph story_d["Story"]
+    reference_researcher["Reference researcher"]
+    screenwriter["Screenwriter"]
+    script_doctor{{"Script doctor"}}
+    story_editor["Story editor"]
+    dialogue_editor["Dialogue editor"]
+  end
+  boss --> story_d
+  subgraph scene_d["Scene directors"]
+    action_director(["Action director"])
+    comedy_director(["Comedy director"])
+    slice_of_life_director(["Slice of life director"])
+    dialogue_director(["Dialogue director"])
+  end
+  boss --> scene_d
+  subgraph shots_d["Shots and time"]
+    pacing_editor{{"Pacing editor"}}
+    shot_director["Shot director"]
+    space_director["Space director"]
+    layout_director["Layout director"]
+  end
+  boss --> shots_d
+  subgraph pictures_d["Pictures and motion"]
+    style_reviewer{{"Style reviewer"}}
+    motion_director["Motion director"]
+    picture_editor["Picture editor"]
+    production_supervisor{{"Production supervisor"}}
+  end
+  boss --> pictures_d
+  subgraph sound_d["Sound"]
+    sound_director(["Sound director"])
+    music_director["Music director"]
+    sound_designer["Sound designer"]
+    mix_checker{{"Mix checker"}}
+  end
+  boss --> sound_d
+```
+<!-- end chart -->
 
-## Local tools
+## New here: your first film
 
-Python 3.11+ with the standard library. The checked-in adapters work without a Python setup.
+1. **Get the toolkit and see what your computer has.**
+
+   ```sh
+   git clone https://github.com/NikJagan/anime-director.git
+   cd anime-director
+   python tools/film.py setup
+   ```
+
+   You need Python 3.11 or newer. The list says what each other program is for. There are no packages to install.
+
+2. **Start a film** in a new folder outside the toolkit.
+
+   ```sh
+   python tools/film.py new "../My film" "The dropped cup"
+   ```
+
+3. **Open the toolkit folder** in Claude Code or Codex and add your film as a second folder. In a terminal that is `claude --add-dir "../My film"` or `codex --add-dir "../My film"`.
+
+4. **Type** `/anime-director` in Claude Code or `$anime-director` in Codex, and say what you have. One feeling, picture or line is enough.
+
+   > I want a two-minute film about a girl who finds out her little brother has been lying to protect her.
+
+5. **Make one short scene all the way through** before planning the rest. You will learn more from one finished scene than from ten plans.
+
+| You decide | When |
+|---|---|
+| The idea, and the one moment a scene exists for | Before the script |
+| The script, then the camera angles | Before drawing |
+| Which pictures to keep, and the timing | Before motion |
+| Each paid run, with its top cost | Every time |
+| The final cut | At the end |
+
+## Coming back to a film
 
 ```sh
-python tools/studio.py plan draft comedy background
-python tools/studio.py plan action motion input
-python tools/studio.py check
-python tools/test_studio.py
-python tools/studio.py stamp direction.txt settings.json reference01.png reference02.png
+python tools/film.py use "../My film"
+python tools/film.py status
 ```
 
-Run the last command from the appropriate location with real paths. Keep the digest and evidence in the film directory. Reordering different references changes the digest. The planner lists roles and the check validates the adapters. Neither tool invokes a model, watches files or certifies artwork.
+`use` is only needed once. `status` shows the newest handoff note, each scene's stage, who works next, what must pass, what you have to decide and which results still need your reaction.
 
-Edit **team/roles.json** once and run `python tools/studio.py sync` and `python tools/studio.py check`. Commit the regenerated .claude, .codex and .agents files with the change. Keep reusable craft guidance in skills/anime-director. Add film-specific overrides in the film directory. Restart or reload the host project after changing agent definitions.
+Then open the toolkit as before and say what you want:
 
-## Optional Windows handoff
+| You want to | Say or run |
+|---|---|
+| Carry on | "Continue from the last note" |
+| Start a scene | `python tools/film.py scene "Kitchen" --type comedy` |
+| Fix one thing | Name the scene, the second and what feels wrong. Work goes back only as far as it must |
+| Try camera angles | "Block this scene in 3D" |
+| React to a result | "I like this one, but the hand is wrong." Your words are saved as they are |
+| Set a standing rule | "Always" or "never". It applies from the next prompt |
+| Stop for today | "Leave a handoff note" |
 
-From this directory in PowerShell, check the installed Codex executable first.
+**Already have a film made another way?** Point `use` at its folder. Your files stay as they are. Add a `scene.md` from [templates](templates/scene.md) to a scene when you want `status` to follow it.
 
-```powershell
-.\tools\ask-codex.ps1 -Check
-.\tools\ask-codex.ps1 -Question "Review the scene template for missing listener cues."
+## Who leads a scene
+
+What the viewer should feel change picks the director.
+
+| If this changes | Lead |
+|---|---|
+| Who has the upper hand | Action director |
+| How we see someone, through a laugh | Comedy director |
+| How close we feel to a person or place | Slice of life director |
+| What two people know or want from each other | Dialogue director |
+
+The sound department joins at the plan, so music has room to land. See [scene directors](skills/anime-director/references/scenes/README.md) and [sound](skills/anime-director/references/sound/README.md).
+
+```sh
+python tools/studio.py scene comedy
+python tools/studio.py stage script --scene comedy
+python tools/studio.py plan music
 ```
 
-The second command runs a real ephemeral read-only Codex request using the local user's own sign-in and may consume usage. It forwards the supplied question on standard input. It does not share credentials with Claude. Supply `-CodexPath` if the installed executable is outside discovery. Claude Desktop needs authorized local file access and a shell-capable environment to run the helper. File-only hosts can still use the briefs. No account bridge or background service is required.
+## How it learns
 
-[Codex non-interactive mode](https://developers.openai.com/codex/noninteractive) · [Claude Code agents](https://code.claude.com/docs/en/sub-agents) · [Claude Code skills](https://code.claude.com/docs/en/skills)
+Every result is logged with its prompt, its checks and what you said. When the same thing shows up in two shots, an agent can suggest a lesson. It is tried on fresh shots, and you pick between A and B without knowing which is new. Three wins and your yes make it a rule. Lessons that stop helping are removed, and each stage keeps five at most.
 
-Private distribution. No public license or film asset rights are granted by this checkout.
+Your film's records stay in your film folder. See [the learning loop](skills/anime-director/references/learning.md).
+
+## What each part needs
+
+| For | You need |
+|---|---|
+| Story, scenes, shots and reviews | Claude Code or Codex |
+| Pictures | Codex CLI signed in to ChatGPT, or ChatGPT in a browser, or an OpenAI API key |
+| 3D scenes | Chrome or Edge |
+| Animation | An account with a video model such as Kling. You approve each run |
+| Cutting, sound and measuring | [FFmpeg](https://ffmpeg.org/) |
+
+[Using the tools](docs/tools.md) covers pictures, 3D, timing, paid runs and the checks that run by themselves.
+
+## Change the team
+
+Edit [roles](team/roles.json), [order of work](team/pipeline.json) or [scene types](team/scenes.json), then:
+
+```sh
+python tools/studio.py sync
+python -m unittest discover -s tools
+```
+
+`sync` rebuilds the agent files and the flow charts above. Restart the session afterwards. Rules for one film belong in that film's folder.
+
+## If something fails
+
+| Problem | Try |
+|---|---|
+| `/anime-director` is missing | Open the toolkit folder itself, then restart the session |
+| "Adapter drift" or an old flow chart | `python tools/studio.py sync` |
+| "This exact package still needs a PASS" | Something changed since the review. Have it reviewed again |
+| "No unused approval" | Look at the files and cost, then approve again. Each yes works once |
+| "No film chosen" | `python tools/film.py use "path/to/film"` |
+| Codex says it reached a limit | Wait for your plan to reset, or use another `--with` |
+
+## Read more
+
+[Orchestrator rules](AGENTS.md) · [Director skill](skills/anime-director/SKILL.md) · [Research behind the team](docs/studio.md) · [Research behind the scenes](docs/scene-research.md) · [Failures and who fixes them](docs/checks.md)
+
+The humanizer is by Siqi Chen, under the [MIT License](skills/humanizer/LICENSE). three.js is under the [MIT License](tools/blockout/vendor/three.LICENSE). The rest of this repo has no public license yet. It contains no film art, and none should be added.

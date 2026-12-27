@@ -1,0 +1,200 @@
+{
+ "about": "Order of work for one scene. Each inner list runs together. The next list starts after the parent has settled the notes. A gate must be met before the next stage. 'scene-director' means the lead chosen in scenes.json.",
+ "stages": [
+  {
+   "name": "idea",
+   "goal": "One sentence for what changes, and the final image.",
+   "waves": [
+    [
+     "reference-researcher"
+    ]
+   ],
+   "deliverable": "templates/scene.md, Decision and scope",
+   "gate": {},
+   "director": "Choose the idea."
+  },
+  {
+   "name": "plan",
+   "goal": "One moment the scene exists for, and where sound helps it.",
+   "waves": [
+    [
+     "scene-director"
+    ],
+    [
+     "music-director",
+     "sound-designer"
+    ],
+    [
+     "sound-director"
+    ]
+   ],
+   "deliverable": "templates/scene.md, Plan, and a first templates/cues.csv, and a scene record from templates/scene-record.json",
+   "gate": {},
+   "director": "Choose the moment, the angles to try and the feeling of the music."
+  },
+  {
+   "name": "script",
+   "goal": "A scene that works silently, then with the fewest lines.",
+   "waves": [
+    [
+     "screenwriter"
+    ],
+    [
+     "script-doctor"
+    ],
+    [
+     "story-editor",
+     "dialogue-editor",
+     "scene-director"
+    ],
+    [
+     "pacing-editor"
+    ]
+   ],
+   "deliverable": "Clean script and templates/beats.csv",
+   "gate": {
+    "script-doctor": "READY",
+    "pacing-editor": "READY"
+   },
+   "director": "Approve the script."
+  },
+  {
+   "name": "shots",
+   "goal": "The fewest shots that carry the beats.",
+   "waves": [
+    [
+     "reference-researcher"
+    ],
+    [
+     "space-director"
+    ],
+    [
+     "shot-director"
+    ],
+    [
+     "layout-director",
+     "scene-director",
+     "pacing-editor"
+    ]
+   ],
+   "deliverable": "A checked reference for every shot, a 3D scene when space matters, templates/shots.md and an updated beats.csv",
+   "gate": {
+    "pacing-editor": "READY"
+   },
+   "director": "Pick references and camera angles, and approve the shot list."
+  },
+  {
+   "name": "pictures",
+   "goal": "Approved boards in the film's own drawing style.",
+   "waves": [
+    [
+     "style-reviewer",
+     "production-supervisor"
+    ]
+   ],
+   "deliverable": "One package per picture, made with tools/make_image.py",
+   "gate": {
+    "style-reviewer": "PASS",
+    "production-supervisor": "PASS"
+   },
+   "director": "Choose the pictures. Approve any paid API use."
+  },
+  {
+   "name": "animatic",
+   "goal": "The boards timed with voices, music and key effects before any motion is bought.",
+   "waves": [
+    [
+     "picture-editor",
+     "sound-director"
+    ],
+    [
+     "scene-director",
+     "pacing-editor"
+    ]
+   ],
+   "deliverable": "Timed board cut with scratch voices and cues.csv in exact times",
+   "gate": {
+    "pacing-editor": "READY"
+   },
+   "director": "Approve the timing and the music idea."
+  },
+  {
+   "name": "motion",
+   "goal": "One feasible prompt per take.",
+   "waves": [
+    [
+     "motion-director"
+    ],
+    [
+     "style-reviewer",
+     "production-supervisor"
+    ]
+   ],
+   "deliverable": "Prompt, ordered references, settings and cost ceiling",
+   "gate": {
+    "style-reviewer": "PASS",
+    "production-supervisor": "PASS"
+   },
+   "director": "Approve the exact paid run."
+  },
+  {
+   "name": "takes",
+   "goal": "Know what each take gives you before buying another.",
+   "waves": [
+    [
+     "style-reviewer",
+     "production-supervisor"
+    ],
+    [
+     "picture-editor"
+    ]
+   ],
+   "deliverable": "Usable ranges with frame numbers, and a suggested benchmark card when a take is that good",
+   "gate": {
+    "style-reviewer": "PASS",
+    "production-supervisor": "PASS"
+   },
+   "director": "Keep, recut or redo. Say when one is a benchmark."
+  },
+  {
+   "name": "cut",
+   "goal": "The scene at full speed, with voices, effects, music and silence.",
+   "waves": [
+    [
+     "picture-editor",
+     "dialogue-editor"
+    ],
+    [
+     "music-director",
+     "sound-designer"
+    ],
+    [
+     "sound-director"
+    ],
+    [
+     "scene-director",
+     "pacing-editor",
+     "mix-checker"
+    ]
+   ],
+   "deliverable": "Review cut and change list, and an up-to-date story board page",
+   "gate": {
+    "pacing-editor": "READY",
+    "mix-checker": "PASS"
+   },
+   "director": "Approve the scene, with your own ears."
+  },
+  {
+   "name": "lessons",
+   "goal": "What this scene taught us, tested before it becomes a rule.",
+   "waves": [
+    [
+     "production-supervisor"
+    ]
+   ],
+   "deliverable": "At most three proposed changes from tools/learn.py review",
+   "gate": {},
+   "director": "Pick between blind pairs. Only you make a rule."
+  }
+ ]
+}

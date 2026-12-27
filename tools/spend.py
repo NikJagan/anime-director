@@ -1,0 +1,77 @@
+"""Record the director's approval for one paid run, and use it once.
+
+An approval covers these exact files, one service and a top cost. Change a file and it no longer counts.
+This is a guard against accidents. The hard limits are the spending cap and the key at the provider.
+"""
+import argparse
+import datetime
+from pathlib import Path
+import sys
+
+import records
+import studio
+
+
+def now():
+    return datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def log(files):
+    return Path(files[0]).resolve().parent / "approvals.json"
+
+
+def read(files):
+    return records.read(log(files), [])
+
+
+def approve(files, service, top_cost, unit, words):
+    if not words.strip():
+        raise ValueError("Copy the director's own words. An agent can't approve a paid run.")
+    if not top_cost > 0:
+        raise ValueError("Give the most this run may cost.")
+    digest = studio.stamp(files)
+    with records.change(log(files), []) as items:
+        items.append({"digest": digest, "service": service, "top_cost": top_cost, "unit": unit,
+                      "words": words, "at": now(), "used": None})
+    return digest
+
+
+def use(files, service, cost, unit):
+    """Spend one approval. Call this just before the paid request. It is used up even if the request then fails."""
+    digest = studio.stamp(files)
+    if log(files).is_file():
+        with records.change(log(files), []) as items:  # Two runs can't both take the same yes.
+            for item in items:
+                if (item["digest"], item["service"], item["unit"], item["used"]) == (digest, service, unit, None) and 0 <= cost <= item["top_cost"]:
+                    item["used"] = {"at": now(), "expected_cost": cost}
+                    return item
+    raise ValueError(f"No unused approval for this exact {service} run at {cost} {unit}. Show the director the files and "
+                     "the cost, then record their yes with: python tools/spend.py approve")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    command = parser.add_subparsers(dest="command", required=True)
+    item = command.add_parser("approve", help="Record the director's yes for one run")
+    item.add_argument("files", nargs="+", help="Everything that will be sent, in order: prompt, settings, pictures")
+    item.add_argument("--service", required=True, help="For example openai or kling")
+    item.add_argument("--top-cost", type=float, required=True)
+    item.add_argument("--unit", required=True, help="For example USD or credits")
+    item.add_argument("--words", required=True, help="The director's own words")
+    command.add_parser("show", help="List approvals beside these files").add_argument("files", nargs="+")
+    args = parser.parse_args()
+    if args.command == "approve":
+        print("Approved once: " + approve(args.files, args.service, args.top_cost, args.unit, args.words)[:12])
+    else:
+        digest = studio.stamp(args.files)
+        for item in read(args.files):
+            state = "used" if item["used"] else "ready" if item["digest"] == digest else "files changed"
+            print(f"{state}: {item['service']}, up to {item['top_cost']} {item['unit']}, {item['at']}")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    try:
+        main()
+    except (OSError, ValueError, KeyError) as error:
+        sys.exit(str(error))

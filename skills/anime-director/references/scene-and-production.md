@@ -34,7 +34,7 @@ Keep this in a table or one short card per shot.
 | Audio | Exact words, language, voice reference if available, sound cues, pause, subtitle reading time |
 | Handoff | Last pose, direction of travel, next shot and concrete rejection criteria |
 
-For connected beats with several visual roles, use the [numbered reference and prompt guide](numbered-boards.md). For a single direct shot, a compact prompt can follow this pattern.
+For connected beats with several visual roles, use the [numbered reference and prompt guide](prompts/numbered-boards.md). For a single direct shot, a compact prompt can follow this pattern.
 
 > Use the supplied first frame for composition. Keep the agreed drawing rules, character identity, lighting and positions. During the first interval show the preparation. In the second interval show the single important change and its physical consequence. In the final interval settle into the stated pose. Give the camera one clear instruction. Specify the words or silence and the required sound. Keep captions outside the generated picture.
 

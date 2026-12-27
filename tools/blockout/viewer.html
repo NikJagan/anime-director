@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene blockout</title>
+<meta name="claude:search" content="A 3D blockout of a film scene with simple stand-in figures. Step through the story beats, switch camera angles, look through a character's eyes, move the camera freely and keep the angles you like. Also known as previs, a 3D storyboard or a camera planner.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15121d);--ink:light-dark(#1d1830,#f2eef8);--soft:light-dark(#5d5773,#b3abc6);--line:light-dark(#d9d5e3,#3a3449);--on:light-dark(#2f2a63,#cfc6ff);--onink:light-dark(#fff,#17131f);--hot:light-dark(#a92f2a,#ff9a8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1500px;margin:auto;padding:14px 16px 40px;display:grid;gap:14px}
+h1{font-size:24px;line-height:1.15;margin:0}h2{font-size:16px;margin:0}p{margin:0;max-width:68ch}
+.soft{color:var(--soft)}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-height:66vh;background:#2b2140;overflow:hidden;border-radius:6px}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#label{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:4px;background:#17131fd9;color:#fff;font-size:14px;max-width:70%;pointer-events:none}
+#line{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:clamp(15px,2.2vw,24px);text-shadow:0 1px 3px #000,0 0 2px #000;pointer-events:none;padding:0 12px}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--on)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true],button.main{background:var(--on);color:var(--onink);border-color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#beats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+#beats button{flex:none;scroll-snap-align:start;max-width:210px}
+#cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+#cams button{display:grid;align-content:start;gap:2px}#cams small{font-size:14px;line-height:1.35;opacity:.85}
+label{display:flex;gap:10px;align-items:center}input[type=range]{width:170px;height:44px;accent-color:var(--on)}
+textarea{width:100%;min-height:130px;font:16px/1.45 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+main{grid-template-areas:"head" "view" "beats" "side" "tools"}header{grid-area:head}#view{grid-area:view}#beats{grid-area:beats}#side{grid-area:side;display:grid;gap:12px;align-content:start}#tools{grid-area:tools;display:grid;gap:12px}
+summary{min-height:44px;padding-top:10px;cursor:pointer}
+@media(min-width:900px){main{grid-template:"head side" auto "view side" auto "beats side" auto "tools side" 1fr/minmax(0,1fr) minmax(260px,340px);column-gap:24px}#cams{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="title">Scene blockout</h1><p class="soft">Drag the picture to look around. Scroll or pinch to move closer. Right-drag or two fingers to slide.</p></header>
+<div id="view"><div id="stage"><div id="label"></div><div id="line"></div></div></div>
+<section id="side"><div><h2 id="beatname"></h2><p id="beatnote" class="soft"></p><p id="beatstate" class="soft"></p></div><div id="cams"></div></section>
+<div id="tools">
+<div class="row"><button id="prev">Back</button><button id="playshot" class="main">Play this shot</button><button id="next">Next</button><button id="playall">Play all</button><button id="keep">Keep this angle</button><button id="map" aria-pressed="true">Map</button><button id="grid" aria-pressed="false">Grid</button>
+<label for="lens">Lens <input id="lens" type="range" min="14" max="120" step="1"> <output id="mm" for="lens"></output></label></div>
+<details id="notes"><summary>Your chosen angles, to copy and send</summary><textarea id="out" readonly aria-label="Your chosen angles"></textarea><div class="row" style="margin-top:8px"><button id="copy">Copy</button><button id="reset">Clear my angles</button></div></details>
+</div>
+<nav id="beats" aria-label="Story beats"></nav>
+</main>
+<!--LIB-->
+<script>
+{
+const S = /*SCENE*/null;
+const T = THREE, $ = id => document.getElementById(id), V = a => new T.Vector3(a[0], a[1], a[2]);
+const rad = d => d * Math.PI / 180, mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
+document.title = S.title; $('title').textContent = S.title;
+
+// ---------- picture
+const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.shadowMap.enabled = true; renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+$('stage').prepend(renderer.domElement);
+const scene = new T.Scene(), eye = new T.PerspectiveCamera(40, 16 / 9, .04, 400), plan = new T.OrthographicCamera(-6, 6, 6, -6, .1, 80);
+const sky = S.sky || ['#8f6fb8', '#e08fb6'];
+{ const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), f = g.createLinearGradient(0, 0, 0, 256);
+  f.addColorStop(0, sky[0]); f.addColorStop(.5, sky[1]); f.addColorStop(1, sky[1]); g.fillStyle = f; g.fillRect(0, 0, 4, 256);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace;
+  scene.add(new T.Mesh(new T.SphereGeometry(180, 24, 16), new T.MeshBasicMaterial({map: t, side: T.BackSide, fog: false}))); }
+scene.add(new T.HemisphereLight('#ffe9f4', '#5b4a55', 2.1));
+const sun = new T.DirectionalLight('#ffd9b8', 2.4), sunAt = V(S.sun || [7, 5, -4]);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -9, right: 9, top: 9, bottom: -9, far: 40}); sun.shadow.normalBias = .03;
+sun.position.copy(sunAt); scene.add(sun, sun.target);
+const paint = (color, opacity = 1) => new T.MeshLambertMaterial({color, transparent: opacity < 1, opacity, side: T.DoubleSide});
+const put = (geo, mat, parent = scene, cast = true) => { const m = new T.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m; };
+
+const SET = {
+  box: o => { const m = put(new T.BoxGeometry(...o.size), paint(o.color, o.opacity)); m.position.set(...o.at); m.rotation.y = rad(o.turn || 0); m.castShadow = o.shadow !== false; },
+  ground: o => { const m = put(new T.PlaneGeometry(...o.size), paint(o.color, o.opacity), scene, false); m.rotation.x = -Math.PI / 2; m.position.set(...o.at); },
+  hills: o => { for (let i = 0; i < 16; i++) { const m = put(new T.SphereGeometry(1, 16, 10), paint(o.color), scene, false); m.position.set((i - 7.5) * 17 + (i * 37 % 9), -3, o.z - (i * 13 % 11)); m.scale.set(17, 8 + (i * 29 % 8), 6); } },
+  palm: o => { const h = o.height || 5, t = put(new T.CylinderGeometry(.07, .12, h, 7), paint('#4d3a4e')); t.position.set(o.at[0], h / 2, o.at[2]);
+    for (let i = 0; i < 7; i++) { const l = put(new T.ConeGeometry(.22, 1.7, 4), paint(o.color || '#3f4a4c')), a = i * .9; l.position.set(o.at[0] + Math.sin(a) * .7, h - .1, o.at[2] + Math.cos(a) * .7); l.rotation.set(Math.cos(a) * 1.9, 0, -Math.sin(a) * 1.9); } },
+  tree: o => { const h = o.height || 4, t = put(new T.CylinderGeometry(.15, .25, h, 8), paint('#5b4236')), c = put(new T.SphereGeometry(h * .4, 12, 9), paint(o.color || '#4d6b45')); t.position.set(o.at[0], h / 2, o.at[2]); c.position.set(o.at[0], h, o.at[2]); }
+};
+for (const o of S.set) SET[o.type](o);
+
+// ---------- people
+const UP = new T.Vector3(0, 1, 0), STAND = {at: [0, 0, 0], face: 0, hips: [0, .92, 0], lean: [0, 0], twist: 0, rh: [-.27, .82, .08], lh: [.27, .82, .08], rf: [-.11, 0, 0], lf: [.11, 0, 0], dir: [0, 0, 1], grip: .1, both: -1, look: [0, 1.5, 0], roll: 0};
+const span = (m, a, b) => { m.position.copy(a).add(b).multiplyScalar(.5); m.scale.y = Math.max(a.distanceTo(b), .001); m.quaternion.setFromUnitVectors(UP, b.clone().sub(a).normalize()); };
+const bend = (a, b, l1, l2, pole) => { // two bones from a to b, bending towards pole
+  const d = b.clone().sub(a), len = Math.min(Math.max(d.length(), .05), (l1 + l2) * .999); d.normalize();
+  const x = (l1 * l1 - l2 * l2 + len * len) / (2 * len), y = Math.sqrt(Math.max(l1 * l1 - x * x, 0));
+  const side = pole.clone().sub(d.clone().multiplyScalar(pole.dot(d))).normalize();
+  return [a.clone().addScaledVector(d, x).addScaledVector(side, y), a.clone().addScaledVector(d, len)]; };
+const GEAR = {
+  sword: {length: 1.25, make: g => { const b = put(new T.BoxGeometry(.045, 1, .012), paint('#1b1622'), g); b.position.y = .75; const e = put(new T.BoxGeometry(.012, 1, .014), paint('#b9a3ea'), g); e.position.set(.024, .75, 0); const c = put(new T.CylinderGeometry(.06, .06, .02, 14), paint('#d29a3f'), g); c.position.y = .25; const h = put(new T.CylinderGeometry(.018, .018, .25, 8), paint('#2a2026'), g); h.position.y = .125; }},
+  knife: {length: .42, make: g => { const b = put(new T.BoxGeometry(.035, .28, .01), paint('#cfcbd8'), g); b.position.y = .28; const h = put(new T.CylinderGeometry(.017, .017, .14, 8), paint('#2a2026'), g); h.position.y = .07; }},
+  trident: {length: 2.05, make: g => { const gold = paint('#e0a63c'), s = put(new T.CylinderGeometry(.018, .018, 1.7, 8), gold, g); s.position.y = .85; const k = put(new T.SphereGeometry(.04, 10, 8), gold, g); k.position.y = .02; const p = put(new T.ConeGeometry(.045, .38, 4), gold, g); p.position.y = 1.86;
+    for (const x of [-1, 1]) { const c = new T.CatmullRomCurve3([[0, 1.66, 0], [x * .15, 1.68, 0], [x * .17, 1.8, 0], [x * .12, 1.95, 0]].map(V)); put(new T.TubeGeometry(c, 14, .016, 6), gold, g); } }},
+  staff: {length: 1.8, make: g => { const s = put(new T.CylinderGeometry(.02, .02, 1.8, 8), paint('#8a6138'), g); s.position.y = .9; }}
+};
+class Person {
+  constructor(id, o) {
+    this.id = id; this.o = o; this.k = (o.height || 1.7) / 1.7; this.g = new T.Group(); this.g.scale.setScalar(this.k); scene.add(this.g);
+    const skin = paint(o.skin || '#c98a63'), top = paint(o.top || '#777'), low = paint(o.bottom || '#555'), hair = paint(o.hair || '#241a22');
+    const limb = (r1, r2, m) => put(new T.CylinderGeometry(r2, r1, 1, 10), m, this.g);
+    this.p = {torso: limb(.13, .17, top), neck: limb(.05, .05, skin), belt: limb(.145, .14, paint(o.belt || o.bottom || '#555')), ra: limb(.05, .042, top), la: limb(.05, .042, top), rb: limb(.04, .032, skin), lb: limb(.04, .032, skin), rt: limb(.085, .06, low), lt: limb(.085, .06, low), rs: limb(.058, .042, o.skirt ? skin : low), ls: limb(.058, .042, o.skirt ? skin : low)};
+    for (const s of 'rl') { this.p[s + 'h'] = put(new T.SphereGeometry(.05, 10, 8), skin, this.g); this.p[s + 'f'] = put(new T.BoxGeometry(.085, .07, .23), o.boots ? low : skin, this.g); this.p[s + 'k'] = put(new T.SphereGeometry(.061, 10, 8), low, this.g); this.p[s + 'e'] = put(new T.SphereGeometry(.043, 10, 8), skin, this.g); }
+    if (o.skirt) this.p.skirt = put(new T.CylinderGeometry(.16, .3, 1, 18, 1, true), low, this.g);
+    if (o.sash) { this.sash = limb(.035, .055, low); }
+    this.head = new T.Group(); this.g.add(this.head);
+    const skull = put(new T.SphereGeometry(.105, 20, 16), skin, this.head); skull.scale.set(.88, 1.18, .98);
+    const cap = put(new T.SphereGeometry(.116, 20, 14, 0, Math.PI * 2, 0, 1.75), hair, this.head); cap.scale.set(.92, 1.15, 1.02); cap.position.set(0, .018, -.02); cap.rotation.x = -.42;
+    if (o.mask) { const m = put(new T.SphereGeometry(.112, 20, 14), paint(o.mask), this.head); m.scale.set(.84, 1.22, .55); m.position.set(0, -.005, .062); for (const x of [-.038, .038]) { const e = put(new T.BoxGeometry(.045, .011, .02), paint('#17131f'), this.head); e.position.set(x, .025, .119); } }
+    else { const n = put(new T.ConeGeometry(.018, .045, 6), skin, this.head); n.rotation.x = 1.9; n.position.set(0, -.012, .108); for (const x of [-.04, .04]) { const e = put(new T.SphereGeometry(.014, 8, 6), paint('#17131f'), this.head); e.position.set(x, .018, .094); } }
+    this.tail = [0, 1, 2, 3].map(() => limb(.035, .035, hair));
+    this.armour = new T.Group(); this.g.add(this.armour);
+    if (o.armour) { const dark = paint(o.armour); this.p.plate = null; const c = put(new T.CylinderGeometry(.2, .15, .42, 12), dark, this.armour); c.position.y = .3; for (const x of [-1, 1]) for (let i = 0; i < 3; i++) { const s = put(new T.ConeGeometry(.07, .32, 4), dark, this.armour); s.position.set(x * (.25 + i * .04), .5 - i * .07, 0); s.rotation.z = -x * (1.15 + i * .2); } const v = put(new T.ConeGeometry(.035, .05, 4), paint('#b58cff'), this.armour); v.position.set(0, .3, .175); v.rotation.x = Math.PI / 2; this.mark = v; }
+    delete this.p.plate; this.gear = {}; for (const [n, d] of Object.entries(GEAR)) { const g = new T.Group(); d.make(g); g.visible = false; scene.add(g); this.gear[n] = g; }
+    this.eye = new T.Vector3(); this.aim = new T.Vector3(); this.chest = new T.Vector3();
+  }
+  world(v) { return this.g.localToWorld(v.clone()); }
+  set(s, extra) {
+    const g = this.g, p = this.p; g.position.set(...s.at); g.rotation.y = rad(s.face); g.visible = !extra.hide; g.updateMatrixWorld(true);
+    const R = new T.Euler(rad(s.lean[0]), rad(s.twist), rad(s.lean[1]), 'YXZ'), hips = V(s.hips), off = (x, y, z) => new T.Vector3(x, y, z).applyEuler(R).add(hips);
+    const chest = off(0, .5, 0), neck = off(0, .6, .01), hand = {r: V(s.rh), l: V(s.lh)}, main = extra.hand || 'r', other = main === 'r' ? 'l' : 'r';
+    const w = extra.weapon && GEAR[extra.weapon], dir = V(s.dir).normalize();
+    const fit = (h, from) => { const d = h.clone().sub(from); if (d.length() > .57) h.copy(from).addScaledVector(d.normalize(), .57); };
+    const sh = {r: off(-.185, .5, 0), l: off(.185, .5, 0)}; fit(hand[main], sh[main]);
+    if (w && s.both >= 0) hand[other].copy(hand[main]).addScaledVector(dir, (s.both - s.grip) * w.length / this.k);
+    span(p.torso, off(0, .06, 0), chest); span(p.belt, off(0, -.03, 0), off(0, .08, 0)); span(p.neck, off(0, .5, 0), neck);
+    for (const [c, x] of [['r', -1], ['l', 1]]) {
+      const [e, h] = bend(sh[c], hand[c], .3, .28, new T.Vector3(x * .55, -.8, -.45).applyEuler(R)); span(p[c + 'a'], sh[c], e); span(p[c + 'b'], e, h); p[c + 'h'].position.copy(h); p[c + 'e'].position.copy(e); hand[c].copy(h);
+      const f = V(s[c + 'f']), [k, a] = bend(off(x * .09, 0, 0), f.clone().add(new T.Vector3(0, .08, 0)), .45, .43, new T.Vector3(x * .25, .1, 1)); span(p[c + 't'], off(x * .09, 0, 0), k); span(p[c + 's'], k, a); p[c + 'k'].position.copy(k); p[c + 'f'].position.copy(a).add(new T.Vector3(0, -.045, .055)); }
+    if (p.skirt) { const a = V(s.rf), b = V(s.lf), m = a.clone().add(b).multiplyScalar(.5); m.y += .1; span(p.skirt, off(0, .04, 0), m); p.skirt.quaternion.setFromUnitVectors(UP, off(0, .04, 0).sub(m).normalize()); const wide = Math.max(1, a.distanceTo(b) * 1.9); p.skirt.scale.x = Math.max(1, Math.min(wide, 1.15)); p.skirt.scale.z = wide; for (const c of 'rl') p[c + 't'].visible = p[c + 'k'].visible = p[c + 's'].visible = false; }
+    if (this.sash) { span(this.sash, off(.1, .46, -.12), off(.18, .02, -.2)); this.sash.visible = !extra.torn; }
+    this.head.position.copy(neck).add(new T.Vector3(0, .115, .012).applyEuler(new T.Euler(rad(s.lean[0] * .4), 0, 0)));
+    const at = this.world(this.head.position); this.aim.set(...s.look); const flat = this.aim.clone().sub(at).normalize();
+    const m = new T.Matrix4().lookAt(flat, new T.Vector3(), UP), q = new T.Quaternion().setFromRotationMatrix(m), inv = new T.Quaternion().setFromEuler(new T.Euler(0, -rad(s.face), 0));
+    this.head.quaternion.copy(inv.multiply(q)); this.head.rotateZ(rad(s.roll));
+    this.eye.copy(this.world(this.head.position.clone().add(new T.Vector3(0, .02, .1).applyQuaternion(this.head.quaternion)))); this.chest.copy(this.world(off(0, .32, .17)));
+    const back = new T.Vector3(0, -.02, -.1).applyQuaternion(this.head.quaternion).add(this.head.position), loose = extra.loose ? 1 : 0; let a = back;
+    this.tail.forEach((t, i) => { const b = a.clone().add(new T.Vector3(0, loose ? -.05 : -.13, loose ? -.13 : -.04)); span(t, a, b); t.scale.x = t.scale.z = loose ? 2.1 - i * .35 : 1.1; t.visible = this.o.tail !== false; a = b; });
+    this.armour.position.copy(hips); this.armour.quaternion.setFromEuler(R); this.armour.visible = !!extra.armour && extra.armour !== 'gone'; if (this.mark) this.mark.visible = this.armour.visible;
+    for (const [n, o] of Object.entries(this.gear)) { o.visible = !extra.hide && n === extra.weapon; if (o.visible) { const d = dir.clone().applyEuler(new T.Euler(0, rad(s.face), 0)); o.quaternion.setFromUnitVectors(UP, d); o.position.copy(this.world(hand[main])).addScaledVector(d, -s.grip * GEAR[n].length); } }
+  }
+  blind(on) { this.head.visible = !on; this.p.neck.visible = !on; this.p.torso.visible = !on; if (on) { this.armour.visible = false; if (this.sash) this.sash.visible = false; } this.tail.forEach(t => { if (on) t.visible = false; }); }
+}
+const cast = Object.fromEntries(Object.entries(S.people).map(([id, o]) => [id, new Person(id, o)])), ids = Object.keys(cast);
+
+// ---------- beats: fill in what each one leaves out from the one before
+const beats = [];
+S.beats.forEach((b, i) => {
+  const was = beats[i - 1], full = {...b, move: b.move ?? .5, seconds: b.seconds ?? 2, s: {}, x: {}};
+  for (const id of ids) { const n = (b.people || {})[id] || {}, base = n.pose === 'stand' || !was ? STAND : was.s[id]; full.x[id] = {...(was ? was.x[id] : {}), ...Object.fromEntries(['weapon', 'hand', 'armour', 'loose', 'torn', 'hide'].filter(k => k in n).map(k => [k, n[k]]))};
+    const s = full.s[id] = {...base}; for (const k in STAND) if (k in n && k !== 'look') s[k] = n[k]; s.lookat = n.look ?? (n.pose === 'stand' || !was ? null : s.lookat); s.target = n.aim ?? (('dir' in n) ? null : s.target); }
+  full.state = Object.fromEntries(Object.entries({...(was ? was.state : {}), ...b.state}).filter(([, v]) => v));
+  beats.push(full);
+});
+const headOf = s => { const k = new T.Vector3(0, .72, .02).applyEuler(new T.Euler(rad(s.lean[0]), rad(s.twist), rad(s.lean[1]), 'YXZ')).add(V(s.hips)); return k.applyEuler(new T.Euler(0, rad(s.face), 0)).add(V(s.at)).toArray(); };
+for (const b of beats) for (const id of ids) { const s = b.s[id], o = ids.find(x => x !== id && !b.x[x].hide);
+  s.look = Array.isArray(s.lookat) ? s.lookat : headOf(b.s[s.lookat] || b.s[o] || s);
+  if (s.target) { const h = (b.x[id].hand || 'r') + 'h', from = V(s[h]).multiplyScalar(cast[id].k).applyEuler(new T.Euler(0, rad(s.face), 0)).add(V(s.at)); s.dir = V(s.target).sub(from).normalize().applyEuler(new T.Euler(0, -rad(s.face), 0)).toArray(); } }
+
+// ---------- things that appear for one beat
+const FX = {
+  shadowblade: o => { const a = V(o.from), b = V(o.to), d = b.clone().sub(a), n = new T.Vector3(-d.z, 0, d.x).normalize().multiplyScalar(o.width || .09), lift = o.lift || 0, m = a.clone().lerp(b, .72), tip = b.clone().setY(b.y + lift), g = new T.BufferGeometry().setFromPoints([a.clone().add(n), a.clone().sub(n), m.clone().add(n), a.clone().sub(n), m.clone().sub(n), m.clone().add(n), m.clone().add(n), m.clone().sub(n), tip]); g.computeVertexNormals(); const k = new T.Mesh(g, new T.MeshBasicMaterial({color: '#08050d', side: T.DoubleSide})); k.position.y = .012; return k; },
+  crescent: o => { const s = new T.Shape(); s.absarc(0, 0, o.size || .9, -1.25, 1.25); s.absarc(-(o.size || .9) * .42, 0, (o.size || .9) * .98, .98, -.98, true); const g = new T.Group(), a = new T.Mesh(new T.ShapeGeometry(s, 24), new T.MeshBasicMaterial({color: '#0b0712', side: T.DoubleSide})), b = new T.Mesh(new T.TorusGeometry(o.size || .9, .018, 6, 40, 2.5), new T.MeshBasicMaterial({color: '#c9a2ff'})); b.rotation.z = -1.25; g.add(a, b); g.rotation.set(rad((o.turn || [0, 0, 0])[0]), rad((o.turn || [0, 0, 0])[1]), rad((o.turn || [0, 0, 0])[2])); return g; },
+  wave: o => { const g = new T.Group(), [w, h] = o.size || [3, 1.4]; for (let i = 0; i < 9; i++) { const u = i / 8 - .5, c = new T.CatmullRomCurve3([[u * w, 0, -.5], [u * w, h * (.75 - u * u), -.1], [u * w, h * (1 - u * u * 1.6), .35], [u * w, h * (.72 - u * u), .7]].map(V)); g.add(new T.Mesh(new T.TubeGeometry(c, 14, w / 13, 7), new T.MeshLambertMaterial({color: i % 2 ? '#8fa5e8' : '#a9b9f2', transparent: true, opacity: .8}))); } g.rotation.y = rad(o.face || 0); return g; },
+  ring: o => { const m = new T.Mesh(new T.TorusGeometry(o.r || .5, .02, 6, 48), new T.MeshBasicMaterial({color: o.color || '#ffcf6b'})); m.rotation.x = Math.PI / 2; return m; },
+  mask: o => { const m = put(new T.SphereGeometry(.12, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), paint(o.color || '#d29a3f'), new T.Group()); m.scale.set(.85, .5, 1.25); m.rotation.set(rad(o.tilt || 12), rad(o.face || 20), 0); return m; },
+  cloth: o => { const c = new T.CatmullRomCurve3((o.points || [[0, 0, 0], [-.3, .15, .1], [-.6, .05, 0], [-.9, .2, .1]]).map(V)), g = new T.TubeGeometry(c, 24, .09, 6), m = put(g, paint(o.color || '#3a2f78'), new T.Group()); m.scale.y = .5; return m; },
+  ash: o => { const g = new T.Group(), k = paint('#17131f'); for (let i = 0; i < 70; i++) { const m = new T.Mesh(new T.TetrahedronGeometry(.03 + (i % 5) * .014), k), a = i * 2.4, r = .1 + (i % 11) * .05; m.position.set(Math.cos(a) * r + i * .014, (i * 17 % 70) / 70 * 1.8, Math.sin(a) * r); m.rotation.set(i, i * 2, i * 3); g.add(m); } return g; },
+  splash: o => { const g = new T.Group(), k = new T.MeshLambertMaterial({color: '#c6d0ff'}); for (let i = 0; i < 40; i++) { const m = new T.Mesh(new T.SphereGeometry(.018 + (i % 4) * .009, 6, 5), k), a = i * 2.4, r = (o.r || .5) * (.3 + (i % 7) / 9); m.position.set(Math.cos(a) * r, (i * 13 % 17) / 17 * (o.height || .5), Math.sin(a) * r); g.add(m); } return g; }
+};
+for (const b of beats) b.fx = (b.fx || []).map(o => { const m = FX[o.type](o); m.visible = false; if (o.at) m.position.set(...o.at); scene.add(m); return {o, m, y: m.position.y}; });
+
+// ---------- cameras
+const fov = mm => 2 * Math.atan(36 / (16 / 9) / 2 / mm) * 180 / Math.PI;
+const store = 'blockout:' + S.title; let saved = {}; try { saved = JSON.parse(localStorage.getItem(store)) || {}; } catch {}
+// Saved by name, so a choice still means the same angle after the scene file changes.
+const tag = (list, i) => `${list[i].name}|${list.slice(0, i).filter(x => x.name === list[i].name).length}`;
+const shots = i => [...beats[i].cameras, ...(saved.mine?.[tag(beats, i)] || [])], choice = i => { const a = shots(i), n = a.findIndex((c, k) => tag(a, k) === saved.pick?.[tag(beats, i)]); return n >= 0 ? n : Math.max(0, a.findIndex(c => c.pick)); };
+const keep = () => { try { localStorage.setItem(store, JSON.stringify(saved)); } catch {} };
+let now = Math.max(0, beats.findIndex(b => b.open)), at = 1, free = null, playing = null, turn = [0, 0], showMap = true, dirty = true;
+const lookUp = new T.Vector3();
+function camera(c, t) { // returns position, target, lens, roll
+  const k = ease(Math.min(1, t)), mid = (key) => c.to?.[key] ? lerp(c[key], c.to[key], k) : c[key];
+  if (c.eyes) { const p = cast[c.eyes], f = p.aim.clone().sub(p.eye).normalize(); return [p.eye.clone(), p.eye.clone().add(f), c.lens || 20, c.roll || 0]; }
+  if (c.over) { const p = cast[c.over], o = cast[c.on || ids.find(x => x !== c.over)], f = o.eye.clone().sub(p.eye).setY(0).normalize(), r = new T.Vector3().crossVectors(f, UP), d = c.to?.back ? mix(c.back ?? .9, c.to.back, k) : c.back ?? .9;
+    return [p.eye.clone().addScaledVector(f, -d).addScaledVector(r, c.side ?? .42).add(new T.Vector3(0, c.up ?? .12, 0)), c.look ? V(mid('look')) : o.eye.clone(), c.to?.lens ? mix(c.lens || 35, c.to.lens, k) : c.lens || 35, c.roll || 0]; }
+  return [V(mid('at')), V(mid('look')), c.to?.lens ? mix(c.lens || 35, c.to.lens, k) : c.lens || 35, c.to?.roll != null ? mix(c.roll || 0, c.to.roll, k) : c.roll || 0];
+}
+const marker = new T.Group(); { const c = new T.Mesh(new T.ConeGeometry(.55, 1.1, 4), new T.MeshBasicMaterial({color: '#ff4d3d'})); c.rotation.x = -Math.PI / 2; c.position.z = -.3; marker.add(c); } marker.visible = false; scene.add(marker);
+// Help for whoever draws over the picture: one-metre squares, the horizon at camera height, and on the map the line between two people.
+const overlay = (points, color, loop) => { const l = new (loop ? T.LineLoop : T.LineSegments)(new T.BufferGeometry().setFromPoints(points), new T.LineBasicMaterial({color, depthTest: false, transparent: true, fog: false})); l.renderOrder = 9; l.frustumCulled = false; l.visible = false; scene.add(l); return l; };
+const metres = [], reach = 20; for (let i = -reach; i <= reach; i++) metres.push([i, 0, -reach], [i, 0, reach], [-reach, 0, i], [reach, 0, i]);
+const floorGrid = overlay(metres.map(V), '#ffffff'), horizon = overlay(Array.from({length: 96}, (_, i) => new T.Vector3(Math.cos(i * Math.PI / 48) * 100, 0, Math.sin(i * Math.PI / 48) * 100)), '#ff2d2d', true), axis = overlay([[0, 0, -30], [0, 0, 30]].map(V), '#ffe14d');
+floorGrid.material.opacity = .35; floorGrid.position.y = .02; let showGrid = false;
+
+function pose(i, t) { // t runs 0 to 1 through the beat
+  const b = beats[i], a = beats[i - 1] || b, k = ease(Math.min(1, t * b.seconds / Math.max(b.move, .01)));
+  for (const id of ids) { const from = a.s[id], to = b.s[id], s = {}, snap = b.cut || a.x[id].hide; for (const n in STAND) s[n] = snap ? to[n] : Array.isArray(to[n]) ? lerp(from[n], to[n], k) : n === 'both' && (from.both < 0) !== (to.both < 0) ? to.both : mix(from[n], to[n], k); cast[id].set(s, b.x[id]); }
+  beats.forEach((q, n) => q.fx.forEach(f => { f.m.visible = n === i && t * b.seconds >= (f.o.after || 0); if (f.o.to && f.o.at) f.m.position.set(...lerp(f.o.at, f.o.to, Math.min(1, t))); }));
+}
+function draw() {
+  pose(now, at); const c = shots(now)[choice(now)], cam = free || camera(c, at); let fp = !free && c.eyes;
+  for (const id of ids) cast[id].blind(fp === id);
+  eye.position.copy(cam[0]); eye.up.set(0, 1, 0); eye.lookAt(cam[1]); if (fp) { eye.rotateY(turn[0]); eye.rotateX(turn[1]); } eye.rotateZ(rad(cam[3])); eye.fov = fov(cam[2]);
+  const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight; eye.aspect = w / h; if (eye.aspect > 16 / 9) eye.fov = 2 * Math.atan(Math.tan(rad(eye.fov / 2)) * (16 / 9) / eye.aspect) * 180 / Math.PI; eye.updateProjectionMatrix();
+  sun.target.position.set(eye.position.x * .2, 0, eye.position.z * .2); sun.position.copy(sunAt).add(sun.target.position);
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); marker.visible = axis.visible = false; floorGrid.visible = horizon.visible = showGrid; horizon.position.copy(eye.position); renderer.render(scene, eye); floorGrid.visible = horizon.visible = false;
+  if (showMap) { const m = Math.round(Math.min(w * .22, h * .42)), mid = ids.filter(id => !beats[now].x[id].hide).reduce((v, id, _, a) => v.add(cast[id].g.position.clone().divideScalar(a.length)), new T.Vector3());
+    for (const id of ids) cast[id].blind(false); marker.visible = true; const seen = ids.filter(id => !beats[now].x[id].hide).map(id => cast[id].g.position); if (seen.length === 2) { axis.visible = true; axis.position.copy(mid).setY(8); axis.rotation.y = Math.atan2(seen[1].x - seen[0].x, seen[1].z - seen[0].z); } marker.position.copy(eye.position).setY(9); const f = cam[1].clone().sub(cam[0]).setY(0); marker.rotation.y = Math.atan2(-f.x, -f.z); if (fp) marker.rotation.y += turn[0];
+    plan.position.set(mid.x, 30, mid.z); plan.up.set(0, 0, -1); plan.lookAt(mid.x, 0, mid.z); renderer.setScissorTest(true); renderer.setScissor(w - m - 10, h - m - 10, m, m); renderer.setViewport(w - m - 10, h - m - 10, m, m); renderer.render(scene, plan); renderer.setScissorTest(false); marker.visible = axis.visible = false; }
+  if (document.activeElement !== $('lens')) $('lens').value = Math.round(cam[2]); $('mm').textContent = Math.round(cam[2]) + ' mm';
+  $('label').textContent = `${now + 1}. ${beats[now].name} · ${free ? 'Your angle' : c.name}`; $('line').textContent = at * beats[now].seconds >= (beats[now].lineAt || 0) ? beats[now].line || '' : '';
+}
+let last = 0; function tick(ms) { requestAnimationFrame(tick); const dt = Math.min(.1, (ms - last) / 1000); last = ms;
+  if (playing) { at += dt / beats[now].seconds; if (at >= 1) { if (playing === 'all' && now < beats.length - 1) { now++; at = 0; panel(); } else { at = 1; stop(); } } dirty = true; }
+  if (dirty) { dirty = false; draw(); } }
+const size = () => { const r = $('stage').getBoundingClientRect(); renderer.setSize(r.width, r.height, false); dirty = true; };
+
+// ---------- controls
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), num = v => Math.round(v * 100) / 100;
+function panel() { const b = beats[now], n = choice(now); $('beatname').textContent = `${now + 1}. ${b.name}`; $('beatnote').textContent = b.note || ''; $('beatstate').textContent = Object.entries(b.state).map(([k, v]) => `${k}: ${v}`).join(' · ');
+  $('cams').innerHTML = shots(now).map((c, i) => `<button data-c="${i}" aria-pressed="${!free && i === n}"><b>${esc(c.name)}${c.pick ? ' (our pick)' : ''}</b><small>${esc(c.note)}</small></button>`).join('');
+  $('beats').innerHTML = beats.map((q, i) => `<button data-b="${i}" aria-pressed="${i === now}">${i + 1}. ${esc(q.name)}</button>`).join(''); const on = $('beats').querySelector('[aria-pressed=true]'); $('beats').scrollTo({left: on.offsetLeft - $('beats').offsetLeft - 20});
+  $('out').value = beats.map((q, i) => { const c = shots(i)[choice(i)]; return `${i + 1}. ${q.name}: ${c.name}${c.mine ? ` [camera ${c.at.map(num).join(', ')} looking at ${c.look.map(num).join(', ')}, ${Math.round(c.lens)} mm]` : ''}`; }).join('\n'); }
+const stop = () => { playing = null; $('playshot').textContent = 'Play this shot'; $('playall').textContent = 'Play all'; };
+const go = (i, t = 1) => { now = (i + beats.length) % beats.length; at = t; free = null; turn = [0, 0]; dirty = true; panel(); };
+$('beats').onclick = e => { const b = e.target.closest('[data-b]'); if (b) { stop(); go(+b.dataset.b); } };
+$('cams').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { (saved.pick ??= {})[tag(beats, now)] = tag(shots(now), +b.dataset.c); keep(); free = null; turn = [0, 0]; dirty = true; panel(); } };
+$('prev').onclick = () => { stop(); go(now - 1); }; $('next').onclick = () => { stop(); go(now + 1); };
+$('playshot').onclick = () => { if (playing) return stop(); at = 0; playing = 'shot'; $('playshot').textContent = 'Stop'; };
+$('playall').onclick = () => { if (playing) return stop(); go(0, 0); playing = 'all'; $('playall').textContent = 'Stop'; };
+$('map').onclick = () => { showMap = !showMap; $('map').setAttribute('aria-pressed', showMap); dirty = true; };
+$('grid').onclick = () => { showGrid = !showGrid; $('grid').setAttribute('aria-pressed', showGrid); dirty = true; };
+$('lens').oninput = () => { loosen(); free[2] = +$('lens').value; dirty = true; };
+$('keep').onclick = () => { loosen(); const list = ((saved.mine ??= {})[tag(beats, now)] ??= []); list.push({mine: true, name: `Your angle ${list.length + 1}`, note: 'Saved in this browser.', at: free[0].toArray(), look: free[1].toArray(), lens: free[2]}); (saved.pick ??= {})[tag(beats, now)] = tag(shots(now), shots(now).length - 1); keep(); free = null; dirty = true; panel(); };
+$('reset').onclick = () => { saved = {}; keep(); go(now); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('out').value); $('copy').textContent = 'Copied'; } catch { $('out').select(); $('copy').textContent = 'Press Ctrl+C'; } setTimeout(() => $('copy').textContent = 'Copy', 1800); };
+function loosen() { if (free) return; const c = shots(now)[choice(now)], cam = camera(c, at); if (c.eyes) { const f = new T.Vector3(); eye.getWorldDirection(f); cam[1] = cam[0].clone().addScaledVector(f, 2); } else { const o = cam[1].clone().sub(cam[0]); if (o.length() > 12) cam[1] = cam[0].clone().addScaledVector(o.normalize(), 5); } free = cam; free[3] = 0; panel(); }
+const el = renderer.domElement, fingers = new Map(); let gap = 0;
+const orbit = (dx, dy) => { const o = free[0].clone().sub(free[1]), s = new T.Spherical().setFromVector3(o); s.theta -= dx * .006; s.phi = Math.min(Math.max(s.phi - dy * .006, .08), 3.05); free[0].copy(free[1]).add(o.setFromSpherical(s)); };
+const slide = (dx, dy) => { const d = free[0].distanceTo(free[1]) * .0016, f = free[1].clone().sub(free[0]).normalize(), r = new T.Vector3().crossVectors(f, UP).normalize(), u = new T.Vector3().crossVectors(r, f), v = r.multiplyScalar(-dx * d).addScaledVector(u, dy * d); free[0].add(v); free[1].add(v); };
+const closer = k => { const o = free[0].clone().sub(free[1]); if (o.length() * k > .15 && o.length() * k < 60) free[0].copy(free[1]).addScaledVector(o, k); };
+el.onpointerdown = e => { el.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; if (playing) stop(); };
+el.onpointermove = e => { const p = fingers.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; if (!dx && !dy) return; fingers.set(e.pointerId, [e.clientX, e.clientY]); const c = shots(now)[choice(now)];
+  if (!free && c.eyes && fingers.size === 1) { turn[0] += dx * .004; turn[1] = Math.min(1.3, Math.max(-1.3, turn[1] + dy * .004)); dirty = true; return; }
+  loosen(); if (fingers.size > 1) { const [a, b] = [...fingers.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) closer(gap / g); gap = g; slide(dx / 2, dy / 2); } else if (e.buttons === 2 || e.shiftKey) slide(dx, dy); else orbit(dx, dy); dirty = true; };
+el.onpointerup = el.onpointercancel = e => { fingers.delete(e.pointerId); gap = 0; }; el.oncontextmenu = e => e.preventDefault();
+el.addEventListener('wheel', e => { e.preventDefault(); if (playing) stop(); loosen(); closer(Math.exp(e.deltaY * .001)); dirty = true; }, {passive: false});
+addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); });
+const ro = new ResizeObserver(size); ro.observe($('stage'));
+// For tools: blockout.show(beat, camera, progress) puts one shot on screen with nothing over it.
+window.blockout = {count: beats.map(b => b.cameras.length), names: beats.map(b => [b.name, b.cameras.map(c => c.name)]), show(b, c, t = 1, grid = false) { stop(); showGrid = grid; saved = {pick: {[tag(beats, b)]: tag(shots(b), c)}}; go(b, t); showMap = false; $('label').style.display = $('line').style.display = 'none'; size(); draw(); }, save() { document.body.dataset.picture = renderer.domElement.toDataURL('image/png'); }};
+size(); panel(); requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

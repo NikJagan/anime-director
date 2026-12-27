@@ -1,0 +1,20 @@
+{
+  "name": "2 · The kitchen",
+  "order": 2,
+  "type": "comedy",
+  "status": "idea only",
+  "time": null,
+  "happens": "She hides the broken cup. Her brother already saw.",
+  "why": [
+    {"text": "The director wanted one warm lie before the serious one", "who": "The director asked", "source": "Progress note of 3 May"}
+  ],
+  "story": "Shows that she lies to protect people. She does it again when it matters.",
+  "threads": [
+    {"thread": "The broken cup", "role": "plants", "how": "She pushes it behind the jar", "certain": "written in a note"}
+  ],
+  "tags": ["warm", "sister and brother", "kitchen", "evening light"],
+  "shots": [
+    {"name": "2 · The cup behind the jar", "at": null, "angle": "Close, from the shelf", "job": "We know something she thinks we don't"}
+  ],
+  "benchmarks": []
+}

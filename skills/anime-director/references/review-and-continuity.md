@@ -29,7 +29,7 @@ For each concept, look at the approved originals and write the job of every inpu
 | New lighting pass | The approved location or composition | One lighting source. Preserve geometry, camera, wardrobe and all unchanged props. |
 | Animated shot | The approved starting composition | Endpoint or other references only when supported. Describe who moves first and what must remain fixed. |
 
-For a literal first frame use a clean starting composition. A multi-shot take may benefit from a [numbered board](numbered-boards.md) with a removable leader. Check for duplicated actors and grid leakage. When a face or the finish drifts, return directly to the approved artwork and the last chosen film frame. Review nearby extras and the set at the same scale. Isolate a disputed style in a small cast-and-location test before propagating it across the board.
+For a literal first frame use a clean starting composition. A multi-shot take may benefit from a [numbered board](prompts/numbered-boards.md) with a removable leader. Check for duplicated actors and grid leakage. When a face or the finish drifts, return directly to the approved artwork and the last chosen film frame. Review nearby extras and the set at the same scale. Isolate a disputed style in a small cast-and-location test before propagating it across the board.
 
 ## Build a visual rule from evidence
 

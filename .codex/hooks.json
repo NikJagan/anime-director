@@ -1,0 +1,46 @@
+{
+  "description": "Anime Director: spending gate, toolkit check and newest progress note.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(command -v python3 || command -v python)\" \"$(git rev-parse --show-toplevel)/tools/hooks.py\" spend codex",
+            "commandWindows": "python (Join-Path (git rev-parse --show-toplevel) 'tools/hooks.py') spend codex",
+            "timeout": 15,
+            "statusMessage": "Checking for paid runs"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(command -v python3 || command -v python)\" \"$(git rev-parse --show-toplevel)/tools/hooks.py\" stop codex",
+            "commandWindows": "python (Join-Path (git rev-parse --show-toplevel) 'tools/hooks.py') stop codex",
+            "timeout": 90,
+            "statusMessage": "Checking the toolkit"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(command -v python3 || command -v python)\" \"$(git rev-parse --show-toplevel)/tools/hooks.py\" start codex",
+            "commandWindows": "python (Join-Path (git rev-parse --show-toplevel) 'tools/hooks.py') start codex",
+            "timeout": 15,
+            "statusMessage": "Reading the newest progress note"
+          }
+        ]
+      }
+    ]
+  }
+}

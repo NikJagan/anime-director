@@ -6,7 +6,7 @@ Follow the current request and the film directory the director selected. For a n
 
 For an existing film, read the local instructions, project index or workbook, newest approved decisions, current scene page, actual art and prior shot ending. Map the functions below to its existing names. Check links before marking anything ready. Don't create duplicate competing records. A missing optional asset should not block writing, planning or discussion.
 
-For a new film with a writable folder, use [start_film.py](../scripts/start_film.py) with the absolute destination and working title, or create the equivalent records by hand. The helper creates starter records only in a new or empty directory. Example invocation from the skill directory is `python scripts/start_film.py "/path/to/film" "Working title"`. Replace empty sections with decisions, proposals or outstanding questions as the conversation progresses. If no filesystem is available, return a short portable checkpoint.
+For a new film, run `python tools/film.py new "/path/to/film" "Working title"` from the toolkit folder, unless the film exists already. It needs a new or empty folder, and it also chooses the film. Without the toolkit, run [start_film.py](../scripts/start_film.py) with the same two values, or create the records by hand. Replace empty sections with decisions, proposals or outstanding questions as the conversation progresses. If no filesystem is available, return a short portable checkpoint.
 
 ## Orient the director in one minute
 
@@ -25,7 +25,7 @@ Example first response when the user brings just an idea
 | Start | PROJECT.md | Film identity, active stage, decisions and sources, next question, links to current records, cost permissions and actual charges kept separate |
 | Story | STORY.md | Premise, audience, emotional turn, runtime budget, beat order, characters and any fixed dialogue. Refine timing when readings or edits change. |
 | First visual decision | STYLE.md and art/ | Actual approved pictures by role, keep/change decisions and superseded studies. Use the [illustrated style pattern](../assets/STYLE.template.md) to expand the starting note. |
-| Scene | scenes/01/SCENE.md or equivalent | Link previous and next states. Keep acting, dialogue, sound, shot timing, staging map when useful and unapproved decisions together. |
+| Scene | Scenes/&lt;name&gt;/scene.md, made with `python tools/film.py scene "<name>" --type comedy`, or an existing film's own page | Link previous and next states. Keep acting, dialogue, sound, shot timing, staging map when useful and unapproved decisions together. |
 | Before a take | A versioned folder inside the scene | Reviewable board or real frame(s), role map, exact prompt, source dialogue, provider settings, clip clock, plan for trimming and priced scope when relevant |
 | After a take | Same take folder and an updated project index | Original, clean cut, correctly timed captions as needed, checks, feedback, actual cost, version status and next transition |
 | Edit | edit/ and the index | Running time, handoffs and chosen takes. Keep the master separate from subtitled, muted and comparison copies. |

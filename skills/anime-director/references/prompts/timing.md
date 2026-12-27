@@ -1,0 +1,31 @@
+# Give every beat its time
+
+First evidence: 20 image-to-video clips from one film, 4 to 27 seconds long, made with Kling 4.5 in December 2026. Their beats were measured frame by frame and by sound level. A second reader measured 137 of the 731 beats again without seeing the first numbers. Half matched within about 0.02 s, and nine in ten ends within 0.33 s. The two disagreed most about where a look or settling pose ends. Treat the numbers as a start for that model, not a law.
+
+## What the model did
+
+- **It obeys the clock for cuts.** Cuts mostly landed within 0.1 s of the time in the prompt.
+- **It does not protect what is only described.** Pauses, looks and reactions asked for in words, without seconds, got about half a second (176 beats, middle half 0.3 to 0.75 s). Words like "a moment" or "a breath" don't make them longer.
+- **With their own seconds, they got about nine tenths of what was asked** (46 beats), with wide swings either way.
+- **The last thing in a shot pays for everything before it.** A late line or long move eats the reaction and final hold. Final holds of 0.5 to 0.75 s shrank to between 0.08 and 0.4 s in several clips.
+- **Actions that should follow a line often happen during it.** A nod, smile or thumbs-up slides under the words.
+
+So a rushed reaction usually starts in our prompt. We gave it no time, or too little.
+
+## How to write it
+
+1. **Give each key reaction its own shot or its own time range.** The cut is the one thing the model keeps, so let a cut protect the pause.
+2. **Ask for what you need on screen, plus a margin.** For a reaction the viewer must read, start at 1.2 to 1.5 s. For the pause a scene exists for, start at 2 s or more. These are starting points to test, not measured limits.
+3. **One change for each range.** If a range holds a line, a look and a gesture, only the line is safe.
+4. **Say when the voice stops.** "Her last word ends by 4.2. From 4.2 to 5.7 nobody speaks. She looks at the cup." Then the reaction has a place to be.
+5. **Give the pause something to do.** Breath, eyes, fingers on cloth. An empty hold gets skipped or filled with an invented move.
+6. **Put the important beat before the end.** Add a spare second after it that you can lose. Never let the final hold carry the point.
+7. **Too many beats? Split the clip.** Don't shorten the reactions to make it fit.
+
+## Check before sending
+
+Make one row for each beat: what happens, from, to, and what the viewer must notice. Add the lines at reading speed. If a key reaction has no seconds of its own, the prompt isn't ready.
+
+## Check after the take
+
+Watch once at normal speed, muted. Then step through and write what each key beat got beside what you asked. Short by more than a third? First look for a hold you can extend or a cut you can move in the edit. Only then think about another take.
