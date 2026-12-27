@@ -93,6 +93,8 @@ def who(item, scene=None):
 
 def describe(item, scene=None):
     lines = [f"{item['name'].upper()}: {item['goal']}"]
+    if item.get("whole_film"):
+        lines.append("  Whole-film review by the orchestrator: " + item["whole_film"])
     for number, wave in enumerate(who(item, scene), 1):
         for role in wave:
             lines.append(f"  {number}. " + (f"The scene's lead: " + ", ".join(one["lead"] for one in SCENES.values()) if role == LEAD
@@ -179,7 +181,7 @@ def verify():
     for path in ("AGENTS.md", "CLAUDE.md", "skills/anime-director/SKILL.md", "skills/humanizer/SKILL.md",
                  "skills/humanizer/LICENSE", PAGES + "supervisor.md", PAGES + "script-pass.md",
                  PAGES + "pacing.md", PAGES + "shot-selection.md", PAGES + "blocking.md", PAGES + "drawing-for-story.md",
-                 PAGES + "learning.md", PAGES + "scenes/README.md", PAGES + "sound/README.md", PAGES + "sound/music.md"):
+                 PAGES + "learning.md", PAGES + "whole-film.md", PAGES + "scenes/README.md", PAGES + "sound/README.md", PAGES + "sound/music.md"):
         if not (ROOT / path).is_file():
             raise ValueError("Missing " + path)
     for page in set(re.findall(r"references/([\w/-]+\.md)", json.dumps(TEAM))):

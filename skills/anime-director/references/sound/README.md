@@ -5,7 +5,7 @@ Sound is planned before anyone draws, because it needs a gap in the picture and 
 | Role | Hands over | Joins at |
 |---|---|---|
 | **Sound director**, lead | Whose ears we have, the one leading sound of each moment, the silences, the final balance | Plan, animatic, cut |
-| **Music director** | Themes and cues with a start, an end and a reason. See [music](music.md) | Plan, cut |
+| **Music director** | Themes and cues with a start, an end and a reason. See [music](music.md) | Plan, shots, animatic, cut |
 | **Sound designer** | Effects, places, signature sounds, what to keep from each clip, licences | Plan, cut |
 | **Mix checker** | Measurements, PASS or HOLD, and what needs the director's ears | Cut |
 

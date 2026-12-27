@@ -28,7 +28,7 @@ flowchart TD
   s_motion["Motion"] -->|PASS| s_takes["Takes"]
   s_takes["Takes"] -->|PASS| s_cut["Cut"]
   s_cut["Cut"] -->|PASS + READY| s_lessons["Lessons"]
-  sound(["Sound department<br/>led by the sound director"]) -.-> s_plan & s_animatic & s_cut
+  sound(["Sound department<br/>led by the sound director"]) -.-> s_plan & s_shots & s_animatic & s_cut
   log[("Learning log:<br/>every result and<br/>what you said")] --> s_lessons
   s_cut -.-> log
   s_takes -.-> log
@@ -50,9 +50,9 @@ flowchart TD
 | **Idea** | Reference researcher | Your choice | Choose the idea. |
 | **Plan** | Scene's lead, then music director and sound designer, then sound director | Your choice | Choose the moment, the angles to try and the feeling of the music. |
 | **Script** | Screenwriter, then script doctor, then story editor and dialogue editor and scene's lead, then pacing editor | script doctor (READY), pacing editor (READY) | Approve the script. |
-| **Shots** | Reference researcher, then space director, then shot director, then layout director and scene's lead and pacing editor | pacing editor (READY) | Pick references and camera angles, and approve the shot list. |
+| **Shots** | Reference researcher, then space director, then shot director and music director, then layout director and scene's lead and pacing editor | pacing editor (READY) | Pick references and camera angles, and approve the shot list. |
 | **Pictures** | Style reviewer and production supervisor | style reviewer (PASS), production supervisor (PASS) | Choose the pictures. Approve any paid API use. |
-| **Animatic** | Picture editor and sound director, then scene's lead and pacing editor | pacing editor (READY) | Approve the timing and the music idea. |
+| **Animatic** | Picture editor and sound director and music director, then scene's lead and pacing editor | pacing editor (READY) | Approve the timing and the music idea. |
 | **Motion** | Motion director, then style reviewer and production supervisor | style reviewer (PASS), production supervisor (PASS) | Approve the exact paid run. |
 | **Takes** | Style reviewer and production supervisor, then picture editor | style reviewer (PASS), production supervisor (PASS) | Keep, recut or redo. Say when one is a benchmark. |
 | **Cut** | Picture editor and dialogue editor, then music director and sound designer, then sound director, then scene's lead and pacing editor and mix checker | pacing editor (READY), mix checker (PASS) | Approve the scene, with your own ears. |

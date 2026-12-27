@@ -18,6 +18,10 @@ Settle the story first. A prompt can't repair a scene that has no room for its b
 
 Four shared records sit between them, in the film folder: the [story board](references/story-board.md) with why each scene exists, [benchmarks](references/benchmarks.md) the director approved, [shot references](references/finding-references.md) from real anime and manga, and [the learning log](references/learning.md).
 
+## Check the whole film
+
+The orchestrator runs the [whole-film review](references/whole-film.md) for every scene at script and cut. Trace the audience's feeling across scenes, identify what each repeated beat adds and test whether the payoff is earned. Before new motion, require a complete opening-to-ending concept and script plan including combat, transitions and payoffs. Then test the key musical or quiet beat against the timed boards. Preserve each version's evidence locally.
+
 ## Start or resume a film
 
 Use [project setup](references/project-setup.md) to choose the active film, inventory what is ready, explain the next missing piece and guide the user through creating it. For a fresh idea, offer one useful choice and start the records in a new project folder. For a returning director, keep the existing record names and continue from the latest review. Keep each film's art, language, decisions and permissions local.

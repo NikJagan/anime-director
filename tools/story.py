@@ -5,6 +5,7 @@ and the approved benchmarks, so nothing has to be written twice.
 """
 import argparse
 import base64
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -21,7 +22,7 @@ import references
 import studio
 
 FOLDER = "Story board"
-STATUS = ("in the cut", "boards only", "idea only", "replaced")
+STATUS = ("in the cut", "boards only", "script only", "idea only", "replaced")
 ROLES = ("plants", "reminds", "turns", "pays off")
 CERTAIN = ("written in a note", "visible in the film", "our reading")
 NEEDED = ("name", "order", "type", "status", "time", "happens", "why", "story", "threads", "tags", "shots", "benchmarks")
@@ -153,6 +154,60 @@ def page(film, video=None):
     return target
 
 
+# The orchestrator supplies the judgments. The tool checks coverage and revision only.
+REVIEW_FIELDS = ("feeling_in", "feeling_out", "turn", "choice_and_voice", "cause_and_consequence",
+                 "setup_and_payoff", "music_and_time", "evidence", "protect_or_fix", "decision")
+REVIEW_GLOBAL = ("coverage_and_limits", "emotional_arc", "thread_trace", "ending", "open_questions")
+
+
+def review_sheet(film, stage, version):
+    """Map each active scene to its neighbours and all related setups."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", version):
+        raise ValueError("Choose a simple version name such as edit03")
+    active = [s for s in scenes(film) if s["status"] in ("in the cut", "boards only", "script only")]
+    if not active:
+        raise ValueError("No active scene records. Index the working script or cut first, including boards.")
+    if len({s["order"] for s in active}) != len(active):
+        raise ValueError("Resolve duplicate scene order before reviewing the story")
+    rows = {}
+    for scene in active:
+        rows[scene["name"]] = dict.fromkeys(REVIEW_FIELDS, "")
+    # Check all scene records together. A changed setup can invalidate a distant ending.
+    source = json.dumps(active, sort_keys=True, ensure_ascii=False).encode()
+    return {"stage": stage, "version": version, "source": hashlib.sha256(source).hexdigest(),
+            "whole_film": dict.fromkeys(REVIEW_GLOBAL, ""), "scenes": rows}
+
+
+def review(film, stage, version, init=False):
+    sheet = review_sheet(film, stage, version)
+    path = Path(film) / FOLDER / "Reviews" / f"{stage}-{version}.json"
+    if init:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("x", encoding="utf-8") as out:
+            json.dump(sheet, out, ensure_ascii=False, indent=2)
+        return path, []
+    data = records.read(path)
+    if not isinstance(data, dict):
+        return path, ["Missing review. Run with --init and complete the sheet."]
+    issues = []
+    if any(data.get(field) != sheet[field] for field in ("stage", "version", "source")):
+        issues.append("Scene records or version changed. Recheck the affected threads in a new review.")
+    groups = data.get("scenes")
+    if not isinstance(groups, dict):
+        return path, issues + ["Missing scene reviews"]
+    if groups.keys() != sheet["scenes"].keys():
+        issues.append("Review must cover every active scene exactly once.")
+    for label, info, fields in [("Whole film", data.get("whole_film"), REVIEW_GLOBAL)] + [
+            (name, groups.get(name), REVIEW_FIELDS) for name in sheet["scenes"]]:
+        missing = [k for k in fields if not isinstance(info, dict) or
+                   not isinstance(info.get(k), str) or info[k].strip().lower() in ("", "-", "todo", "tbd", "n/a")]
+        if missing:
+            issues.append(f"{label} needs " + ", ".join(missing))
+        if fields == REVIEW_FIELDS and isinstance(info, dict) and info.get("decision") != "KEEP":
+            issues.append(f"{label} requires a decision or follow-up on REWORK.")
+    return path, issues
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--film", help="The film folder. Leave out for the chosen film")
@@ -160,10 +215,21 @@ def main():
     command.add_parser("save", help="Save a scene record. Start from templates/scene-record.json").add_argument("record")
     command.add_parser("check", help="List open threads, missing reasons and shots without an example")
     command.add_parser("page", help="Make the page you can open").add_argument("--cut", help="The current cut, for one picture per shot")
+    audit = command.add_parser("review", help="Check the orchestrator's whole-film review for every active scene")
+    audit.add_argument("--stage", choices=("script", "cut"), required=True)
+    audit.add_argument("--version", required=True)
+    audit.add_argument("--init", action="store_true", help="Start a new local review without overwriting an existing one")
     args = parser.parse_args()
     film = films.current(args.film)
     if args.command == "save":
         print(save(film, json.loads(Path(args.record).read_text(encoding="utf-8"))))
+    elif args.command == "review":
+        path, issues = review(film, args.stage, args.version, args.init)
+        print(path)
+        if issues:
+            print("\n".join(issues))
+            sys.exit(1)
+        print("Fill every scene before review." if args.init else "Review recorded for all active scenes. Creative judgment stays with the director.")
     elif args.command == "check":
         print("\n".join(holes(film)) or "Nothing open.")
     else:

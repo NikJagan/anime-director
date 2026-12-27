@@ -10,6 +10,12 @@ Music is planned with the script, because it needs room in the picture. Write ea
 
 A short film can cut the picture first and score to it. A song or dance scene needs its music first.
 
+## Give the picture room for a phrase
+
+At shots, mark which cue leads a walk, turn or reveal. Write the action we follow, the discovery at the end, the proposed pulse or free timing and the sound carried into the next shot. A cue can continue through an effect. An intentional break needs a story reason.
+
+At animatic, the music director listens with the picture editor and sound director. Compare the original length with one phrase of extra time. Protect the listener and hide the reveal until its moment. Use the shorter version if the extra beats only repeat information. Record the result and any untested timing in the scene review.
+
 ## Rules
 
 | Rule | Check |

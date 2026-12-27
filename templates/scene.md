@@ -17,6 +17,20 @@ Scene type:
 
 **Riskiest shot, and a simpler way to get the same feeling**
 
+## Whole-film review by the orchestrator
+
+**Version, evidence and links to the script and cut review sheets**
+
+**What the audience feels on entry, what changes it and how they should feel on exit**
+
+**What came before, what this adds and what would be lost later without it**
+
+**What is planted, what changes on return and what earns the payoff**
+
+**Music or silence, phrase length, visual accent, listener and sound across the join**
+
+**What to keep, what to test and how a fresh viewer could judge it**
+
 ## Version
 
 **Decision**

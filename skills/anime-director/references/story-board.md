@@ -10,6 +10,8 @@ python tools/story.py page --cut path/to/current-cut.mp4
 
 Start from [scene-record.json](../../../templates/scene-record.json). The page collects the shot references and approved benchmarks by itself, so don't write those twice.
 
+Track active material as “script only”, “boards only” or “in the cut”. Keep “idea only” and “replaced” separate from the [whole-film review](whole-film.md). Use one stable order number per active scene.
+
 ## What a scene record holds
 
 - **Why.** The reason, who wanted it, and where that is written. "Not written down" is a fair answer. A reason invented afterwards is not.

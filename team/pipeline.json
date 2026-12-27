@@ -56,7 +56,8 @@
     "script-doctor": "READY",
     "pacing-editor": "READY"
    },
-   "director": "Approve the script."
+   "director": "Approve the script.",
+   "whole_film": "Trace each setup, escalation and payoff, voice and viewer feeling. Check every scene with story.py review --stage script --version ID before approval."
   },
   {
    "name": "shots",
@@ -69,7 +70,8 @@
      "space-director"
     ],
     [
-     "shot-director"
+     "shot-director",
+     "music-director"
     ],
     [
      "layout-director",
@@ -81,7 +83,8 @@
    "gate": {
     "pacing-editor": "READY"
    },
-   "director": "Pick references and camera angles, and approve the shot list."
+   "director": "Pick references and camera angles, and approve the shot list.",
+   "whole_film": "Protect the listener, cue and gesture that change what the audience knows. Flag missing setup across scenes."
   },
   {
    "name": "pictures",
@@ -105,7 +108,8 @@
    "waves": [
     [
      "picture-editor",
-     "sound-director"
+     "sound-director",
+     "music-director"
     ],
     [
      "scene-director",
@@ -116,11 +120,13 @@
    "gate": {
     "pacing-editor": "READY"
    },
-   "director": "Approve the timing and the music idea."
+   "director": "Approve the timing and the music idea.",
+   "whole_film": "Play the joins with sound. Check the audience can notice the clue, feel the turn and read its aftermath."
   },
   {
    "name": "motion",
    "goal": "One feasible prompt per take.",
+   "whole_film": "Before animation require an opening-to-ending script review and concept plan, including all fights, transitions and payoffs. Resolve any affected REWORK first.",
    "waves": [
     [
      "motion-director"
@@ -182,7 +188,8 @@
     "pacing-editor": "READY",
     "mix-checker": "PASS"
    },
-   "director": "Approve the scene, with your own ears."
+   "director": "Approve the scene, with your own ears.",
+   "whole_film": "Watch the assembly from the opening. Recheck the distant consequences. Run story.py review --stage cut --version ID before sign-off."
   },
   {
    "name": "lessons",
