@@ -35,7 +35,7 @@
      "sound-director"
     ]
    ],
-   "deliverable": "templates/scene.md, Plan, and a first templates/cues.csv, and a scene record from templates/scene-record.json",
+   "deliverable": "templates/scene.md, Plan, and a first templates/cues.csv, and a scene record from templates/scene-record.json. Record the listening reference range, listener, foreground, bed, quiet and strongest detail per scene in the sound plan.",
    "gate": {},
    "director": "Choose the moment, the angles to try and the feeling of the music.",
    "owner": "shot-director"
@@ -126,14 +126,15 @@
     [
      "picture-editor",
      "sound-director",
-     "music-director"
+     "music-director",
+     "sound-designer"
     ],
     [
      "scene-director",
      "pacing-editor"
     ]
    ],
-   "deliverable": "Timed board cut with scratch voices and cues.csv in exact times",
+   "deliverable": "Timed board cut with scratch voices and cues.csv in exact times. Reconcile the frame list with audio alone and picture alone, including misses, locks, changes in perspective and tails.",
    "gate": {
     "pacing-editor": "READY"
    },
@@ -203,7 +204,7 @@
      "mix-checker"
     ]
    ],
-   "deliverable": "Playback-checked master, sound and subtitle versions, change list and current story map.",
+   "deliverable": "Playback-checked master, sound and subtitle versions, change list and current story map. Run tools/sound.py and python tools/sound_review.py check CUT CUES REVIEW with --action for fights and transformations. Require current evidence and independent listening before mix-checker PASS.",
    "gate": {
     "pacing-editor": "READY",
     "mix-checker": "PASS"

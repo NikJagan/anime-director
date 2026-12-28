@@ -85,7 +85,7 @@ flowchart TD
 | **Script** | Story editor | Screenwriter, then script doctor, then story editor and dialogue editor and scene's lead, then pacing editor | script doctor (READY), pacing editor (READY) | Approve the script. |
 | **Shots** | Shot director | Reference researcher, then space director, then shot director and music director, then layout director and scene's lead and pacing editor | pacing editor (READY) | Pick references and camera angles, and approve the shot list. |
 | **Pictures** | Motion director | Layout director, then motion director, then style reviewer and production supervisor | style reviewer (PASS), production supervisor (PASS) | Choose the pictures. Approve any paid API use. |
-| **Animatic** | Picture editor | Picture editor and sound director and music director, then scene's lead and pacing editor | pacing editor (READY) | Approve the timing and the music idea. |
+| **Animatic** | Picture editor | Picture editor and sound director and music director and sound designer, then scene's lead and pacing editor | pacing editor (READY) | Approve the timing and the music idea. |
 | **Motion** | Motion director | Motion director, then style reviewer and production supervisor | style reviewer (PASS), production supervisor (PASS) | Approve the exact paid run. |
 | **Takes** | Picture editor | Style reviewer and production supervisor, then picture editor | style reviewer (PASS), production supervisor (PASS) | Keep, recut or redo. Say when one is a benchmark. |
 | **Cut** | Picture editor | Picture editor and dialogue editor, then music director and sound designer, then sound director, then scene's lead and pacing editor and mix checker | pacing editor (READY), mix checker (PASS) | Approve the scene, with your own ears. |

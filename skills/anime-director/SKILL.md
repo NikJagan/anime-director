@@ -117,3 +117,7 @@ Observe the project's spending rules. For Nik's Kie work, reserve credits for ap
 Check continuity and emotional clarity at normal speed, muted and at target screen size. Match colours, timing, speech, effects, silence, score and subtitles. Present a review cut. Ask where the director lost the action or feeling and revise the requested section. Keep final export and publication as separate decisions.
 
 If the user is making a tutorial, preserve exact prompts, input order, comparisons, real costs and lessons throughout. Distinguish drafts from finals, quoted prices from actual charges, and demonstrated fixes from untested ideas. Exclude keys and private links.
+
+## Sound sign-off
+
+Use [sound depth and listening checks](references/sound/depth.md) from the first plan. At cut require measurements, a validated listening record and an independent listen on the actual export. Include `--action` for physical exchanges and transformations. Hold unresolved problems and disclose any unheard audio.

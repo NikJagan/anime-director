@@ -72,3 +72,10 @@ What can be removed if played silently? What changes the next action? Which fact
 | Output | | Production | | Pending | |
 
 Record provider, settings, scope, maximum cost, user decision and remaining authorization separately. Note the source of each sound and any restrictions. Log observed changes to future shot state.
+
+## Sound plan and final listen
+
+- Reference and range, heard before / during / after, technique to test, earlier version and matched level
+- Event frames, contact or clearance, material, listener distance and travel, lead, bed, score yield, recovery and protected silence
+- Strongest exclusive detail and its small-speaker cue, smallest gesture and mute comparison
+- Changed frames, orphan check, exact export, cue sheet, measurement findings, listening record, independent verdict and open fixes

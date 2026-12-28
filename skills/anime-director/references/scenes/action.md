@@ -35,6 +35,8 @@ At most one in a short fight, between exchanges, when the danger is low or both 
 
 ## Sound and music
 
+Give the designer a frame list of every contact, miss, power change and recovery with side, material and distance. Reconcile the list after each recut. Apply the [action listening checks](../sound/depth.md) with `--action` before mix sign-off.
+
 Music follows changes in the fight, not every strike. It can change character with whoever is leading. Try the biggest hit with the music gone just before it.
 
 ## For generated clips

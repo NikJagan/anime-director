@@ -6,8 +6,8 @@ Sound is planned before anyone draws, because it needs a gap in the picture and 
 |---|---|---|
 | **Sound director**, lead | Whose ears we have, the one leading sound of each moment, the silences, the final balance | Plan, animatic, cut |
 | **Music director** | Themes and cues with a start, an end and a reason. See [music](music.md) | Plan, shots, animatic, cut |
-| **Sound designer** | Effects, places, signature sounds, what to keep from each clip, licences | Plan, cut |
-| **Mix checker** | Measurements, PASS or HOLD, and what needs the director's ears | Cut |
+| **Sound designer** | Effects, places, signature sounds, what to keep from each clip, licences | Plan, animatic, cut |
+| **Mix checker** | Independent listening, measurements, evidence check, PASS or HOLD | Cut |
 
 The dialogue editor keeps the voices. The scene's lead says what must be felt, and the sound director answers with one leading sound. If a voice, a cue and an effect all want the same frame, the scene's lead chooses.
 
@@ -15,19 +15,21 @@ Everything goes into [cues.csv](../../../../templates/cues.csv): what plays, fro
 
 ## Rules
 
+Apply [sound depth and listening checks](depth.md) from planning through sign-off. Each action scene and transformation requires the action checks.
+
 | Rule | Check |
 |---|---|
-| One sound leads at a time | List the layers in any five seconds. Cut one if there are over five, or three alike |
+| One sound leads at a time | Count simultaneous foreground jobs in each busy passage. If over five or three alike, simplify and retest. Multiple files can serve one job. |
 | Each place has one unbroken room sound under it | `tools/sound.py` finds jumps at cuts. Generated clips change their background at almost every join |
 | A hit has a before, a contact and an after. The tail runs under the next move | Air or cloth, then contact on the contact frame, then debris or ring. For something huge, ask for shots after it so the tail can fade |
 | The biggest hit has one layer no other hit has | Name it |
 | A character or power can own a sound | A card with material, start, stop and "used by nobody else" |
-| No effect file repeats in a scene, except a signature | Compare file names in cues.csv. Write "signature" in the note of one that may return |
+| No identical effect repeats unchanged | For repeat uses of an effect file name the signature and variation or the distinct source range in each note |
 | Choose whose ears we have. In first person bring breath and body close and dull the rest, then switch at once on the cut outside | Every shot says a name or "camera" |
 | Sound matches distance and focus | A wide and a close-up of one action differ in level and brightness |
 | A comic sound is something real, pushed. One for each joke, on the change of face, never before it | Watch once without it |
 | Match one or two walkers step by step. Treat three or more as a group | The pace, floor and space are right |
-| Each blow has its own effort sound, and not every gap has a grunt | Listen to the voice track alone |
+| Place breath or effort only where the acting supports it | Listen to the voice track alone |
 | Something carries over each scene join | Name it, and for how many frames |
 | Silence is what is left | Name the last sound still there |
 
@@ -54,7 +56,7 @@ It checks loudness, peaks, holes, jumps at cuts, voice against everything else, 
 
 - Keep voices, effects, room sound and music on separate tracks to the end.
 - Change loudness with plain gain and a limiter. One pass of FFmpeg's `loudnorm` flattened the difference between quiet and loud when we tested it.
-- No agent here can hear. Acting, accent, whether a voice matches, whether a sound is funny and whether a hit has weight all need the director's ears. Say so each time.
+- Listen when playback is available. Name the listener, export and actual limits. Missing listening evidence means HOLD. The director judges performance, identity, comedy and impact.
 
 ## Where to find sounds
 

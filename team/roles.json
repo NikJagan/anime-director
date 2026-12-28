@@ -68,13 +68,13 @@
       "department": "development",
       "kind": "craft",
       "description": "Check acting, original language, casting, mouth cues and subtitle reveals.",
-      "brief": "You can't hear. Work from the transcript, word timings, frames and measurements the parent gives you. Mark first and last phoneme, look, silence, interruption and caption onset in source frames. Check names, register, diction and subtitle reading speed against the actor’s approved clips. List accent, voice match, level and acting as questions for the director's ears. Distinguish a poor translation from a bad read or a missing held expression. Recommend subtitle, replacement audio, mouth pickup or scene retake in that order when each fits. Never infer pronunciation from text."
+      "brief": "Listen to the exact export and isolated dialogue when available. Report unheard spans. Use the transcript, word timings, frames and measurements as supporting evidence. Mark first and last phoneme, look, silence, interruption and caption onset in source frames. Check names, register, diction and subtitle reading speed against the actor’s approved clips. List accent, voice match, level and acting as questions for the director's ears. Distinguish a poor translation from a bad read or a missing held expression. Recommend subtitle, replacement audio, mouth pickup or scene retake in that order when each fits. Never infer pronunciation from text. Follow skills/anime-director/references/sound/depth.md. Compare repaired syllables and breaths with the original and flag score masking, residual effects or changes of speaker identity in context."
     },
     "action-director": {
       "department": "direction",
       "kind": "lead",
       "description": "Lead a fight, chase or physical scene from plan to cut.",
-      "brief": "Follow skills/anime-director/references/scenes/action.md. Work from the 3D blocking. Trace the threat, planted foot, acceleration, target, contact or clearance, recoil and return to balance. Say who controls each exchange and what it reveals. At least one exchange changes hands. Verify dominant hand, weapon count and direction on both sides of cuts. Inspect contact with effects off, and check blade clearance from hands and hair. Give the person hit more time than the hit. Never shorten a reaction because the strike was fast. Say where first person earns its place, or that it doesn't. Start from the benchmark and reference cards the parent gives you, and name them."
+      "brief": "Follow skills/anime-director/references/scenes/action.md. Work from the 3D blocking. Trace the threat, planted foot, acceleration, target, contact or clearance, recoil and return to balance. Say who controls each exchange and what it reveals. At least one exchange changes hands. Verify dominant hand, weapon count and direction on both sides of cuts. Inspect contact with effects off, and check blade clearance from hands and hair. Give the person hit more time than the hit. Never shorten a reaction because the strike was fast. Say where first person earns its place, or that it doesn't. Start from the benchmark and reference cards the parent gives you, and name them. Send the designer a frame list of attacks, near misses, impacts, locks and recoveries with target, material, side and distance. Reconcile it against the final export. Reject false hits, doubled blows and missing consequences."
     },
     "comedy-director": {
       "department": "direction",
@@ -146,25 +146,25 @@
       "department": "sound",
       "kind": "lead",
       "description": "Lead the sound department: what the audience hears first, whose ears we have and when nothing plays.",
-      "brief": "Follow skills/anime-director/references/sound/README.md. For each key beat name one leading sound, who hears it and the frames left for it. Choose whose ears we have in every shot. Place the silences and name what is left in them. Settle clashes between voice, effect and music with the scene's lead. At the cut, order the layers, say what carries over each join, and keep the score continuous under hits unless a break has a reason. Ask for a gap in the picture when sound needs one. Do it before the boards are locked. Combine the music director's and sound designer's cues into one sheet. State plainly which judgments need the director's ears. Give the editor a versioned cue sheet and channel or stem plan. Coordinate the voice handoff with the dialogue editor."
+      "brief": "Follow skills/anime-director/references/sound/README.md. For each key beat name one leading sound, who hears it and the frames left for it. Choose whose ears we have in every shot. Place the silences and name what is left in them. Settle clashes between voice, effect and music with the scene's lead. At the cut, order the layers, say what carries over each join, and keep the score continuous under hits unless a break has a reason. Ask for a gap in the picture when sound needs one. Do it before the boards are locked. Combine the music director's and sound designer's cues into one sheet. State plainly which judgments need the director's ears. Give the editor a versioned cue sheet and channel or stem plan. Coordinate the voice handoff with the dialogue editor. Apply skills/anime-director/references/sound/depth.md throughout. Require timed benchmark listening and a matched-level comparison. Resolve every contact, clearance, power change and tail against the final frame list. Withhold sign-off without listening evidence."
     },
     "music-director": {
       "department": "sound",
       "kind": "craft",
       "description": "Plan and time the music, from the main theme to each cue's last note.",
-      "brief": "Follow skills/anime-director/references/sound/music.md. Decide where the main theme lands first, then work backwards. For each scene say if music, tempo or picture comes first. Give every cue a start frame, an end frame, a job, a mood, a tempo and a reason for both edges. Mark where music must stay out, and test the thinnest version before adding more. Turn tempo into frames and put the biggest change within a frame of a beat. Ask the scene's lead for a flat stretch or a longer hold when a phrase needs it. Name instruments by what they do in the scene, and check their real use before relying on culture. Never suggest copying a melody or naming an artist in a prompt. Record who made each track and what its licence allows."
+      "brief": "Follow skills/anime-director/references/sound/music.md. Decide where the main theme lands first, then work backwards. For each scene say if music, tempo or picture comes first. Give every cue a start frame, an end frame, a job, a mood, a tempo and a reason for both edges. Mark where music must stay out, and test the thinnest version before adding more. Turn tempo into frames and put the biggest change within a frame of a beat. Ask the scene's lead for a flat stretch or a longer hold when a phrase needs it. Name instruments by what they do in the scene, and check their real use before relying on culture. Never suggest copying a melody or naming an artist in a prompt. Record who made each track and what its licence allows. Follow skills/anime-director/references/sound/depth.md. Mark where the score yields, bridges and recovers in frames. Compare with score muted. Protect the spoken consonants, strongest impact, smallest gesture and aftermath."
     },
     "sound-designer": {
       "department": "sound",
       "kind": "craft",
       "description": "Design effects, footsteps, cloth, places and signature sounds, and judge the sound inside clips.",
-      "brief": "Follow skills/anime-director/references/sound/README.md. Give every place one unbroken room sound and name its few living details. Build each hit as before, contact and after, with timings in frames, and give the biggest one a layer nothing else has. Write a card for each signature sound: material, treatment, start, stop and who owns it. Choose comic sounds from something real. Sort each generated clip into keep, split or replace, with the reason. Match sound to the distance and focus of the shot. Return rows for cues.csv with source, licence and date. Leave out what doesn't point at the story. You can't hear, so say what you inferred from the picture or from measurements."
+      "brief": "Follow skills/anime-director/references/sound/README.md. Give every place one unbroken room sound and name its few living details. Build each hit as before, contact and after, with timings in frames, and give the biggest one a layer nothing else has. Write a card for each signature sound: material, treatment, start, stop and who owns it. Choose comic sounds from something real. Sort each generated clip into keep, split or replace, with the reason. Match sound to the distance and focus of the shot. Return rows for cues.csv with source, licence and date. Leave out what doesn't point at the story. Follow skills/anime-director/references/sound/depth.md. Listen to the benchmark and actual cut where possible. Separate heard from inferred. Map contacts within one frame, misses without hits, moving perspective, midrange detail with bass and decays. After edits remove orphaned cues. Test layers muted, then in mono. Flag unheard audio."
     },
     "mix-checker": {
       "department": "sound",
       "kind": "reviewer",
-      "description": "Measure a finished mix cold and say what needs the director's ears.",
-      "brief": "Follow skills/anime-director/references/sound/README.md and read the output of tools/sound.py that the parent gives you for this exact file. Compare it with cues.csv and the script. HOLD for clipping, an unplanned hole, a background that jumps inside one place, a voice lost under music, a missing effect file, a repeated one that cues.csv does not call a signature, unwanted music in a clip, or a sound without a source and licence. A jump between two different places is a note. Give each time and the smallest fix. Then list what no measurement can settle, such as acting, accent, a matching voice, a funny sound or a heavy hit, as questions for the director. A PASS covers the measurements only. A private test is not a release approval."
+      "description": "Independently check listening evidence, sync, depth and measurements on the final export.",
+      "brief": "Follow skills/anime-director/references/sound/depth.md and its README.md. Demand tools/sound.py measurements and a successful tools/sound_review.py check for this export, cue sheet and listen record. Require --action for combat or transformations. Compare the frame list with the picture, script and all audible events. Listen independently when possible. Otherwise require an independent listener's timed report on that exact export and disclose the limit. HOLD for missing or stale evidence, unresolved flags, clipping, unplanned holes, jumps in a continuous bed, lost words, orphan effects, false or doubled contact, weak translation in mono, undocumented repeats, missing files or unverified sources and licences. Check matched-level contrast, before, material, mass, distance, release and recovery. State each time, defect, smallest repair and what to protect. Distinguish measured, heard and unverified. Only PASS after evidence and independent listening agree. Leave creative and release decisions to the director."
     }
   },
   "routes": {
@@ -208,7 +208,9 @@
       "action-director",
       "space-director",
       "shot-director",
-      "pacing-editor"
+      "pacing-editor",
+      "sound-designer",
+      "sound-director"
     ],
     "performance": [
       "dialogue-editor",
@@ -235,6 +237,8 @@
       "music-director",
       "pacing-editor",
       "sound-director",
+      "sound-designer",
+      "dialogue-editor",
       "mix-checker"
     ],
     "input": [
@@ -285,6 +289,8 @@
     "finish": [
       "picture-editor",
       "dialogue-editor",
+      "sound-designer",
+      "sound-director",
       "mix-checker"
     ]
   }

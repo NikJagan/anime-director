@@ -78,3 +78,7 @@ After each decision, rejection, approval, change of look or finished piece, save
 ## Finish
 
 Report one recommendation with its evidence, the smallest fix, what is uncertain and what to protect. Leave a handoff with `tools/film.py note`: what changed, decisions, open questions and the next step.
+
+## Sound review
+
+Apply [sound direction and listening](skills/anime-director/references/sound/depth.md) from the plan. Before mix-checker PASS run `python tools/sound.py CUT` and `python tools/sound_review.py check CUT CUES REVIEW`. Add `--action` to the latter for combat or transformations. Reconcile with the final frame list. Missing evidence or an unheard export means HOLD. The director can still compare clearly labelled drafts.
