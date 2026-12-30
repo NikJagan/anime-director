@@ -4,7 +4,7 @@ The picture editor owns the ending, the credits and every shorter cut. The layou
 
 ## Endings and teasers
 
-1. **Let the last shot keep moving.** Lay the closing words softly over it. A frozen last frame looks like the player stopped.
+1. **Let the last shot keep moving.** Lay the closing words softly over it. A frozen last frame looks like the player stopped. Count the pictures left in the shot first. Too few? Start the words earlier or end the film earlier. Never repeat the last picture.
 2. **Plan a teaser on paper before cutting it.** A row of best moments feels scattered. Take one small story in the film's own order and play each moment whole.
 3. **Promise one thing, and only what is out.** Say "full film on YouTube" when it is there.
 4. **Reach the poster from the film.** Fade from the shot whose pose matches it. Three things melting into each other in a second feels strange.

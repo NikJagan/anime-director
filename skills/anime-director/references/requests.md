@@ -7,7 +7,7 @@ One part on its own, such as a sound check, a prompt or a question for the music
 | Request | First move | Who returns what |
 | --- | --- | --- |
 | Start, resume or switch | [First run](../../../docs/first-run.md), status and intake. Confirm identity if ambiguous. | Orchestrator summarizes the brief, remaining runtime and next director choice. |
-| “What if?” or “Why?” | Explain the trade-off and what the current version does. | Researcher checks disputed evidence. Story editor checks consequence. No automatic replacement. |
+| “What if?” or “Why?” | Explain the trade-off and what the current version does. For a longer look count the frames the take really has. | Researcher checks disputed evidence. Story editor checks consequence. No automatic replacement. |
 | “I have an idea for a scene” | Open the cut first. Say the time where it goes in, what plays just before and after, and the new running time. Say if it reopens an approved part, or needs something nobody has seen yet. Save it as open, in their words. | Story editor says what it gives the film and what it costs. Pacing editor checks the seconds around it. No full script yet. |
 | “Turn this phone video into anime” | Use it for timing and poses, and take still frames as references. Ask before you use the face of a real person. | Story editor finds the scene in it. Layout designs the people new. Then the usual steps. |
 | Script, joke, pause or translation | Listen to the read, mark the listener and preserve intended meaning. | Writer drafts. Script doctor uses [script pass](script-pass.md) and [Humanizer](../../humanizer/SKILL.md). Scene lead, dialogue and pacing check the result. Return changed lines with times to the director. A single changed line needs only the script doctor and pacing editor again. |
@@ -19,12 +19,13 @@ One part on its own, such as a sound check, a prompt or a question for the music
 | “This cut drags” or “It feels off” | Inspect both joins at speed with and without sound. Test an edit before a retake. | Picture editor isolates the cause, pacing reviews affected beats. Preserve a named benchmark. |
 | “Just fix the subtitle at 0:14” | Make a new version beside the old one and check that spot. | Dialogue editor for subtitles, picture editor for titles, sound designer for one sound. Nothing else changes. |
 | Music, hiss or sync | Compare raw source, stems and export at the same time and volume. For music draw [the map](sound/music.md#start-here) first. | Sound director chooses perspective, music director protects phrasing, designer checks contacts, dialogue editor checks speech, mix checker listens independently. |
-| “Does this still look like her?” | Same size, side by side with the approved sheet. | Style reviewer judges. Layout owns the sheet. Director decides what counts as the same person. |
+| “Does this still look like her?” | Same size, side by side with the approved sheet, with the times. Name what changed even if it is still her. | Style reviewer judges. Layout owns the sheet. Director decides what counts as the same person. |
 | A long note with several wishes | Say it back as a short shot order. | Director agrees, then the affected owners start. |
 | “Make it shorter” | List what each scene does for the story. Take out a whole moment. | Story editor names the cost, picture editor cuts, pacing checks that nothing races. |
 | Title, credits, poster, thumbnail, logo, teaser | [Endings, posters and titles](posters-and-titles.md) | Picture editor for titles, credits and teasers. Layout for poster, thumbnail and logo. |
 | “I want to record my own voice” | Script lines with times, a quiet room, two takes of each line. | Dialogue editor picks and fits them. Director chooses the reading. |
 | Final, export or upload | Verify the precise cut and [deliverables](finishing.md). | Picture editor checks the return file. Separate approval to publish. |
+| “Check everything” | Start with the decision that is still open in PROJECT.md. Then one line for each area they named, with a time and a reason. | Pacing editor, style reviewer, production supervisor and mix checker, each alone. Say which points touch something already approved. |
 | Pause, recap or correction | Record decisions, open items and next path. | Orchestrator updates the film. Only confirmed transferable lessons enter shared memory. |
 
 Use `python tools/studio.py team` for responsibilities, `python tools/studio.py plan action sound` for relevant specialists and `python tools/studio.py stage motion --scene action` for order and required reviews. Assign only the affected work. Read-only reviewers inspect the version independently. A missing reviewer is an open check. Never sign for another role.

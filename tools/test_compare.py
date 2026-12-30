@@ -73,6 +73,8 @@ class FilmTests(unittest.TestCase):
             make("new.mp4", "ac", 1)
             make("tall.mp4", "a", 9, "180x320")
             make("darker.mp4", "abc", 9, grade="eq=brightness=-0.1:contrast=0.9")
+            make("purple.mp4", "abc", 9, grade="colorchannelmixer=gg=0.93:enable='gte(t,4)'")
+            make("titled.mp4", "abc", 9, grade="drawbox=y=130:w=200:h=30:color=white:t=fill")
             make("quieter.mp4", "abc", 9, more=",volume=0.3")
             make("song.mp4", "abc", 9, more=",volume='if(lt(mod(t,2),1),0.1,1)':eval=frame")
             make("shorter.mp4", "abc", 9, less=2, more=",atrim=end=3")
@@ -89,6 +91,11 @@ class FilmTests(unittest.TestCase):
                 same = run(name).stdout
                 self.assertNotIn("Gone", same, name)
                 self.assertIn("nothing got clearly louder or quieter", same)
+            for name in ("old.mp4", "quieter.mp4", "titled.mp4"):  # A title covers part of the picture and doesn't tint the rest.
+                self.assertNotIn("in another colour", run(name).stdout, name)
+            text = run("purple.mp4").stdout  # Rebuilt shots came back like this twice, and nobody was told.
+            self.assertIn("in another colour", text)
+            self.assertRegex(text, r"0:04\.\d\d to 0:0[56]\.\d\d, now at 0:04\.\d\d: red [-+]\d, green -\d+, blue [-+]\d")
             self.assertRegex(run("quieter.mp4").stdout, "The whole new one is about 1[01] dB quieter")
             self.assertIn("another song or mix", run("song.mp4").stdout)
             text = run("shorter.mp4").stdout

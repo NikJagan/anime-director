@@ -34,7 +34,7 @@ The first shows the middle of every shot, numbered. The second shows one take ev
 
 1. **The first two seconds** of a generated clip, frame by frame. A leftover board, border or number?
 2. **All shots on one sheet.** Say in five words what each one shows. A shot that can't be read has a bigger problem than its lines. Then, which one looks like another film?
-3. **Faces at the same size.** Eyes, lids, jaw, age. Cover the hair and jewellery. Is it still the same person?
+3. **Faces at the same size**, ear to nose, with the time beside each. Eye, iris, lids, nose, jaw, ear, hairline, age. Cover the hair and jewellery. Is it still the same person? Name what changed even if it is.
 4. **Line.** Hair, eyelids, jaw, fingers, cloth, then the smallest person. Was a small picture enlarged? That thickens it.
 5. **Hands.** Left or right, thumb, grip, and what the free hand does. Does the grip change between shots? In every fast move count the blades, the fingers and the arms.
 6. **Clothes, jewellery, wounds, marks.** Count, side and colour. Does a mark come and go? Did something in the story change it?

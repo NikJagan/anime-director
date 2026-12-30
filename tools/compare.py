@@ -15,13 +15,18 @@ WIDE, HIGH = 32, 18  # Every picture is compared this small, so a new export loo
 SAME = 8  # Average difference, out of 255, up to which two pictures are the same. In our film a new colour grade gave 1 to 7, another shot 13 or more.
 LEAST = 3  # Frames in a row. Anything shorter is only counted.
 AHEAD = 48  # Frames looked at before choosing between places that look alike.
+TINT = 3  # Out of 255, how far red, green or blue may move before it is named. A new export of the same pictures stays under 1.
 LOUDER = 3.0  # dB. On seven real pairs of our cuts this names one to eight places.
 
 
 def small(path, rate):
-    data = frames.run(["-i", str(path), "-an", "-vf", f"fps={rate},scale={WIDE}:{HIGH}:flags=area,format=gray", "-f", "rawvideo", "-"])
-    size = WIDE * HIGH
-    return [even(data[start:start + size]) for start in range(0, len(data) - size + 1, size)]
+    """Every picture very small, and beside it red, green and blue of 48 fields."""
+    data = frames.run(["-i", str(path), "-an", "-filter_complex",
+                       f"fps={rate},split[a][b];[a]scale={WIDE}:{HIGH}:flags=area,format=gray[light];"
+                       f"[b]scale=8:6:flags=area,format=gbrp,extractplanes=r+g+b[r][g][b];[r][g][b]hstack=3,pad={WIDE}:6[tones];[light][tones]vstack", "-f", "rawvideo", "-"])
+    size, step = WIDE * HIGH, WIDE * (HIGH + 6)
+    starts = range(0, len(data) - step + 1, step)
+    return [even(data[start:start + size]) for start in starts], [data[start + size:start + step] for start in starts]
 
 
 def even(picture):
@@ -97,6 +102,23 @@ def gaps(spans, length):
     return found
 
 
+def tinted(old, new, runs, rate):
+    """Stretches in which the same pictures got another colour: old start, end, new start, and red, green and blue."""
+    found = []
+    for here, there, count in runs:
+        for step in range(count):
+            one, two = old[here + step], new[there + step]  # The middle one of 48 fields, so a title or a subtitle doesn't count.
+            change = [statistics.median(two[row * WIDE + left + at] - one[row * WIDE + left + at] for row in range(6) for at in range(8)) for left in (0, 8, 16)]
+            if max(map(abs, change)) < TINT:
+                continue
+            if found and found[-1][1] == here + step and found[-1][2] + found[-1][1] - found[-1][0] == there + step:
+                found[-1][1] += 1
+                found[-1][3].append(change)
+            else:
+                found.append([here + step, here + step + 1, there + step, [change]])
+    return [(start, end, there, [round(statistics.median(one)) for one in zip(*changes)]) for start, end, there, changes in found if end - start >= rate / 4]
+
+
 def louder(old, new, runs, rate):
     """Half seconds in which the same picture got clearly louder or quieter: old time, new time, seconds, dB. Then how much of
     the film that is, and by how much the whole new one is louder. That is taken off first."""
@@ -143,7 +165,7 @@ def main():
             return []  # A silent draft.
     with ThreadPoolExecutor(4) as pool:
         jobs = [pool.submit(small, path, rate) for path in (args.old, args.new)] + [pool.submit(heard, path) for path in (args.old, args.new)]
-        old, new, before, now = (job.result() for job in jobs)
+        (old, old_tones), (new, new_tones), before, now = (job.result() for job in jobs)
     runs = follow(old, new)
 
     def when(place):
@@ -166,7 +188,14 @@ def main():
     if trims:
         print(f"Single pictures trimmed or added at a cut: {trims}")
     if runs:
-        print(f"{when(sum(count for *_, count in runs))} of the old one is still there, picture for picture. A new colour, a subtitle or a small repair doesn't show here.")
+        print(f"{when(sum(count for *_, count in runs))} of the old one is still there, picture for picture. A subtitle or a small repair doesn't show here.")
+        painted = tinted(old_tones, new_tones, runs, rate)
+        if painted:
+            print("The same pictures, but in another colour. Didn't you ask for that? Then the export went wrong, mostly between two colour standards (bt601 and bt709):")
+        for start, end, there, change in painted[:10]:
+            print(f"  {when(start)} to {when(end)}, now at {when(there)}: " + ", ".join(f"{name} {step:+d}" for name, step in zip(("red", "green", "blue"), change)))
+        if len(painted) > 10:
+            print(f"  and {len(painted) - 10} more")
     else:
         print("These two share no picture. Another film, a mirrored picture or a new framing does that.")
     for name, track, pictures in (("old", before, old), ("new", now, new)):

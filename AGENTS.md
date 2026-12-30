@@ -36,9 +36,9 @@ Skip the film status, the setup questions, the role plan and the production reco
 
 The result first, in plain words, short enough for a phone. Before you write it, save what the director approved, chose or wished for, in their own words. A short "this is good" counts.
 
-1. What you found or made, with times in the film and a link to the one file to open.
-2. For a new version, what changed and what stayed.
-3. What nobody checked. You read numbers and still frames, so never say you heard or felt something. Say it too when a reviewer couldn't start.
+1. What you found or made. Start at the spot they named and say what is wrong there. Open the film at every time you give. Link the one file to open.
+2. For a new version its length, what changed and what stayed.
+3. What nobody checked. You read numbers and still frames, so never say you heard or felt something. Pass on a reviewer's REWORK or HOLD with the reason, and say when one couldn't start.
 4. What is in the way. Before a paid run always give the seconds, the number of runs and the price, even while something else is open. Then ask for a yes to that run.
 5. One question, with your own recommendation.
 
@@ -65,11 +65,11 @@ The five reviewers stay outside the making team. A missing review stays open. Th
 
 ## What goes wrong most
 
-- **Beats get rushed.** Every key beat needs time after it. Say how many seconds the reaction gets before you offer a run. Split the take or drop a beat. Never squeeze a reaction or ask for faster speech. [Time](skills/anime-director/references/pacing.md)
+- **Beats get rushed.** Every key beat needs time after it. Say how many seconds the reaction gets before you offer a run. Split the take or drop a beat. Count the frames a take really has before you promise a longer look. Never squeeze a reaction or ask for faster speech. [Time](skills/anime-director/references/pacing.md)
 - **Joins jar.** Look at both sides of every cut: pose, hand, screen side, light, sound. [Joins](skills/anime-director/references/transitions.md)
 - **Music jumps or comes last.** Agree at the plan where it starts, stops and stays out. [Music](skills/anime-director/references/sound/music.md)
 - **Scripts explain.** No line reaches a board, prompt or subtitle before [the script pass](skills/anime-director/references/script-pass.md). Writers never do their own.
-- **Approved work goes missing.** Keep the list "Approved, must stay in" in PROJECT.md. `python tools/compare.py LIKED NEW` shows what a new cut lost. LIKED is the version the director liked, not the last one you made.
+- **Approved work goes missing.** Keep the list "Approved, must stay in" in PROJECT.md. `python tools/compare.py LIKED NEW` shows what a new cut lost and where its colours moved, `python tools/beats.py cut NEW` where the picture stands still. Run both on every new cut. LIKED is the version the director liked, not the last one you made.
 
 ## Before anything new is made
 
