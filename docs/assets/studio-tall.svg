@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 1017" width="340" height="1017" role="img" aria-label="You say it in plain words. The studio picks who it needs. Development: Story editor, reference researcher, screenwriter and dialogue editor. Direction and storyboarding: Shot, action, comedy, slice of life and dialogue directors. Art and design: Layout and space directors. Prompts and animation: Motion director. Editing and finishing: Picture editor. Sound: Sound director, music director and sound designer. Another agent checks the work: Script doctor, pacing editor, style reviewer, production supervisor and mix checker. You keep it or change it.">
+<rect width="340" height="1017" rx="14" fill="#0a0f24"/>
+<path d="M296 980H318Q330 980 330 968V49Q330 37 318 37H304M310 32L303 37L310 42" fill="none" stroke="#e9b54e" stroke-width="2" opacity=".8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="18" width="252" height="38" rx="19" fill="#e9b54e"/>
+<text x="170" y="43" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0a0f24">You say it in plain words</text>
+<path d="M170 60V71M165 67L170 73L175 67" fill="none" stroke="#e9b54e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="96" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#faeccc">The studio picks who it needs</text>
+<text x="170" y="118" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">The gold words are shortcuts you can use</text>
+<text x="170" y="138" text-anchor="middle" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" fill="#e9b54e">/anime-ask<tspan dx="8" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" fill="#c3c0cf">for one person</tspan></text>
+<text x="170" y="158" text-anchor="middle" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" fill="#e9b54e">/anime-director<tspan dx="8" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" fill="#c3c0cf">for a whole film</tspan></text>
+<rect x="14" y="174" width="300" height="104" rx="10" fill="#141b38" stroke="#2f3966"/>
+<text x="28" y="200" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Development</text>
+<text x="28" y="221" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">Story editor, reference researcher,</text>
+<text x="28" y="238" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">screenwriter and dialogue editor</text>
+<text x="28" y="264" text-anchor="start" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" font-weight="400" fill="#e9b54e">/anime-script-check</text>
+<rect x="14" y="288" width="300" height="104" rx="10" fill="#141b38" stroke="#2f3966"/>
+<text x="28" y="314" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Direction and storyboarding</text>
+<text x="28" y="335" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">Shot, action, comedy, slice of life and</text>
+<text x="28" y="352" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">dialogue directors</text>
+<text x="28" y="378" text-anchor="start" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" font-weight="400" fill="#e9b54e">/anime-board</text>
+<rect x="14" y="402" width="300" height="87" rx="10" fill="#141b38" stroke="#2f3966"/>
+<text x="28" y="428" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Art and design</text>
+<text x="28" y="449" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">Layout and space directors</text>
+<text x="28" y="475" text-anchor="start" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" font-weight="400" fill="#e9b54e">/anime-visuals-check</text>
+<rect x="14" y="499" width="300" height="87" rx="10" fill="#141b38" stroke="#2f3966"/>
+<text x="28" y="525" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Prompts and animation</text>
+<text x="28" y="546" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">Motion director</text>
+<text x="28" y="572" text-anchor="start" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" font-weight="400" fill="#e9b54e">/anime-prompt</text>
+<rect x="14" y="596" width="300" height="105" rx="10" fill="#141b38" stroke="#2f3966"/>
+<text x="28" y="622" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Editing and finishing</text>
+<text x="28" y="643" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">Picture editor</text>
+<text x="28" y="669" text-anchor="start" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" font-weight="400" fill="#e9b54e">/anime-pacing-check</text>
+<text x="28" y="687" text-anchor="start" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" font-weight="400" fill="#e9b54e">/anime-transitions-check</text>
+<rect x="14" y="711" width="300" height="104" rx="10" fill="#141b38" stroke="#2f3966"/>
+<text x="28" y="737" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Sound</text>
+<text x="28" y="758" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">Sound director, music director and sound</text>
+<text x="28" y="775" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">designer</text>
+<text x="28" y="801" text-anchor="start" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" font-weight="400" fill="#e9b54e">/anime-sound-check</text>
+<path d="M170 833V844M165 840L170 846L175 840" fill="none" stroke="#e9b54e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="869" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Another agent checks the work</text>
+<text x="170" y="891" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">Script doctor, pacing editor, style</text>
+<text x="170" y="910" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">reviewer, production supervisor and mix</text>
+<text x="170" y="929" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">checker</text>
+<path d="M170 941V952M165 948L170 954L175 948" fill="none" stroke="#e9b54e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="961" width="252" height="38" rx="19" fill="#e9b54e"/>
+<text x="170" y="986" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0a0f24">You keep it or change it</text>
+</svg>

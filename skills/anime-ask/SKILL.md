@@ -3,7 +3,7 @@ name: anime-ask
 description: Bring in one specialist from the studio for one question or one draft, without starting a whole film. Use for story ideas, a scene or a line, a real anime example, a character, place or colour sheet, a shot list, a camera angle, a rough reel, another cut, music, one sound, titles, a teaser, a poster or an opinion on the whole film. For a check, a board or a prompt use the anime skill with that name.
 metadata:
   order: 8
-  short: Brings in one specialist for an idea, a look, a shot or a song
+  short: Any one person from the studio, for a shot, a song, a poster
   give: what you need, and a file if there is one
   first: any
   second: any

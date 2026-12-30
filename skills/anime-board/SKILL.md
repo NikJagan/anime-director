@@ -3,7 +3,7 @@ name: anime-board
 description: Make or check one numbered reference board from finished pictures or film frames, without starting the whole studio. Two panels across, a small number in each corner, nothing else on the picture, and a key that says what each number is for. Use to build, order or check a storyboard or reference sheet. Never makes new pictures.
 metadata:
   order: 6
-  short: Puts your pictures on one numbered board and lists each one
+  short: Puts pictures you have on one numbered storyboard sheet
   give: some pictures, or a video and times
   first: shot-director
   second: style-reviewer

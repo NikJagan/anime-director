@@ -1,4 +1,4 @@
 interface:
   display_name: "Anime ask"
-  short_description: "Brings in one specialist for an idea, a look, a shot or a song"
+  short_description: "Any one person from the studio, for a shot, a song, a poster"
   default_prompt: "Use $anime-ask and ask me for what you need."

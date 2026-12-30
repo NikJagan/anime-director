@@ -3,7 +3,7 @@ name: anime-pacing-check
 description: Check the timing of one clip, scene or film without starting the whole studio. Finds reactions that get no time, lines that race, jokes that land too early and bursts of cuts. Use for a pacing check, or when a scene feels rushed, slow or flat. For a cut that jumps use anime-transitions-check.
 metadata:
   order: 2
-  short: Finds reactions with no time and lines that race
+  short: Lines that feel rushed, and people with no time to react
   give: a video
   first: picture-editor
   second: pacing-editor

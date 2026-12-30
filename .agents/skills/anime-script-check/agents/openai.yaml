@@ -1,4 +1,4 @@
 interface:
   display_name: "Anime script check"
-  short_description: "Finds lines that explain too much or sound machine-made"
+  short_description: "Lines that explain too much, or that nobody would say"
   default_prompt: "Use $anime-script-check and ask me for what you need."

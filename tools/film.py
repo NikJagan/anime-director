@@ -9,7 +9,10 @@ import shutil
 import sys
 
 if sys.version_info < (3, 11):
-    sys.exit("You need Python 3.11 or newer. This is " + sys.version.split()[0])
+    sys.exit("You need Python 3.11 or newer. This is " + sys.version.split()[0] + (
+        ", the old one that comes with a Mac. Get a new one from python.org/downloads and double-click Install Certificates in its folder when it is done. "
+        "You already did? Then use its full name, for example /usr/local/bin/python3 or /opt/homebrew/bin/python3" if sys.platform == "darwin"
+        else ". Get it from python.org/downloads, then open a new terminal"))
 
 import beats
 import blockout
@@ -290,7 +293,7 @@ def main():
         if first:
             print("Get this first, then open a new terminal and run this again:")
         else:
-            print("You can start now. Open this folder and your film folder in a new session and type /anime-director. In Codex type $anime-director.")
+            print("You can start now. Open this folder itself in a new session, not the one above it. Add your film folder and type /anime-director. In Codex type $anime-director.")
         for name, _, use_for in first:
             print(f"  {name}: {use_for}")
         print("\nHere already: " + ", ".join(name for name, fine, _ in parts if fine))

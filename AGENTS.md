@@ -19,7 +19,7 @@ If two fit, take the smaller one and say so. Inside a chosen film, a prompt or b
 
 ## Small skills
 
-When the director calls any `anime-` skill other than `anime-director`, or asks for just that job, follow that page only. `anime-ask` covers every part without a page of its own: ideas, characters, shots, camera angles, music, one sound, posters.
+Follow that one page only. `anime-ask` covers every part without a page of its own: ideas, characters, shots, camera angles, music, one sound, posters.
 
 Skip the film status, the setup questions, the role plan and the production records. If it is plainly about the chosen film, read that film's style page and newest note first, nothing more. Leave the original as it is, spend nothing and finish with what you found or wrote. It is a quick look and never replaces a studio PASS or READY.
 
@@ -30,7 +30,19 @@ Skip the film status, the setup questions, the role plan and the production reco
 3. Work in the stage the film has reached. A change goes back only as far as the stage it touches. A changed line goes to the script doctor and pacing editor again, a changed length to the pacing editor.
 4. Bring one decision at a time, with something to look at and your own recommendation. Silence isn't a yes. [What the director decides](skills/anime-director/references/director-loop.md).
 5. Look at the real result beside its neighbours before you show it. Build each new version from the approved one, and check that everything approved is still in it.
-6. Save the choice in the film, in the director's own words. Say what you checked and what nobody could check.
+6. Save the choice in the film, in the director's own words. A short "this is good" is one too.
+
+## Your answer
+
+The result first, in plain words, short enough for a phone.
+
+1. What you found or made, with times in the film and a link to the one file to open.
+2. For a new version, what changed and what stayed.
+3. What nobody checked. You read numbers and still frames, so never say you heard or felt something. Say it too when a reviewer couldn't start.
+4. What is in the way. Before a paid run always give the seconds, the number of runs and the price, even while something else is open.
+5. One question, with your own recommendation.
+
+Pictures and files you only need for yourself go in the film's `Checks` folder, never beside its cuts, takes or boards.
 
 ## The order
 
@@ -85,7 +97,7 @@ Specialists and reviewers are separate sub-agents. Start them whenever a page he
 3. Run independent reviews at the same time. One review, one recheck, then decide or ask the director.
 4. Settle disagreements by the director's latest words and the actual film. Ask what an agent opened. Its confidence isn't evidence.
 
-If no agent has a role's name, start a read-only one with the text from `team/roles.json`. Never write a verdict yourself or change a reviewer's words. In Codex, run reviewers through `tools/codex_cli.py`, because agents inside a session can still edit.
+If no agent has a role's name, start a read-only one with the text from `team/roles.json`. Never write a verdict yourself or change a reviewer's words. In Codex, run reviewers through `tools/codex_cli.py`, because agents inside a session can still edit. If its sandbox blocks that, start the agent of that name, tell it to change nothing, and say so.
 
 ## Sound
 
@@ -95,5 +107,5 @@ Start [sound](skills/anime-director/references/sound/README.md) at the plan. Bef
 
 - Before a script, brief or prompt, run `python tools/learn.py rules path/to/film script`, with the stage you are in. Log each result, and save the director's reaction word for word. One result is never a lesson. After a scene or ten results, bring three changes at most. [Learning](skills/anime-director/references/learning.md)
 - After each decision or finished piece run `python tools/state.py save page.md --by "Claude - fight"`, or `"Codex - ..."`. When your memory was shortened, compare that page with your summary first. Never spend, generate or change a shared file from memory. [Memory](skills/anime-director/references/memory.md)
-- End with one recommendation, its evidence, what is uncertain and what to protect. Leave a handoff with `tools/film.py note`.
+- Leave a handoff with `tools/film.py note`.
 - Improve roles, order and rules in their source files, then run `python tools/studio.py sync`.

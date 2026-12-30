@@ -54,14 +54,14 @@ These skip the studio and take one file. They give findings, never a PASS.
 
 | Workflow | Looks first | Checks alone | What you get |
 |---|---|---|---|
-| [Anime sound check](../skills/anime-sound-check/SKILL.md) | Sound director | Mix checker | Finds lost words, jumping music and late effects |
-| [Anime pacing check](../skills/anime-pacing-check/SKILL.md) | Picture editor | Pacing editor | Finds reactions with no time and lines that race |
-| [Anime transitions check](../skills/anime-transitions-check/SKILL.md) | Picture editor | Production supervisor | Finds cuts that jump in place, pose, light or sound |
-| [Anime visuals check](../skills/anime-visuals-check/SKILL.md) | Layout director | Style reviewer | Finds faces, hands, clothes and places that drift |
-| [Anime script check](../skills/anime-script-check/SKILL.md) | Script doctor | Pacing editor | Finds lines that explain too much or sound machine-made |
-| [Anime board](../skills/anime-board/SKILL.md) | Shot director | Style reviewer | Puts your pictures on one numbered board and lists each one |
-| [Anime prompt](../skills/anime-prompt/SKILL.md) | Motion director | Style reviewer | Writes one picture or video prompt and stops before sending |
-| [Anime ask](../skills/anime-ask/SKILL.md) | The one you need | A reviewer who fits | Brings in one specialist for an idea, a look, a shot or a song |
+| [Anime sound check](../skills/anime-sound-check/SKILL.md) | Sound director | Mix checker | Sound that jumps, or a line you hear twice |
+| [Anime pacing check](../skills/anime-pacing-check/SKILL.md) | Picture editor | Pacing editor | Lines that feel rushed, and people with no time to react |
+| [Anime transitions check](../skills/anime-transitions-check/SKILL.md) | Picture editor | Production supervisor | Why a cut feels wrong, and what would fix it |
+| [Anime visuals check](../skills/anime-visuals-check/SKILL.md) | Layout director | Style reviewer | Does she still look like herself, and is it still the same room? |
+| [Anime script check](../skills/anime-script-check/SKILL.md) | Script doctor | Pacing editor | Lines that explain too much, or that nobody would say |
+| [Anime board](../skills/anime-board/SKILL.md) | Shot director | Style reviewer | Puts pictures you have on one numbered storyboard sheet |
+| [Anime prompt](../skills/anime-prompt/SKILL.md) | Motion director | Style reviewer | Writes a prompt for a picture or a clip, for you to paste |
+| [Anime ask](../skills/anime-ask/SKILL.md) | The one you need | A reviewer who fits | Any one person from the studio, for a shot, a song, a poster |
 
 ## How the studio learns
 

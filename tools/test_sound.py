@@ -50,6 +50,33 @@ class SoundTests(unittest.TestCase):
         self.assertEqual(len(sound.check(path)[0]["clicks"]), 1)
         self.assertEqual(sound.clicks(self.make("tone", "sine=f=5000:r=48000,volume=0:enable='lt(t,1)'")), [])  # A sound that stays isn't a click.
 
+    def test_a_line_that_is_heard_twice(self):
+        """A voice that stayed in the music, moved with it. This happened in Trishul, about 22 dB down."""
+        line = "anoisesrc=a=0.5:s=1:r=48000,atrim=0:1.4,volume='0.2+0.8*abs(sin(9*t))':eval=frame"
+        music = "sine=f=220:r=48000,volume=0.6[c];anoisesrc=a=0.004:s=7:r=48000[d];"
+        path = self.make("twice", f"{line},asplit[one][two];[one]adelay=3000[a];[two]volume=-20dB,adelay=4300[b];{music}[a][b][c][d]amix=inputs=4:normalize=0:duration=longest", 8)
+        whole, _, flags = sound.check(path)
+        self.assertEqual(len(whole["faint"]), 1, whole["faint"])
+        copy, end, loud, far = whole["faint"][0]
+        self.assertAlmostEqual(copy - loud, 1.3, places=2)
+        self.assertTrue(4.2 < copy < 4.8 and 5 < end < 6 and 15 < far < 25, whole["faint"])
+        self.assertEqual(whole["again"], [])
+        self.assertTrue(any("second time" in text and abs(when - copy) < .01 for when, text in flags), flags)
+        once = self.make("once", f"{line},adelay=3000[a];{music}[a][c][d]amix=inputs=3:normalize=0:duration=longest", 8)
+        self.assertEqual(sound.twice(once), [])
+        loop = self.make("loop", f"{line},asplit[one][two];[one]adelay=1000[a];[two]adelay=3500[b];{music}[a][b][c][d]amix=inputs=4:normalize=0:duration=longest", 8)
+        whole = sound.check(loop)[0]
+        self.assertEqual((whole["faint"], len(whole["again"])), ([], 1))
+        self.assertAlmostEqual(whole["again"][0][1] - whole["again"][0][0], 2.5, places=2)
+
+    def test_the_long_numbers_never_run_over(self):
+        """One sample in a lot of silence, and noise at full strength: the two worst cases for the 16 bits."""
+        click = self.make("lone click", "aevalsrc='if(between(mod(t,0.41),0.2,0.2002),0.9,0)':s=48000", 4)
+        self.assertEqual({round(later / .41, 2) % 1 for _, _, later, _, _ in sound.twice(click)} - {0.0, 1.0}, set())
+        self.assertEqual(sound.twice(self.make("full noise", "anoisesrc=a=1:s=3:r=48000", 5)), [])
+        self.assertEqual(sound.twice(self.make("nothing", "anullsrc=r=48000", 5)), [])
+        self.assertEqual(sound.twice(self.make("very short", "anoisesrc=a=0.5:s=3:r=48000", .3)), [])
+
     def test_where_a_phone_loses_most(self):
         path = self.make("giant", "sine=f=1000:r=48000,volume=0:enable='gte(t,4)'[a];sine=f=60:r=48000,volume=0:enable='lt(t,4)'[b];[a][b]amix=normalize=0", 8)
         whole = sound.check(path)[0]
@@ -174,7 +201,7 @@ class SoundTests(unittest.TestCase):
         self.assertNotIn("The picture ends", text)
         text = self.film().stdout
         self.assertIn("The picture ends at 0:04.00 and the sound at 0:02.00", text)
-        self.assertIn("heard twice? No tool here finds that", text)
+        self.assertIn("Only repeats after 0.4 to 6 seconds are found", text)
 
     def test_map_of_music_that_is_only_planned(self):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=64x36:r=12:d=70", str(self.folder / "rough.mp4")], check=True)

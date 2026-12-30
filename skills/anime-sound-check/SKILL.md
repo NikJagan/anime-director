@@ -3,7 +3,7 @@ name: anime-sound-check
 description: Check the sound of one clip, scene or film without starting the whole studio. Finds lost words, music that jumps or covers a line, noise that changes at a cut, and effects that are late, doubled or not needed. Use for a sound check or a mix check, or when something sounds off. Not for writing music or changing the mix.
 metadata:
   order: 1
-  short: Finds lost words, jumping music and late effects
+  short: Sound that jumps, or a line you hear twice
   give: a video or sound file
   first: sound-director
   second: mix-checker
@@ -25,7 +25,7 @@ python tools/sound.py "../My film/cut.mp4" --music "../My film/music.wav" --map 
 python tools/sound.py "../My film/cut.mp4" --voice "../My film/voices.wav" --rest "../My film/music and effects.wav"
 ```
 
-The first and the third work with any file that has sound. The second needs a picture. The first lists loudness, clicks, jumps at the cuts and the moment a phone loses most, and says how to read its picture. A jump is normal when the place changes and usually a fault inside one place. The loudness target is for uploads, so a quieter film isn't a fault in the mix. The second shows every shot, so you know what should be heard. The third takes the times of a blow, a step or a door, finds where the sharpest sound near each one starts and gets loud, and names the command that shows the frames around it. Is it the sound you meant, and not a word or a drum?
+The first and the third work with any file that has sound. The second needs a picture. The first lists loudness, clicks, jumps at the cuts, a sound that comes back faintly and the moment a phone loses most, and says how to read its picture. Does the director hear a line twice? Give both times and how much quieter the copy is, and name the line from the subtitles or the script. A jump is normal when the place changes and usually a fault inside one place. The loudness target is for uploads, so a quieter film isn't a fault in the mix. The second shows every shot, so you know what should be heard. The third takes the times of a blow, a step or a door, finds where the sharpest sound near each one starts and gets loud, and names the command that shows the frames around it. Is it the sound you meant, and not a word or a drum?
 
 The other two need separate tracks. The map shows all sound in grey and the music in yellow, and lists where the music starts, stops and falls. Falls shorter than a second are only in the drawing, so look along the yellow at every hit. Has the film a cues.csv? Add `--cues` with it, and the list also says where the music differs from the plan. Where yellow reaches the top of the grey, little else can be heard.
 

@@ -3,11 +3,22 @@
     "ask": [
       "Bash(python tools/spend.py approve:*)",
       "Bash(python3 tools/spend.py approve:*)",
+      "Bash(py tools/spend.py approve:*)",
       "PowerShell(python tools/spend.py approve:*)",
+      "PowerShell(python3 tools/spend.py approve:*)",
+      "PowerShell(py tools/spend.py approve:*)",
       "Bash(python tools/benchmarks.py approve:*)",
+      "Bash(python3 tools/benchmarks.py approve:*)",
+      "Bash(py tools/benchmarks.py approve:*)",
       "PowerShell(python tools/benchmarks.py approve:*)",
+      "PowerShell(python3 tools/benchmarks.py approve:*)",
+      "PowerShell(py tools/benchmarks.py approve:*)",
       "Bash(python tools/learn.py approve:*)",
-      "PowerShell(python tools/learn.py approve:*)"
+      "Bash(python3 tools/learn.py approve:*)",
+      "Bash(py tools/learn.py approve:*)",
+      "PowerShell(python tools/learn.py approve:*)",
+      "PowerShell(python3 tools/learn.py approve:*)",
+      "PowerShell(py tools/learn.py approve:*)"
     ]
   },
   "hooks": {
@@ -17,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for p in python3 python py; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" spend claude 2>/dev/null && exit 0; done; echo \"Anime Director could not run its spending check, so commands are on hold. The usual cause is Python. Install 3.11 or newer, check that it starts in a new terminal, then open a new session.\" >&2; exit 2",
+            "command": "for p in python3 python py /opt/homebrew/bin/python3 /usr/local/bin/python3; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" spend claude 2>/dev/null && exit 0; done; echo \"Anime Director could not run its spending check, so commands are on hold. The usual cause is Python. Install 3.11 or newer, check that it starts in a new terminal, then open a new session.\" >&2; exit 2",
             "timeout": 15,
             "onFailure": "block"
           }
@@ -29,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for p in python3 python py; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" words claude 2>/dev/null && exit 0; done; exit 0",
+            "command": "for p in python3 python py /opt/homebrew/bin/python3 /usr/local/bin/python3; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" words claude 2>/dev/null && exit 0; done; exit 0",
             "timeout": 10
           }
         ]
@@ -40,7 +51,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for p in python3 python py; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" stop claude 2>/dev/null && exit 0; done; exit 0",
+            "command": "for p in python3 python py /opt/homebrew/bin/python3 /usr/local/bin/python3; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" stop claude 2>/dev/null && exit 0; done; exit 0",
             "timeout": 90
           }
         ]
@@ -52,7 +63,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for p in python3 python py; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" start claude 2>/dev/null && exit 0; done; exit 0",
+            "command": "for p in python3 python py /opt/homebrew/bin/python3 /usr/local/bin/python3; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" start claude 2>/dev/null && exit 0; done; exit 0",
             "timeout": 15
           }
         ]
@@ -64,7 +75,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for p in python3 python py; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" keep claude 2>/dev/null && exit 0; done; exit 0",
+            "command": "for p in python3 python py /opt/homebrew/bin/python3 /usr/local/bin/python3; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" keep claude 2>/dev/null && exit 0; done; exit 0",
             "timeout": 15
           }
         ]

@@ -2,6 +2,7 @@
 import argparse
 import array
 from concurrent.futures import ThreadPoolExecutor
+import itertools
 import math
 from pathlib import Path
 import re
@@ -13,7 +14,7 @@ import beats
 import frames
 
 RATE, SLICE = 16000, 320  # 20 ms
-LIMITS = {"loudness": -16.0, "peak": -1.5, "jump": 6.0, "voice": 4.0, "fold": 3.0, "dip": 8.0}
+LIMITS = {"loudness": -16.0, "peak": -1.5, "jump": 6.0, "voice": 4.0, "fold": 3.0, "dip": 8.0, "copy": 8.0}
 ROW, ALL = 60, (96, 93, 110)  # Seconds in one row of the map, and the grey for all sound together.
 
 
@@ -91,6 +92,86 @@ def clicks(path, least=22, rate=24000, step=120):
                 if not found or place * step / rate - found[-1] > 0.3:
                     found.append(place * step / rate)
     return found
+
+
+def twice(path, rate=2500, piece=1000, step=500, near=1000, reach=15000, least=.45):
+    """Where the same recording is heard a second time within six seconds, also faintly under other sound.
+
+    Music hides a faint voice below 1,300 Hz, so only 1,300 to 3,700 Hz is compared. Every fifth of a second, 0.4 seconds of sound are
+    laid over all that follows. Each sample becomes 16 bits of one very long number, and a few multiplications do the whole comparison.
+    Returns start, end, distance, how alike (0 to 1) and how many dB louder the first one is."""
+    data = array.array("f", ffmpeg(path, "aformat=channel_layouts=mono,highpass=f=1300,lowpass=f=3700,aeval=val(0)*cos(2*PI*2500*t)|val(0)*sin(2*PI*2500*t):c=stereo",
+                                   "-ar", str(rate), "-f", "f32" + ("le" if sys.byteorder == "little" else "be"), "-", binary=True))
+    waves, half = (data[0::2], data[1::2]), piece // 2
+    total = list(itertools.accumulate((one * one + two * two for one, two in zip(*waves)), initial=0.0))
+    size = len(total) - 1
+    # Bring every moment to the same strength, so a loud word and its faint copy look alike. No sum can then pass 15 bits.
+    scale = [3 / math.sqrt(max((total[min(place + half, size)] - total[max(place - half, 0)]) / piece, 1e-10)) for place in range(size)]
+    even = [[round(one * by) for one, by in zip(wave, scale)] for wave in waves]
+    power = list(itertools.accumulate((one * one + two * two for one, two in zip(*even)), initial=0))
+
+    def packed(values):
+        row = array.array("H", [one + 2 ** 15 for one in values])
+        if sys.byteorder == "big":
+            row.byteswap()
+        return row.tobytes()
+
+    def lift(many):
+        return int.from_bytes(b"\0\x80" * many, "little")
+
+    def number(text, start, end):
+        return int.from_bytes(text[2 * start:2 * end], "little") - lift(end - start)
+
+    def read(value, many):
+        row = array.array("H", (value + lift(many)).to_bytes(2 * many, "little")[2 * (piece - 1):2 * (many - piece + 1)])
+        if sys.byteorder == "big":
+            row.byteswap()
+        return row
+    forward, backward, found = [packed(wave) for wave in even], [packed(reversed(wave)) for wave in even], []
+    for start in range(0, size - piece - near + 1, step):
+        loud, own, end = total[start + piece] - total[start], power[start + piece] - power[start], min(start + near + reach + piece, size)
+        if loud / piece < 1e-8:
+            continue
+        one, two = (number(text, start + near, end) for text in forward)
+        three, four = (number(text, size - start - piece, size - start) for text in backward)
+        first, many = three * (one + two), end - start - near + piece - 1
+        both = read(first - two * (three - four), many), read(first - one * (three + four), many)
+        if max(max(row) - 2 ** 15 for row in both) < .4 * least * own and min(min(row) - 2 ** 15 for row in both) > -.4 * least * own:
+            continue  # Nothing comes near.
+        alike = [((one - 2 ** 15) ** 2 + (two - 2 ** 15) ** 2) / max(after - before, 1) for one, two, before, after in
+                 zip(*both, itertools.islice(power, start + near, None), itertools.islice(power, start + near + piece, None))]
+        for _ in range(2):
+            best = max(alike)
+            if best < least ** 2 * own:
+                break
+            at = alike.index(best)
+            there = total[start + near + at + piece] - total[start + near + at]
+            found.append((start / rate, (near + at) / rate, math.sqrt(best / own), 10 * math.log10(max(loud, 1e-12) / max(there, 1e-12))))
+            for place in range(max(at - 50, 0), min(at + 50, len(alike))):
+                alike[place] = 0
+    groups = []
+    for one in found:  # The same distance a moment later is still the same sound.
+        for group in groups:
+            if abs(group[-1][1] - one[1]) < .003 and one[0] - group[-1][0] < .45:
+                group.append(one)
+                break
+        else:
+            groups.append([one])
+    return [(group[0][0], group[-1][0] + piece / rate, statistics.median(one[1] for one in group), max(one[2] for one in group),
+             statistics.mean(one[3] for one in group)) for group in groups if len(group) > 1]
+
+
+def copies(found, least=LIMITS["copy"]):
+    """Splits what twice() found. A much quieter copy is mostly a voice left in the music or in a clip. An equally loud one is mostly music that repeats."""
+    faint, same = [], []
+    for start, end, later, _, louder in found:
+        if abs(louder) >= least:
+            loud, copy = (start, start + later) if louder > 0 else (start + later, start)
+            faint.append((copy, copy + end - start, loud, abs(louder)))
+    for start, end, later, _, louder in found:
+        if abs(louder) < least and not any(low < end + move and start + move < high for low, high, *_ in faint for move in (0, later)):
+            same.append((start, start + later))
+    return sorted(faint), sorted(same)
 
 
 def begins(heard, when, reach=.5):
@@ -268,10 +349,12 @@ def check(path, target=LIMITS["loudness"], cuts=None, voice=None, rest=None, sil
         whole = pool.submit(loudness, path)
         phone = pool.submit(loudness, path, "highpass=f=250,pan=stereo|c0=.5*c0+.5*c1|c1=.5*c0+.5*c1," if channels(path) > 1 else "highpass=f=250,")
         holes, still, heard, clicked = pool.submit(quiet, path, -80, 0.04), pool.submit(quiet, path, -50, 0.25), pool.submit(levels, path), pool.submit(clicks, path)
+        again = pool.submit(twice, path)
         spoken, other = (pool.submit(levels, voice), pool.submit(levels, rest)) if voice and rest else (None, None)
         whole, phone, holes, still, heard, clicked = (item.result() for item in (whole, phone, holes, still, heard, clicked))
-        whole.update(weakest=weakest(whole, phone), clicks=clicked, length=len(heard) * SLICE / RATE)
-        flags = []
+        faint, same = copies(again.result())
+        whole.update(weakest=weakest(whole, phone), clicks=clicked, length=len(heard) * SLICE / RATE, faint=faint, again=same)
+        flags = [(when, f"The sound at {beats.show(loud)} is here a second time, about {far:.0f} dB quieter") for when, _, loud, far in faint]
         if abs(whole["loudness"] - target) > 1:
             flags.append((-1, f"Loudness is {whole['loudness']:.1f} LUFS and the upload target is {target:.0f}. Decide it at export. It isn't a fault in the mix"))
         if whole["peak"] > LIMITS["peak"]:
@@ -388,12 +471,18 @@ def main():
         print(f"Voice heard for {whole['speech']:.1f} s of {whole['length']:.1f} s.")
     if whole["clicks"]:
         print("Very short clicks: " + ", ".join(map(beats.show, whole["clicks"])) + ". Often a sound cut off in the middle. A drum, a blade or a glint does it too, so listen to each")
+    if whole["again"]:
+        print("Heard again just as loud: " + ", ".join(f"{beats.show(first)} at {beats.show(second)}" for first, second in whole["again"]) +
+              ". Music does this. If it is an effect or a line, did you mean it?")
     if still:
         print("Quiet stretches: " + ", ".join(f"{beats.show(start)} to {beats.show(end) if end < math.inf else 'the end'}" for start, end in still))
     print("\n".join(f"{beats.show(when) if when >= 0 else 'Whole file'}  {text}" for when, text in flags) or "Nothing flagged. Still listen to it.")
+    if whole["faint"]:
+        print("A quiet second time is mostly a voice that is still in the music or in a clip's own sound. Play each track alone to find it. Then build that "
+              "track again from its own file, because moving it moves the copy too.")
     missing = [text for text, given in (("Does music or an effect cover a line? Add the tracks with --voice and --rest", args.voice),
                                         ("Where does the music start, stop and fall? Add it alone with --music", args.music),
-                                        ("Is a line or an effect heard twice? No tool here finds that", None)) if not given]
+                                        ("Is there an echo, or a second voice under loud music? Only repeats after 0.4 to 6 seconds are found, and not very faint ones", None)) if not given]
     print("Not checked here, so somebody has to listen for it:\n  " + "\n  ".join(missing))
 
 

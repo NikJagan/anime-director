@@ -179,6 +179,8 @@ def by_api(prompt, images, settings, target):
     except urllib.error.HTTPError as error:
         raise ValueError(f"OpenAI refused the request ({error.code}): "
                          + error.read().decode("utf-8", "replace")[:600]) from None
+    except urllib.error.URLError as error:
+        raise ValueError(records.no_way_out(error) or f"No answer from OpenAI: {error.reason}") from None
     target.write_bytes(base64.b64decode(result["data"][0]["b64_json"]))
     return {"model": fields["model"], "usage": result.get("usage")}
 

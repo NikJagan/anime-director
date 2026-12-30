@@ -3,6 +3,8 @@ import contextlib
 import json
 import os
 from pathlib import Path
+import ssl
+import sys
 import time
 
 
@@ -20,6 +22,15 @@ def patient(action):
             if wait is None:
                 raise
             time.sleep(wait)
+
+
+def no_way_out(error):
+    """Why a web address didn't open, in plain words. Nothing was sent when this returns a sentence."""
+    if isinstance(getattr(error, "reason", error), ssl.SSLCertVerificationError):
+        return "This Python can't open a safe connection yet, so nothing was sent. " + (
+            "Double-click Install Certificates in the Python folder under Applications, then try again."
+            if sys.platform == "darwin" else "Check the date of this computer, or install Python again from python.org.")
+    return None
 
 
 @contextlib.contextmanager

@@ -46,6 +46,8 @@ def request(endpoint, body=None, mime="application/json"):
         with connect(req) as response:
             result = json.loads(response.read(2_000_000))
     except (OSError, ValueError) as error:
+        if why := records.no_way_out(error):
+            raise ValueError(why) from None
         raise ValueError(f"Kie request failed (HTTP {getattr(error, 'code', 'unknown')}). Inspect the receipt.") from None
     if not isinstance(result, dict) or result.get("code") != 200 or result.get("data") is None:
         raise ValueError("Incomplete Kie response. Check account and receipt.")
@@ -165,10 +167,12 @@ def confirm(folder, spec, version, available):
         import tkinter as tk
         from tkinter import messagebox
     except ImportError:
-        raise ValueError("Use terminal approval in docs/kie.md. Desktop dialog unavailable.") from None
+        raise ValueError("Use terminal approval in docs/kie.md. Desktop dialog unavailable."
+                         + (" Python from Homebrew gets it with: brew install python-tk" if sys.platform == "darwin" else "")) from None
     try:
         root = tk.Tk()
         root.withdraw()
+        root.attributes("-topmost", True)  # On a Mac the question can open behind the app that asked.
         details = (f"Allow one upload and paid Kie generation?\n{folder}\n{version}\n"
                    f"{spec['model']} | {spec['duration_seconds']}s | 1080p | {spec['aspect_ratio']} | audio {spec['audio']}\n"
                    f"Approve up to {spec['quote']} credits? Balance {available}. No retry.\n"

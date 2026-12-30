@@ -1,6 +1,6 @@
 # Your first session
 
-You need Claude Code or Codex, and an idea, a drawing or a clip. Claude Code needs a [paid Claude plan](https://code.claude.com/docs/en/setup), Codex comes with ChatGPT. The first session needs no other account, no key and no extra money. Plan about half an hour. You end with your main choices written down and a plan for the first pictures.
+You need Claude Code or Codex, and an idea, a drawing or a clip. Claude Code needs a [paid Claude plan](https://code.claude.com/docs/en/setup), Codex comes with ChatGPT. The first session needs no other account, no key and no extra money. Plan about half an hour. You end with your main choices and a plan for the first pictures.
 
 ## 1. Get the studio
 
@@ -12,7 +12,9 @@ cd anime-director
 python tools/film.py setup
 ```
 
-It lists what your computer has and how to get the rest. On a Mac or Linux the word may be `python3`, on Windows `py`. You need Python 3.11 or newer now. FFmpeg can wait until the rough reel.
+It lists what your computer has and how to get the rest. On a Mac or Linux type `python3`, on Windows maybe `py`. You need Python 3.11 or newer now. FFmpeg can wait until the rough reel.
+
+**On a Mac** the Python that is already there is too old. Get one from [python.org](https://www.python.org/downloads/) and double-click **Install Certificates** in its folder. With Homebrew: `brew install python python-tk ffmpeg`.
 
 No Git? Use **Code > Download ZIP** on the repository page and unpack the whole folder. It will be called `anime-director-main`. On Windows with Claude Code install [Git for Windows](https://git-scm.com/downloads/win) in any case. Without it Claude Code blocks every command in this folder.
 
@@ -30,7 +32,7 @@ Then start your app with both folders. In a desktop app, open the **anime-direct
 |---|---|
 | `claude --add-dir "../My film"` | `codex --add-dir "../My film"` |
 
-The app asks whether you trust the folder. The studio brings [a few small checks](tools.md#checks-that-run-by-themselves) that run by themselves. One of them asks you before a paid call. Read them first if you like. Codex asks you to approve each one under `/hooks`.
+The app asks whether you trust the folder. The studio brings [a few small checks](tools.md#checks-that-run-by-themselves) that run by themselves, and one of them asks you before a paid call. Codex asks you to approve each one under `/hooks`.
 
 ## 3. Say hello
 
@@ -56,7 +58,7 @@ Nothing in an existing film is overwritten. A second chat can do a small check m
 | **Sound** | Which language? Where should music lead, and where silence? | Music added at the end fights the voices |
 | **Tools and limits** | What is the most you will spend, and may anything leave this computer? | A limit is not a yes to spend it |
 
-"I don't know yet" is a good answer. The studio then shows you two options, goes on and comes back to it. Start with a character or a picture if that is what you have. You can put your drawings, clips and script straight into the new film folder.
+"I don't know yet" is a good answer. The studio then shows you two options, goes on and comes back to it. Start with a character or a picture if that is what you have, and put your drawings, clips and script into the new film folder.
 
 ## 5. Go through the seven steps
 
@@ -74,7 +76,7 @@ You can stop after any step and come back. [How such a talk goes](../skills/anim
 
 The last column works without a film folder and without the other steps. For anything it doesn't name, type `/anime-ask` and say what you need: a camera angle, a song, a poster, a real anime example. In Codex these names start with `$`.
 
-**The rough reel is worth the most.** The fault that comes back most often is a scene that leaves no time to react, and you can hear it on grey cards before you have paid for anything. The studio first writes the lengths into the scene's beat sheet with you. Then record yourself playing the scene. Read the lines, make the noises with your mouth, and be quiet where the film is quiet. Put the file in the film folder and run this. Leave out `--voice` if you have no recording, and `--ratio` if your film is wide.
+**The rough reel is worth the most.** The fault that comes back most often is a scene that leaves no time to react, and you can hear it on grey cards before you have paid for anything. The studio first writes the lengths into the scene's beat sheet with you. Then record yourself playing the scene, with the lines, the noises and the quiet. Put the file in the film folder and run this. Leave out `--voice` if you have no recording, and `--ratio` if your film is wide.
 
 ```sh
 python tools/frames.py reel "../My film/Scenes/Platform/beats.csv" "../My film/Scenes/Platform/Boards" "../My film/Scenes/Platform/reel 1.mp4" --ratio 9:16 --voice "../My film/my voice.m4a"
@@ -84,7 +86,7 @@ Turn the subtitles on and play it once to somebody who knows nothing about the s
 
 ## What does it cost?
 
-Story, script, plans, rough reels and all checks use the plan you have with Claude or ChatGPT. Finished pictures come from ChatGPT or from a picture service. Moving clips come from a video service, which charges for each one. [Kling through Kie](kie.md) is built in and costs about $2 for ten seconds in full HD (30 December 2026). You will throw some clips away. Plan to buy two to four times the seconds you show, so about $25 to $55 for one finished minute. People who make films alone report 7 to 25 hours of work for that minute. You see the exact price first and say yes to that one clip.
+Story, script, plans, rough reels and all checks use the plan you have with Claude or ChatGPT. Finished pictures come from ChatGPT or from a picture service. Moving clips cost money. [Kling through Kie](kie.md) is built in, about $2 for ten seconds in full HD (30 December 2026). You will throw some clips away. Plan to buy two to four times the seconds you show, so about $25 to $55 for one finished minute. People who make films alone report 7 to 25 hours of work for that minute. You see the exact price first and say yes to that one clip.
 
 ## What leaves my computer?
 
@@ -136,7 +138,7 @@ No Git? Unpack the new ZIP beside the old folder and run `python tools/film.py u
 | Commands are on hold with a message about Python | Install Python 3.11 or newer and open a new terminal |
 | Every command is blocked, and the message names Git Bash | Install [Git for Windows](https://git-scm.com/downloads/win), then start a new session |
 | "can't open file ... film.py" | The terminal is in another folder. Go to **anime-director** first |
-| You installed Python or FFmpeg and it is still not found | Open a new terminal, and a new session in your app |
+| You installed Python or FFmpeg and it is still not found | Open a new terminal, and a new session in your app. If only Codex on Windows can't run them, say yes when it asks to go outside its sandbox |
 | Anything else | `python tools/film.py setup` and `python tools/studio.py check`, then [more fixes](tools.md#resume-or-troubleshoot) or [ask](https://github.com/NikJagan/anime-director/issues) |
 
 [Help test it](pilot.md) · [Words](words.md) · [Tools](tools.md) · [Who does what](departments.md)

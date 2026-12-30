@@ -3,7 +3,7 @@ name: anime-script-check
 description: Check one script, scene or set of subtitles without starting the whole studio. Finds lines that explain the picture, sound machine-written, could belong to anyone, or leave no time to react. Use for a script or dialogue check, or to make dialogue sound human. Not for inventing a story.
 metadata:
   order: 5
-  short: Finds lines that explain too much or sound machine-made
+  short: Lines that explain too much, or that nobody would say
   give: a script or some subtitles
   first: script-doctor
   second: pacing-editor

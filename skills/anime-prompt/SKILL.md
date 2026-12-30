@@ -3,7 +3,7 @@ name: anime-prompt
 description: Write or check one image or video prompt from finished pictures, without starting the whole studio. All six departments add to it and two reviewers check it. Stops before anything is sent or paid. Use for a Kling or image prompt, or to find out why a take went wrong.
 metadata:
   order: 7
-  short: Writes one picture or video prompt and stops before sending
+  short: Writes a prompt for a picture or a clip, for you to paste
   give: some pictures and what should happen
   first: motion-director
   second: style-reviewer

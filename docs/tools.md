@@ -60,7 +60,7 @@ python tools/sound.py path/to/cut.mp4 --picture "path/to/Checks/sound 1.png"
 python tools/sound.py path/to/cut.mp4 --map "path/to/Checks/music 1.png" --cues path/to/cues.csv --music path/to/music.wav
 ```
 
-The first line measures loudness, peaks, holes, clicks, jumps at the cuts and the moment a phone speaker loses most. It draws every sound as a picture and tells you how to read it: a voice where nobody should speak shows up there. The second draws your film with the music under it: what you planned in cues.csv, what is there now, or both. With both it also lists where the two differ. It works on a silent cut too, so you can choose where music goes before you choose a song.
+The first line measures loudness, peaks, holes, clicks, jumps at the cuts and the moment a phone speaker loses most. It also finds a line that comes back faintly within six seconds, which happens when a voice stays in the music and the music is moved. It draws every sound as a picture and tells you how to read it: a voice where nobody should speak shows up there. The second draws your film with the music under it: what you planned in cues.csv, what is there now, or both. With both it also lists where the two differ. It works on a silent cut too, so you can choose where music goes before you choose a song.
 
 **Is a hit late?** `python tools/sound.py path/to/cut.mp4 --hits 0:12.3,0:15.6` finds where the sharpest sound near each time starts and where it gets loud, because a swing comes before its blow. It names the command that shows the frames around it. That sound can be a word or a drum, so check that it is the one you mean.
 

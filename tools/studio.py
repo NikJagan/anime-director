@@ -1,6 +1,7 @@
 """Local routing, adapter generation and version identification. No network."""
 import argparse
 import hashlib
+from html import escape
 import json
 from pathlib import Path
 import posixpath
@@ -8,9 +9,14 @@ import re
 import sys
 
 if sys.version_info < (3, 11):
-    sys.exit("You need Python 3.11 or newer. This is " + sys.version.split()[0])
+    sys.exit("You need Python 3.11 or newer. This is " + sys.version.split()[0] + (
+        ", the old one that comes with a Mac. Get a new one from python.org/downloads and double-click Install Certificates in its folder when it is done. "
+        "You already did? Then use its full name, for example /usr/local/bin/python3 or /opt/homebrew/bin/python3" if sys.platform == "darwin"
+        else ". Get it from python.org/downloads, then open a new terminal"))
 
 import tomllib
+
+import studio_map
 
 ROOT = Path(__file__).resolve().parents[1]
 TEAM = json.loads((ROOT / "team/roles.json").read_text(encoding="utf-8"))
@@ -186,7 +192,7 @@ def adapters():
             f"---\nname: {name}\ndescription: {quote(description)}\ntools: {tools}\nomitClaudeMd: true\n---\n\n"
             f"{instructions}\n\n<!-- {name} {FROM_ROLES} -->\n"
         )
-    jobs = "\n".join(f"- [{label(name)}](../{name}/SKILL.md). {job['short']}." for name, job in workflows().items())
+    jobs = "\n".join(f"- [{label(name)}](../{name}/SKILL.md). {job['short']}{'' if job['short'].endswith('?') else '.'}" for name, job in workflows().items())
     for host in (".agents", ".claude"):
         for name, (description, body) in SKILLS.items():
             hint = 'argument-hint: "[nothing for the menu, or what you want]"\n' if body is MENU and host == ".claude" else ""
@@ -195,6 +201,8 @@ def adapters():
             )
     yield ".agents/skills/anime-director/agents/openai.yaml", (ROOT / "skills/anime-director/agents/openai.yaml").read_text(encoding="utf-8")
     yield from workflow_pages()
+    for name, tall in {"wide": False, "tall": True}.items():
+        yield f"docs/assets/studio-{name}.svg", studio_map.draw(*studio_facts(), tall)
 
 
 def leftovers():
@@ -256,8 +264,8 @@ def department_team(key):
 
 
 def jobs_table():
-    rows = [("anime-director", "Makes a film with you, from the idea to the finished cut"), *((name, job["short"]) for name, job in workflows().items())]
-    return "\n".join(["| Type | What it does |", "|---|---|", *(f"| `/{name}` | {short} |" for name, short in rows)])
+    rows = [("anime-director", "The menu, or a whole film step by step"), *((name, job["short"]) for name, job in workflows().items())]
+    return "\n".join(["| Command | What it is for |", "|---|---|", *(f"| `/{name}` | {short} |" for name, short in rows)])
 
 
 def organization():
@@ -346,18 +354,28 @@ def charts():
                       "comparison on new shots and you say yes. See [learning](../skills/anime-director/references/learning.md).", ""))
 
 
-def roster():
-    lines = [f"{len(DEPARTMENTS)} departments, {len(ROLES)} roles, and {len(GATES)} of them only check.", "",
-             "| Department | Led by | Delivers |", "|---|---|---|"]
+def studio_facts():
+    """What the map in README.md shows: each department, its lead first, the commands that call it, then who only checks."""
+    calls = {key: [] for key in DEPARTMENTS}
+    for name, job in workflows().items():
+        if job["first"] != ANY:
+            calls[ROLES[job["first"]]["department"]].append("/" + name)
+    rooms = []
     for key, name in DEPARTMENTS.items():
-        lines.append(f"| {name} | {label(OWNERSHIP[key]['owner'])} | {OWNERSHIP[key]['delivery']} |")
-    return "\n".join(lines)
+        people = sorted(department_team(key), key=lambda slug: slug != OWNERSHIP[key]["owner"])
+        rooms.append((name, [label(slug) for slug in people], calls[key]))
+    return rooms, [label(slug) for slug in GATES]
+
+
+def studio_block():
+    return "\n".join(('<p align="center">', "  <picture>", '    <source media="(min-width: 1200px)" srcset="docs/assets/studio-wide.svg">',
+                      f'    <img src="docs/assets/studio-tall.svg" alt="{escape(studio_map.words(*studio_facts()))}">', "  </picture>", "</p>"))
 
 
 def readme():
-    """README.md with its two tables written again from the team files and the workflow folders."""
+    """README.md with its map and its table of commands written again from the team files and the workflow folders."""
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    for name, body in {"workflows": jobs_table(), "team": roster()}.items():
+    for name, body in {"workflows": jobs_table(), "studio": studio_block()}.items():
         start, end = f"<!-- {name}: python tools/studio.py sync -->", f"<!-- end {name} -->"
         if text.count(start) != 1 or text.count(end) != 1:
             raise ValueError(f"README.md has lost its {name} markers")
@@ -408,7 +426,7 @@ def verify():
     if leftovers():
         raise ValueError("Adapter drift: a removed role or workflow still has " + leftovers()[0].relative_to(ROOT).as_posix())
     if readme() != (ROOT / "README.md").read_text(encoding="utf-8"):
-        raise ValueError("The tables in README.md are out of date. Run python tools/studio.py sync")
+        raise ValueError("The map or the commands in README.md are out of date. Run python tools/studio.py sync")
     overview = ROOT / "docs/production-map.md"
     if not overview.is_file() or overview.read_text(encoding="utf-8") != charts():
         raise ValueError("Production map drift. Run python tools/studio.py sync")

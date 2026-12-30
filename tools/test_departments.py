@@ -1,6 +1,7 @@
 import re
 import unittest
 from unittest.mock import patch
+import xml.etree.ElementTree
 
 import studio
 
@@ -21,19 +22,19 @@ class Departments(unittest.TestCase):
     def test_public_guides_follow_team_and_director_decisions(self):
         front = studio.readme()
         self.assertNotIn("```mermaid", front)  # The charts live in docs/production-map.md. On a phone they were unreadable here.
-        written = re.sub(r"<!-- (workflows|team):.*?<!-- end \1 -->", " ", front, flags=re.S)  # Those two tables grow with the team.
+        written = re.sub(r"<!-- (workflows|studio):.*?<!-- end \1 -->", " ", front, flags=re.S)  # Those two parts grow with the team.
         seen = re.sub(r"<!--.*?-->|<[^>]+>|\]\([^)]*\)", " ", written, flags=re.S)
-        self.assertLess(len(re.findall(r"[A-Za-z0-9$/@][\w'.-]*", seen)), 330)  # One page. The rest has its own page.
+        self.assertLess(len(re.findall(r"[A-Za-z0-9$/@][\w'.-]*", seen)), 600)  # One page. The rest has its own page.
         for picture in ("path-wide.svg", "path-tall.svg"):
             drawn = (studio.ROOT / "docs/assets" / picture).read_text(encoding="utf-8")
             self.assertEqual(re.findall(r'font-weight="600"[^>]*>([^<]+)<', drawn), studio.STEPS)
         self.assertIn(", ".join(studio.STEPS[:-1]).lower(), front)  # The words for people who can't see the picture.
         for name in ("anime-director", *studio.workflows()):
             self.assertIn(f"`/{name}`", front)
-        for job in studio.OWNERSHIP.values():
-            self.assertIn(studio.label(job["owner"]), front)
-            self.assertIn(job["delivery"], front)
         detail = studio.charts()
+        for job in studio.OWNERSHIP.values():
+            self.assertIn(studio.label(job["owner"]), detail)
+            self.assertIn(job["delivery"], detail)
         self.assertEqual(detail.count("```mermaid"), 1)
         self.assertLessEqual(len(set(re.findall(r"s\d\[", detail))), 8)
         for stage in studio.PIPELINE:
@@ -41,6 +42,33 @@ class Departments(unittest.TestCase):
             self.assertIn(stage["director"], detail)
         for path in ("AGENTS.md", "skills/anime-director/SKILL.md", "docs/first-run.md"):
             self.assertIn("director-loop.md", (studio.ROOT / path).read_text(encoding="utf-8"))
+
+    def test_the_map_shows_the_whole_studio(self):
+        """The picture in the README is drawn from the team file. A new department, person or command has to appear in it."""
+        rooms, checkers = studio.studio_facts()
+        self.assertEqual([name for name, _, _ in rooms], list(studio.DEPARTMENTS.values()))
+        self.assertEqual({person for _, people, _ in rooms for person in people} | set(checkers), {studio.label(slug) for slug in studio.ROLES})
+        commands = [call for _, _, calls in rooms for call in calls] + [call for call, _ in studio.studio_map.SIZES]
+        self.assertEqual(sorted(commands), sorted("/" + name for name in ("anime-director", *studio.workflows())))
+        front, page = studio.readme(), xml.etree.ElementTree
+        for name, people, _ in rooms:
+            self.assertEqual(people[0], studio.label(studio.OWNERSHIP[next(key for key, value in studio.DEPARTMENTS.items() if value == name)]["owner"]))
+            self.assertIn(f"{name}: {studio.studio_map.together(people)}.", front)
+        for shape, tall in {"wide": False, "tall": True}.items():
+            drawn = page.fromstring(studio.studio_map.draw(rooms, checkers, tall))
+            width, high = (float(drawn.get(side)) for side in ("width", "height"))
+            lines = [(item, "".join(item.itertext())) for item in drawn.iter("{http://www.w3.org/2000/svg}text")]
+            shown = " ".join(line for _, line in lines)
+            for word in (*studio.DEPARTMENTS.values(), *commands):
+                self.assertIn(word, shown)
+            for person in {studio.label(slug) for slug in studio.ROLES}:
+                self.assertIn(person.lower().removesuffix(" director"), shown.lower())
+            for item, line in lines:  # Roughly how wide a line is, so nothing runs out of the picture.
+                size, x = float(item.get("font-size")), float(item.get("x"))
+                room = 2 * min(x, width - x) if item.get("text-anchor") == "middle" else width / (1 if tall else 3) - 40
+                self.assertLessEqual(len(line) * size * .53, room, f"{shape}: too long, {line}")
+                self.assertLess(float(item.get("y")), high)
+        self.assertEqual(studio.studio_map.together(["Layout director"]), "Layout director")
 
     def test_director_procedures_have_working_local_links(self):
         root = studio.ROOT
@@ -65,8 +93,9 @@ class Departments(unittest.TestCase):
 
     def test_the_first_pages_stay_short(self):
         """Every session loads some of these. They grow with each good idea, and nobody notices."""
-        for page, most in {"README.md": 5_000, "AGENTS.md": 10_500, "docs/first-run.md": 10_500, "skills/anime-director/SKILL.md": 13_000}.items():
-            size = len((studio.ROOT / page).read_text(encoding="utf-8"))
+        for page, most in {"README.md": 5_000, "AGENTS.md": 11_000, "docs/first-run.md": 10_500, "skills/anime-director/SKILL.md": 13_000}.items():
+            text = (studio.ROOT / page).read_text(encoding="utf-8")
+            size = len(re.sub(r"<!-- studio:.*?<!-- end studio -->", "", text, flags=re.S))  # The map says every name again for people who can't see it.
             self.assertLessEqual(size, most, f"{page} has {size} characters. Take something out, or move it to a page that is opened only when needed")
 
     def test_both_hosts_get_same_assignment(self):

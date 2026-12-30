@@ -3,7 +3,7 @@ name: anime-visuals-check
 description: Check the drawing in one picture, clip or film without starting the whole studio. Finds faces, line, hands, clothes, jewellery, props, light and places that drift away from the approved look. Use for a visuals, style or character check, or when a shot looks like another film. Not for making or repairing pictures.
 metadata:
   order: 4
-  short: Finds faces, hands, clothes and places that drift
+  short: Does she still look like herself, and is it still the same room?
   give: a picture, a folder or a video
   first: layout-director
   second: style-reviewer

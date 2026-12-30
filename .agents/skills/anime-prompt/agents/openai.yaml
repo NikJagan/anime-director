@@ -1,4 +1,4 @@
 interface:
   display_name: "Anime prompt"
-  short_description: "Writes one picture or video prompt and stops before sending"
+  short_description: "Writes a prompt for a picture or a clip, for you to paste"
   default_prompt: "Use $anime-prompt and ask me for what you need."

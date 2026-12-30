@@ -3,7 +3,7 @@ name: anime-transitions-check
 description: Check how the shots join in one clip, scene or film without starting the whole studio. Finds people who jump to another place or pose, movement that repeats, light or costume that changes, and sound that breaks at the cut. Use for a transitions, joins or continuity check, or when a cut feels jarring. For how long shots last use anime-pacing-check.
 metadata:
   order: 3
-  short: Finds cuts that jump in place, pose, light or sound
+  short: Why a cut feels wrong, and what would fix it
   give: a video, and a time if you know one
   first: picture-editor
   second: production-supervisor
