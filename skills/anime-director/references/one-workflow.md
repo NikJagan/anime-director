@@ -3,7 +3,7 @@
 For one part of the studio: a sound check, a board, a question for the music director. The rest stays closed.
 
 1. **Take the file as it is.** No film folder and no setup questions. If the job needs a file you don't have, ask for it. That is the only question before you start.
-2. **Run the commands on the page first**, from this toolkit's folder. Use `python3` or `py` if `python` is missing. Everybody on the job gets the output. New files go in a `Checks` folder beside the film, never in here. Count up in their names, such as `joins 2`, because the tools never write over an earlier check. Did the director like an older version better? Run `python tools/compare.py OLD NEW` too.
+2. **Run the commands on the page first**, from this toolkit's folder. Use `python3` or `py` if `python` is missing. Everybody on the job gets the output. New files go in a `Checks` folder beside the film, a finished board in `Boards`, and nothing in here. Count up in their names, such as `joins 2`, because the tools never write over an earlier check. Did the director like an older version better? Run `python tools/compare.py OLD NEW` too.
 3. **Look twice, with two separate sub-agents.** Start one for the role that knows the craft and one for the independent reviewer named on the page. Give each the file, the output and the page's questions, and never the other one's findings. They write down what they see before they read what it should be. If you can't start agents, do both looks yourself, one after the other, and say so.
 4. **Mark every finding** KEEP, FIX or CAN'T TELL. Say how you know: measured, seen, heard by the director, or a guess. A mark from a tool is a question, not yet a fault.
 5. **Show five fixes at most**, the worst first. Say how many more there are.

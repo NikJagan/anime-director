@@ -20,8 +20,8 @@ Follow [one workflow on its own](../../../skills/anime-director/references/one-w
 ## Build
 
 ```sh
-python tools/frames.py board "../My film/Checks/board 1.png" "../My film/one.png" "../My film/two.png" "../My film/three.png" "../My film/four.png"
-python tools/frames.py board "../My film/Checks/board 2.png" "../My film/take.mp4@3.25" "../My film/take.mp4@5" "../My film/three.png" "../My film/four.png"
+python tools/frames.py board "../My film/Boards/board 1.png" "../My film/one.png" "../My film/two.png" "../My film/three.png" "../My film/four.png"
+python tools/frames.py board "../My film/Boards/board 2.png" "../My film/take.mp4@3.25" "../My film/take.mp4@5" "../My film/three.png" "../My film/four.png"
 ```
 
 `take.mp4@3.25` is one moment of a video. Add `--fit 16:9` when the board will be the first picture of a video. The tool never overwrites, and it says when a picture was cut or enlarged.

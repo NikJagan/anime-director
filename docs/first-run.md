@@ -12,11 +12,11 @@ cd anime-director
 python tools/film.py setup
 ```
 
-It lists what your computer has and how to get the rest. On a Mac or Linux type `python3`, on Windows maybe `py`. You need Python 3.11 or newer now. FFmpeg can wait until the rough reel.
+It lists what your computer has and how to get the rest. On a Mac or Linux type `python3`, on Windows maybe `py`. You need Python 3.11 or newer now. FFmpeg can wait.
 
-**On a Mac** the Python that is already there is too old. Get one from [python.org](https://www.python.org/downloads/) and double-click **Install Certificates** in its folder. With Homebrew: `brew install python python-tk ffmpeg`.
+**On a Mac** the Python that is already there is too old. Get one from [python.org](https://www.python.org/downloads/) and double-click **Install Certificates** in its folder. With Homebrew: `brew install python python-tk ffmpeg-full` and `brew link --force ffmpeg-full`. The normal `ffmpeg` can't write titles.
 
-No Git? Use **Code > Download ZIP** on the repository page and unpack the whole folder. It will be called `anime-director-main`. On Windows with Claude Code install [Git for Windows](https://git-scm.com/downloads/win) in any case. Without it Claude Code blocks every command in this folder.
+No Git? Use **Code > Download ZIP** and unpack the whole folder. It is called `anime-director-main`. On Windows with Claude Code install [Git for Windows](https://git-scm.com/downloads/win) anyway. Without it Claude Code blocks every command in this folder.
 
 ## 2. Open that folder in your app
 
@@ -26,7 +26,7 @@ Give it a second folder for your film, next to the studio. Films never go inside
 mkdir "../My film"
 ```
 
-Then start your app with both folders. In a desktop app, open the **anime-director** folder and add the film folder.
+Then start your app with both folders. In a desktop app, open **anime-director** and add the film folder.
 
 | Claude Code | Codex |
 |---|---|
@@ -76,13 +76,13 @@ You can stop after any step and come back. [How such a talk goes](../skills/anim
 
 The last column works without a film folder and without the other steps. For anything it doesn't name, type `/anime-ask` and say what you need: a camera angle, a song, a poster, a real anime example. In Codex these names start with `$`.
 
-**The rough reel is worth the most.** The fault that comes back most often is a scene that leaves no time to react, and you can hear it on grey cards before you have paid for anything. The studio first writes the lengths into the scene's beat sheet with you. Then record yourself playing the scene, with the lines, the noises and the quiet. Put the file in the film folder and run this. Leave out `--voice` if you have no recording, and `--ratio` if your film is wide.
+**The rough reel is worth the most.** The fault that comes back most often is a scene that leaves no time to react, and you can hear it on grey cards before you have paid for anything. First the studio writes the lengths into the beat sheet with you. Then record yourself playing the scene, with the lines, the noises and the quiet. Put the file in the film folder and run this. Leave out `--voice` if you have no recording, and `--ratio` if your film is wide.
 
 ```sh
 python tools/frames.py reel "../My film/Scenes/Platform/beats.csv" "../My film/Scenes/Platform/Boards" "../My film/Scenes/Platform/reel 1.mp4" --ratio 9:16 --voice "../My film/my voice.m4a"
 ```
 
-Turn the subtitles on and play it once to somebody who knows nothing about the story. Ask only: what happened? What they missed needs more time or a clearer picture.
+Turn the subtitles on and play it once to somebody who doesn't know the story. Ask only: what happened? What they missed needs more time or a clearer picture.
 
 ## What does it cost?
 

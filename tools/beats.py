@@ -14,7 +14,7 @@ import sys
 
 COLUMNS = ["start", "end", "shot", "kind", "key", "who", "text", "note"]
 KINDS = {"line", "action", "reaction", "hold", "join"}
-GET_FFMPEG = {"win32": "winget install Gyan.FFmpeg", "darwin": "brew install ffmpeg"}.get(sys.platform, "sudo apt install ffmpeg")
+GET_FFMPEG = {"win32": "winget install Gyan.FFmpeg", "darwin": "brew install ffmpeg-full, then brew link --force ffmpeg-full"}.get(sys.platform, "sudo apt install ffmpeg")
 
 
 def need_ffmpeg():

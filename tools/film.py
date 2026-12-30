@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 
 if sys.version_info < (3, 11):
@@ -220,6 +221,12 @@ def status(film):
     return "\n".join(lines)
 
 
+def writes_words():
+    """Homebrew's normal FFmpeg leaves out the two parts that write titles and subtitles onto a picture."""
+    done = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return all(f" {name} " in done.stdout for name in ("drawtext", "subtitles"))
+
+
 def setup():
     """What works on this computer, and what each missing thing would be for."""
     def have(*names):
@@ -232,6 +239,10 @@ def setup():
     yield "Commands and checks of both apps", all((ROOT / path).exists() for path in studio.HIDDEN), "typing /anime-director, and a question before a paid call. Missing after a ZIP? Unpack it again with its hidden folders"
     yield "Git", have("git"), "getting updates" + (". Claude Code on Windows can't run any command here without it. To get it: winget install Git.Git" if sys.platform == "win32" else "")
     yield "FFmpeg", have("ffmpeg") and have("ffprobe"), f"the rough reel, and measuring video and sound. To get it: {beats.GET_FFMPEG}"
+    if have("ffmpeg"):
+        yield "Titles and subtitles", writes_words(), "writing words onto a picture. The FFmpeg you have can't do that. " + (
+            "Run these one after the other: brew unlink ffmpeg, brew install ffmpeg-full, brew link --force ffmpeg-full" if sys.platform == "darwin"
+            else f"To get one that can: {beats.GET_FFMPEG}")
     yield "Chrome or Edge", browser, "pictures from the 3D scene tool"
     yield "Kie key in environment", bool(os.environ.get("KIE_API_KEY", "").strip()), "optional, for direct Kling video. See docs/kie.md"
     yield "yt-dlp", have("yt-dlp"), "optional, for studying a public video"

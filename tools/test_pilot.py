@@ -111,6 +111,18 @@ class Pilot(unittest.TestCase):
         self.assertTrue(text.startswith("Get this first"))
         self.assertNotIn("You can start now", text)
 
+    def test_an_ffmpeg_that_cannot_write_titles_is_named(self):
+        """Homebrew's normal FFmpeg has no drawtext and no subtitles. Found on 30 December 2026."""
+        filters = " T. drawtext  V->V  Draw text\n .. subtitles  V->V  Render text\n"
+        with mock.patch.object(film.shutil, "which", return_value="ffmpeg"), mock.patch.object(film.sys, "platform", "darwin"):
+            for words, fine in ((filters, True), (" .. scale  V->V  Scale\n", False)):
+                with mock.patch.object(film.subprocess, "run", return_value=mock.Mock(stdout=words)):
+                    rows = {name: (here, use_for) for name, here, use_for in film.setup()}
+                    self.assertEqual(rows["Titles and subtitles"][0], fine)
+            self.assertIn("ffmpeg-full", rows["Titles and subtitles"][1])
+        with mock.patch.object(film.shutil, "which", return_value=None):
+            self.assertNotIn("Titles and subtitles", [name for name, *_ in film.setup()])
+
     def test_the_director_may_bring_a_drawing(self):
         folder = self.root / "Second film"
         folder.mkdir()

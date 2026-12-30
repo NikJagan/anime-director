@@ -20,10 +20,11 @@ jobs:
       - name: FFmpeg, for the video and sound tests
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      - name: FFmpeg on a Mac, and the old Python that comes with it says what to do
+      - name: FFmpeg on a Mac can write titles, and the old Python that comes with a Mac says what to do
         if: runner.os == 'macOS'
         run: |
-          brew install ffmpeg
+          brew install ffmpeg-full && brew link --force ffmpeg-full
+          python tools/film.py setup | tee /dev/stderr | grep "Here already" | grep -q "Titles and subtitles"
           /usr/bin/python3 tools/film.py setup 2>&1 | tee /dev/stderr | grep -qE "You need Python 3.11 or newer|You can start now"
       - run: python tools/studio.py check
       - run: python -m unittest discover -s tools

@@ -108,7 +108,7 @@ def workflows():
             found[name] = check_workflow(name, {**fields, "body": text[head.end():] if head else ""})
     writes = {}
     for name, job in found.items():  # The measuring tools never write over a file, so two pages with one name would stop each other.
-        for path in set(re.findall(r'"\.\./My film/(Checks/[^"]+)"', job["body"])):
+        for path in set(re.findall(r'"\.\./My film/((?:Checks|Boards)/[^"]+)"', job["body"])):
             if writes.setdefault(path, name) != name:
                 raise ValueError(f"{name} and {writes[path]} both write to {path}. Give each page a name of its own there")
     return dict(sorted(found.items(), key=lambda item: int(item[1]["order"])))
