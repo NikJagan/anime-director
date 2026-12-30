@@ -45,6 +45,10 @@ A calm scene that already works with voices and music needs very little. In one 
 
 The picture editor supplies the new timebase and changed frame ranges. The designer checks each affected onset, decay and neighbouring join. Remove orphaned effects, including sounds baked into generated speech. Preserve the original file. Keep, split or replace each contaminated span. Hear the words solo and in context before accepting repair. Report consonant damage or inherited noise. The dialogue editor checks line and caption boundaries against this export. A music bridge can continue through a camera cut while the foreground effect changes.
 
+When a picture runs longer, its own sound does too. A shout or a silly noise ends when the mouth or the face does. Lengthen only the held vowel in the middle, at the same pitch, and keep the start and the end as recorded.
+
+An effect on a voice, such as muffled, far away or on a phone, covers the whole sentence. Start it on the first word, also when the picture changes halfway.
+
 When the timing changes, check that no line is heard twice. Music made by taking the voices out of a finished mix keeps faint copies of them, and moving it in time turns them into an echo. Rebuild the music from its own files, then run `python tools/sound.py` on the new mix. It finds a copy between 0.4 and 6 seconds away. Listen for the rest. Check repeated shots and captions the same way.
 
 ## Independent review

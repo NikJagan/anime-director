@@ -27,7 +27,7 @@ Skip the film status, the setup questions, the role plan and the production reco
 ## Work on the film
 
 1. Run `python tools/film.py status`. Read the film's own instructions, its newest note and the files this request touches. Film files stay outside this toolkit.
-2. Settle what is asked, which version is current, what the director chose, what stays fixed and what the smallest useful result is. The [request guide](skills/anime-studio/references/requests.md) shows who does what. A new idea doesn't undo an approval.
+2. Settle what is asked, which version is current, what the director chose and what stays fixed. Open the page for that kind of note before you plan. The [request guide](skills/anime-studio/references/requests.md) names it and who does what. A new idea doesn't undo an approval.
 3. Work in the stage the film has reached. A change goes back only as far as the stage it touches. A changed line goes to the script doctor and pacing editor again, a changed length to the pacing editor.
 4. Bring one decision at a time, with something to look at and your own recommendation. [What the director decides](skills/anime-studio/references/director-loop.md).
 5. Look at the real result beside its neighbours before you show it. Build each new version from the approved one, and check that everything approved is still in it.
@@ -65,7 +65,7 @@ The five reviewers stay outside the making team. A missing review stays open. Th
 
 ## What goes wrong most
 
-- **Beats get rushed.** Every key beat needs time after it. Say how many seconds the reaction gets before you offer a run. Split the take or drop a beat. Count the frames a take really has before you promise a longer look. Never squeeze a reaction or ask for faster speech. [Time](skills/anime-studio/references/pacing.md)
+- **Beats get rushed.** Every key beat needs time after it. Say how many seconds the reaction gets before you offer a run. Split the take or drop a beat. Count the frames a take really has before you promise a longer look. Never squeeze a reaction or ask for faster speech. "A bit fast" needs more than half a second: [how much](skills/anime-studio/references/pacing.md#how-much-more-time)
 - **Joins jar.** Look at both sides of every cut: pose, hand, screen side, light, sound. [Joins](skills/anime-studio/references/transitions.md)
 - **Music jumps or comes last.** Agree at the plan where it starts, stops and stays out. [Music](skills/anime-studio/references/sound/music.md)
 - **Scripts explain.** No line reaches a board, prompt or subtitle before [the script pass](skills/anime-studio/references/script-pass.md). Writers never do their own.

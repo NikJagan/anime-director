@@ -91,6 +91,24 @@ A hold always feels too long at the desk. Add half a second to what feels enough
 
 `beats.py` marks anything under 0.75 seconds. That is a warning light. It isn't a target.
 
+## How much more time
+
+When a director says a passage is rushed, the first new version is usually too careful. Half a second in one place can't be felt. These passages of one finished film were called too fast. The last column is what the director kept.
+
+| What was wrong | Turned down | Kept |
+|---|---|---|
+| A joke "a bit fast" | 5 seconds | 8 seconds. The look, the thing she looks at, the silence before the dry line, the blank face and the tongue all got more |
+| Four lines after a fight, too close together | 0.2, 0.4, 0.8 and 1.0 seconds of silence between them | 0.9, 1.5, 1.5 and 4.0 seconds. The whole passage went from 23 to 31 seconds |
+| No breath between the last blow and the next line | 1.8 seconds. Then 2.2, with three cuts in it | 2.8 seconds in one shot |
+| A line that began in the middle of a slash | 0.2 seconds after the cut | 0.8 seconds, once the fighter had straightened up |
+
+So the passages grew by a third to a half and more, and no voice was slowed.
+
+1. List every moment in the passage: the look, what they look at, the silence before a line, the line landing, the reaction.
+2. Give each of them more. Don't put it all in one place.
+3. Take out what interrupts. Between a blow and the recovery that means every extra shot, because one of two left in still jumps.
+4. Show the generous version first and give its new length. Going halfway back is easy to ask for.
+
 For comparison, one finished short of 3 minutes 32 seconds has about 86 shots, counted by eye. They average 2.5 seconds, about 3 in the calm part and 1.9 in the fight.
 
 ## Check bursts before and after generation

@@ -8,7 +8,7 @@ The numbers here come from one finished film at 24 frames a second, compared wit
 
 ## 1. Take something out first
 
-Most bad joins have one shot too many. Remove the extra angle, the extra blow or the run-up, and watch again before you add anything. In that film the join from the last blow to the next line took about 35 tries. The one that worked had one cut fewer, and gave the person one whole shot to stand up, breathe and turn.
+Most bad joins have one shot too many. Remove the extra angle, the extra blow or the run-up, and watch again before you add anything. In that film the join from the last blow to the next line took about 35 tries. The one that worked had one cut fewer, and gave the person one whole shot to stand up, breathe and turn. Take out every extra shot at once. With one of two left in, it still jumps.
 
 The same 2.8 seconds failed when two angles shared them. Time only helps when nothing interrupts it.
 
@@ -109,6 +109,6 @@ Write the join into the shot list: the last pose of the shot before, the first p
 
 ## What to hand back
 
-For each join: its time, KEEP, FIX or CAN'T TELL, what you saw on both sides, and the smallest change to try. For the one that matters most, make two versions a quarter of a second apart and let the director choose with a [cut trial](cut-trials.md). In that film three versions passed every check, and the director still saw what was wrong with each. A PASS says the file is sound. Only watching says the cut works.
+For each join: its time, KEEP, FIX or CAN'T TELL, what you saw on both sides, and the change to try. For the one that matters most, make two versions a quarter of a second apart and let the director choose with a [cut trial](cut-trials.md). In that film three versions passed every check, and the director still saw what was wrong with each. A PASS says the file is sound. Only watching says the cut works.
 
 More faults a director noticed at once are in the [editing guide](editing.md#faults-a-director-saw-at-once).

@@ -18,7 +18,7 @@ If the job makes something, such as a board, a prompt or a list of shots, hand b
 
 > **Sound check, kitchen.mp4, 42 seconds.** Fix one thing first: the last word at 0:12 is covered.
 >
-> | Time | | What | How we know | Smallest change |
+> | Time | | What | How we know | What to change |
 > |---|---|---|---|---|
 > | 0:12 | FIX | Music covers "cup" | Measured on the separate tracks, 3 dB apart | Start the phrase half a second later |
 > | 0:20 to 0:26 | KEEP | The kettle carries the cut | Seen at the cut, level steady | |

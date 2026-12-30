@@ -48,6 +48,8 @@ The lengths to start from are in [one table](../../../skills/anime-studio/refere
 
 Take out a cut, an angle or a weaker moment. Move the next line later. Use spare frames of any take you own, also a rejected one. Only then think about a new clip. Time split over two angles still feels rushed, so give it to one shot. Never speed up a voice, slow a whole shot, freeze a face or loop it. Only the part where nothing moves can run longer.
 
+Make the change big enough to feel. Passages one director called too fast ended up a third to a half longer. See [how much more](../../../skills/anime-studio/references/pacing.md#how-much-more-time).
+
 ## Ask the director to watch
 
 The three moments that matter most, each from 30 seconds earlier, at normal speed. "Did you have time to see it?" For the most important one, act the reaction out yourself with the stopwatch on your phone. "Is the film much faster than you?"
