@@ -303,15 +303,17 @@ class SettingsTests(unittest.TestCase):
         for app in (claude, codex):
             line = app["PreToolUse"][0]["hooks"][0]["command"]
 
-            def run(command, path):
+            def run(command, path, line=line):
                 return subprocess.run([shutil.which("sh"), "-c", line], input=json.dumps(shell(command)).encode(), capture_output=True, cwd=ROOT, timeout=60,
                                       env={**os.environ, "PATH": path, "CLAUDE_PROJECT_DIR": ROOT.as_posix()})
             here = os.pathsep.join([str(Path(sys.executable).parent), os.environ["PATH"]])
             done = run("python tools/spend.py approve a.txt", here)
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertIn("permissionDecision", done.stdout.decode())
+            fixed = " /opt/homebrew/bin/python3 /usr/local/bin/python3"  # Where a Mac keeps Python, found even with an empty PATH.
+            self.assertIn(fixed, line)
             with tempfile.TemporaryDirectory() as empty:  # No Python and no Git anywhere.
-                done = run("ls", empty)
+                done = run("ls", empty, line.replace(fixed, ""))
             self.assertEqual(done.returncode, 2)
             self.assertIn("Install 3.11", done.stderr.decode())
 
