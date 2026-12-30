@@ -71,6 +71,7 @@ This is the one table for pauses. Other pages link here. Frames are at 24 a seco
 | Moment | In the finished cut | Ask a video model for |
 |---|---|---|
 | Between two people talking | 20 to 40 frames. With 6 or 7 a calm talk races | The same, written as silence with its own times |
+| An eager or cheeky answer | At once, after 2 to 4 frames. A pause takes the joke out | The same |
 | A small reaction the viewer must read | 1 second or more | 1.2 to 1.5 seconds |
 | After a line that matters, before the next cut or line | 1.5 to 3 seconds | 2 to 3.5 seconds |
 | The pause the scene exists for | 2 seconds or more | 2.5 or more, then a spare second |
@@ -105,7 +106,7 @@ When a director says a passage is rushed, the first new version is usually too c
 So the passages grew by a third to a half and more, and no voice was slowed.
 
 1. List every moment in the passage: the look, what they look at, the silence before a line, the line landing, the reaction.
-2. Give each of them more. Don't put it all in one place.
+2. Give each of them more. Don't put it all in one place. Leave an eager or cheeky answer quick, because the time belongs to the looks around it.
 3. Take out what interrupts. Between a blow and the recovery that means every extra shot, because one of two left in still jumps.
 4. Show the generous version first and give its new length. Going halfway back is easy to ask for.
 5. Before you show it, measure every pause between two lines in both versions. None of them may be shorter than before. One slips easily when lines are moved by hand.
