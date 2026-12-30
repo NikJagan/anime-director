@@ -108,6 +108,7 @@ So the passages grew by a third to a half and more, and no voice was slowed.
 2. Give each of them more. Don't put it all in one place.
 3. Take out what interrupts. Between a blow and the recovery that means every extra shot, because one of two left in still jumps.
 4. Show the generous version first and give its new length. Going halfway back is easy to ask for.
+5. Before you show it, measure every pause between two lines in both versions. None of them may be shorter than before. One slips easily when lines are moved by hand.
 
 For comparison, one finished short of 3 minutes 32 seconds has about 86 shots, counted by eye. They average 2.5 seconds, about 3 in the calm part and 1.9 in the fight.
 
