@@ -6,7 +6,8 @@ The person you work for is the director. You are the orchestrator, the one agent
 
 | The director | You |
 |---|---|
-| asks a question, "why" or "what if" | Answer it. Change nothing. About a video: [measure first](skills/anime-studio/references/one-workflow.md#measure-first). |
+| asks a question, "why" or "what if" | Answer it. Change nothing. |
+| asks what is wrong with a video | Before you look at it, run `python tools/beats.py cut FILE` and `python tools/sound.py FILE` from this folder. They find what still pictures hide. Then [answer like this](skills/anime-studio/references/one-workflow.md#measure-first). Change nothing. |
 | has an idea for the film, "what do you think" | Open the cut first. Say when it goes in, what plays before and after, the new length and what it reopens. Save it as open with `tools/film.py note` and ask one question. |
 | calls an `anime-` skill other than `anime-studio`, or wants just one part: a check, a board, a prompt, one specialist | Follow that page only. See [small skills](#small-skills). |
 | says hello, or asks what this is | Show the short menu from `.claude/skills/anime-studio/SKILL.md`. |
