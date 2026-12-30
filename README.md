@@ -71,7 +71,15 @@ Open the **anime-studio** folder in your tool first. In Codex type `$` instead o
 
 ## Guides
 
-[Set up by hand](docs/first-run.md) · [Every role](docs/production-map.md) · [Prompts and boards](skills/anime-studio/references/prompts/README.md) · [Kling clips](docs/kie.md) · [Words](docs/words.md) · [Update](docs/first-run.md#get-a-newer-studio) · [Fix a problem](docs/first-run.md#when-something-is-off) · [Ask me something](https://github.com/NikJagan/anime-studio/issues)
+| Guide | What's in it |
+|---|---|
+| [Your first session](docs/first-run.md) | Setting up by hand, what a film costs, updates and fixes |
+| [Who does what](docs/production-map.md) | Every agent, and the step it works on |
+| [Prompts and boards](skills/anime-studio/references/prompts/README.md) | How to ask Kling for a scene, and which model fits which shot |
+| [Kling clips](docs/kie.md) | Making clips from the studio with your own Kie key |
+| [Words](docs/words.md) | What storyboard, rough cut and the rest mean |
+
+Stuck? [Ask me](https://github.com/NikJagan/anime-studio/issues).
 
 ## License
 
