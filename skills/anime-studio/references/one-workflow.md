@@ -14,6 +14,20 @@ For one part of the studio: a sound check, a board, a question for the music dir
 
 If the job makes something, such as a board, a prompt or a list of shots, hand back the draft in place of findings. Leave out points 4 and 5.
 
+## Measure first
+
+For any question about a video: "what is wrong here?", "why does this feel off?", "is it ready?" People notice faults shorter than a second, and still pictures don't show those.
+
+1. `python tools/beats.py cut FILE` points to shots too short to see, three cuts in a second, a picture that stands still and black at the end.
+2. `python tools/sound.py FILE` points to a sound that is there twice, music that jumps back, silence, and a background that changes at a cut.
+3. Look at every place they name, from a second before to a second after. Drop what is right for the scene, such as quick cuts inside a blow.
+4. Then check what they can't see, in this order. Does a line start before the last hit has settled? Does each question leave time for a face? Does an effect go missing under the song? Does the music start when the picture changes? Does the first picture after a cut carry on from the last one?
+5. Name the one fault that would bother a viewer most, with its time. Extra ideas for the drawing come last.
+
+That order comes from 31 notes one director gave on finished edits. 13 were about sound or music, 10 about a cut or too little time, 4 about a picture that froze, twitched or changed colour, and 2 about the last seconds.
+
+**Two versions, and which is better?** Run `python tools/compare.py OLD NEW`, say what differs and at what time, and let the director choose. Asked to pick alone, an agent took the version the director had kept in 18 of 31 pairs. A coin does nearly as well.
+
 ## How the answer looks
 
 > **Sound check, kitchen.mp4, 42 seconds.** Fix one thing first: the last word at 0:12 is covered.
