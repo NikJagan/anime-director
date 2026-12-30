@@ -61,7 +61,7 @@ These skip the studio and take one file. They give findings, never a PASS.
 | [Anime script check](../skills/anime-script-check/SKILL.md) | Script doctor | Pacing editor | Lines that explain too much, or that nobody would say |
 | [Anime board](../skills/anime-board/SKILL.md) | Shot director | Style reviewer | Puts pictures you have on one numbered storyboard sheet |
 | [Anime prompt](../skills/anime-prompt/SKILL.md) | Motion director | Style reviewer | Writes a prompt for a picture or a clip, for you to paste |
-| [Anime ask](../skills/anime-ask/SKILL.md) | The one you need | A reviewer who fits | Any one person from the studio, for a shot, a song, a poster |
+| [Anime ask](../skills/anime-ask/SKILL.md) | The one you need | A reviewer who fits | Asks one specialist, for example about a song or a poster |
 
 ## How the studio learns
 

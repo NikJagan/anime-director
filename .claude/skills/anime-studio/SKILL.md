@@ -28,7 +28,7 @@ Look at what the director typed with this command.
 - [Anime script check](../anime-script-check/SKILL.md). Lines that explain too much, or that nobody would say.
 - [Anime board](../anime-board/SKILL.md). Puts pictures you have on one numbered storyboard sheet.
 - [Anime prompt](../anime-prompt/SKILL.md). Writes a prompt for a picture or a clip, for you to paste.
-- [Anime ask](../anime-ask/SKILL.md). Any one person from the studio, for a shot, a song, a poster.
+- [Anime ask](../anime-ask/SKILL.md). Asks one specialist, for example about a song or a poster.
 
 **Setup.** Follow docs/first-run.md from the toolkit root.
 

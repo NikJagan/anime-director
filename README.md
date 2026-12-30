@@ -1,60 +1,55 @@
 # Anime Studio
 
-I made this studio while making Trishul, my 3½ minute anime, and it can help you make your own. You say what you want in plain words, and it calls in AI agents with one film job each, like a picture editor or a sound director.
-
-It runs inside [Claude Code](https://code.claude.com/docs/en/overview) and [Codex](https://learn.chatgpt.com/docs/codex/cli). You don't need to draw or write code.
-
 <p align="center">
   <a href="https://youtu.be/4qSFgOh6NvU"><img src="https://i.ytimg.com/vi/4qSFgOh6NvU/maxresdefault.jpg" width="720" alt="TRISHUL, an Indian fantasy anime"></a>
   <br><br>
   <a href="https://youtu.be/4qSFgOh6NvU"><img src="docs/assets/watch-trishul.svg" width="296" alt="Watch TRISHUL on YouTube"></a>
 </p>
 
-The hard part for me was timing. AI clips rush, so people react too early and lines start mid sword slash. One cut in my fight scene took about 35 tries. What fixed it was one shot where the fighter gets up, takes a breath and turns his head. That's why the studio tells you how many seconds a reaction gets before you pay for a clip.
+I made Trishul, a 3½ minute anime, with this studio of AI agents.
 
 ## Start
 
-You need a paid Claude plan or ChatGPT, Python 3.11 or newer, and Git. The setup check finds the rest.
+Paste this into Claude Code, Codex or any AI tool that can run commands on your computer:
 
-1. Open Claude Code or Codex and paste this:
+```text
+Set up Anime Studio for me.
 
-   ```text
-   Clone https://github.com/NikJagan/anime-studio
-   Run its setup check.
-   Make an empty folder beside it for my film.
-   Then tell me how to open both.
-   ```
+1. Clone https://github.com/NikJagan/anime-studio into this folder.
+   If Git or Python 3.11 or newer is missing, tell me how to get it and wait.
+   Don't install anything yourself.
+2. In the anime-studio folder, run: python tools/film.py setup
+   On a Mac or Linux, use python3.
+3. Make an empty folder called "My film" next to anime-studio.
+4. Read AGENTS.md in anime-studio and follow it from now on.
+   If you can't call a skill it names, open skills/NAME/SKILL.md instead.
+5. Tell me in one line if something is missing.
+   Then show me the studio's menu and wait for my answer.
+```
 
-2. Open the **anime-studio** folder in a new session and add your film folder.
-3. Say what you want to make, or type `/anime-studio` for the menu. In Codex type `$` instead of `/`, in the ChatGPT app `@`.
+## How a film gets made
 
-The first session costs nothing on top of your plan. You can also [set it up by hand](docs/first-run.md).
-
-## Just say it
-
-| You write | What happens |
-|---|---|
-| Why did we cut away from her so fast? | An answer with times. Nothing changes |
-| The cut at 2:57 is jarring | The picture editor plans a fix, the production supervisor checks it |
-| I need a new board, same structure as the last ones | The motion director drafts it, two others check it |
-| I think I can hear her line twice | The sound director finds where, the mix checker looks on its own |
-| The board works, generate it | The seconds and the price, then it waits for your yes |
-| I want a 45 second anime about my grandmother's mango tree | The whole studio, starting with one question |
+<p align="center">
+  <picture>
+    <source media="(min-width: 1200px)" srcset="docs/assets/path-wide.svg">
+    <img src="docs/assets/path-tall.svg" alt="Seven steps: idea, script, look, storyboard, rough cut, animate, edit and sound. You approve each step before the next one starts.">
+  </picture>
+</p>
 
 <!-- studio: python tools/studio.py sync -->
 
 <p align="center">
   <picture>
     <source media="(min-width: 1200px)" srcset="docs/assets/studio-wide.svg">
-    <img src="docs/assets/studio-tall.svg" alt="You say it in plain words. The studio picks who it needs. Development: Story editor, reference researcher, screenwriter and dialogue editor. Direction and storyboarding: Shot, action, comedy, slice of life and dialogue directors. Art and design: Layout and space directors. Prompts and animation: Motion director. Editing and finishing: Picture editor. Sound: Sound director, music director and sound designer. Another agent checks the work: Script doctor, pacing editor, style reviewer, production supervisor and mix checker. You keep it or change it.">
+    <img src="docs/assets/studio-tall.svg" alt="You say what you want. The studio picks who it needs. Development: Story editor, reference researcher, screenwriter and dialogue editor. Direction and storyboarding: Shot, action, comedy, slice of life and dialogue directors. Art and design: Layout and space directors. Prompts and animation: Motion director. Editing and finishing: Picture editor. Sound: Sound director, music director and sound designer. Another agent checks the work: Script doctor, pacing editor, style reviewer, production supervisor and mix checker. You keep it or change it.">
   </picture>
 </p>
 
 <!-- end studio -->
 
-Your old version stays next to the new one. The studio asks before it spends money or sends your film to another company.
+The studio asks before it spends money, and it keeps your old versions.
 
-## If you only want one part
+## Use one skill on its own
 
 <!-- workflows: python tools/studio.py sync -->
 
@@ -68,31 +63,16 @@ Your old version stays next to the new one. The studio asks before it spends mon
 | `/anime-script-check` | Lines that explain too much, or that nobody would say |
 | `/anime-board` | Puts pictures you have on one numbered storyboard sheet |
 | `/anime-prompt` | Writes a prompt for a picture or a clip, for you to paste |
-| `/anime-ask` | Any one person from the studio, for a shot, a song, a poster |
+| `/anime-ask` | Asks one specialist, for example about a song or a poster |
 
 <!-- end workflows -->
 
-The checks work on any video, anime or not. Put a clip in your film folder and type `/anime-sound-check kitchen.mp4`. It says something like "the background noise jumps at the cut at 0:12". It only measures, it can't hear, so listen there yourself. A check changes nothing until you ask for the fix.
+Open the **anime-studio** folder in your tool first. In Codex type `$` instead of `/`. In other tools, ask for the skill by name. The checks work on any video, for example `/anime-sound-check kitchen.mp4`.
 
-## How a film gets made
+## Guides
 
-<p align="center">
-  <picture>
-    <source media="(min-width: 1200px)" srcset="docs/assets/path-wide.svg">
-    <img src="docs/assets/path-tall.svg" alt="Seven steps: idea, script, look, storyboard, rough cut, animate, edit and sound. You approve each step before the next one starts.">
-  </picture>
-</p>
+[Set up by hand](docs/first-run.md) · [Every role](docs/production-map.md) · [Prompts and boards](skills/anime-studio/references/prompts/README.md) · [Kling clips](docs/kie.md) · [Words](docs/words.md) · [Update](docs/first-run.md#get-a-newer-studio) · [Fix a problem](docs/first-run.md#when-something-is-off) · [Ask me something](https://github.com/NikJagan/anime-studio/issues)
 
-The rough cut uses still pictures, so you can fix the timing for free. Have a drawing, a script or a finished cut? Start from there. [What you decide at each step](docs/first-run.md#5-go-through-the-seven-steps)
+## License
 
-## What else you need
-
-- FFmpeg (free) for boards, video and sound
-- A ChatGPT plan or another picture tool for new pictures
-- Money for moving clips. [Kling through a site called Kie](docs/kie.md) costs about $2 for 10 seconds (December 2026)
-
-## More
-
-[Words](docs/words.md) · [Every role](docs/production-map.md) · [Prompts and boards](skills/anime-studio/references/prompts/README.md) · [Update](docs/first-run.md#get-a-newer-studio) · [Fix a problem](docs/first-run.md#when-something-is-off) · [Ask me something](https://github.com/NikJagan/anime-studio/issues)
-
-Made by [Nik Jagan](https://www.youtube.com/@nikjagan). I haven't picked a license yet. [Humanizer by Siqi Chen](skills/humanizer/LICENSE) and [three.js](tools/blockout/vendor/three.LICENSE) keep their MIT licenses.
+[MIT](LICENSE), by [Nik Jagan](https://www.youtube.com/@nikjagan). [Humanizer by Siqi Chen](skills/humanizer/LICENSE) and [three.js](tools/blockout/vendor/three.LICENSE) are MIT too.

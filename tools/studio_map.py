@@ -5,7 +5,7 @@ from textwrap import wrap
 NIGHT, CARD, EDGE, GOLD, CREAM, SOFT = "#0a0f24", "#141b38", "#2f3966", "#e9b54e", "#faeccc", "#c3c0cf"
 FONT = 'font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif"'
 CODE = 'font-family="Consolas, Menlo, Liberation Mono, monospace"'
-SAY = "You say it in plain words"
+SAY = "You say what you want"
 PICK = "The studio picks who it needs"
 SHORT = "The gold words are shortcuts you can use"
 SIZES = (("/anime-ask", "for one person"), ("/anime-studio", "for a whole film"))
