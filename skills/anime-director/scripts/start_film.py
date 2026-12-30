@@ -14,13 +14,18 @@ def start(root: Path, title: str):
     records = {
         "PROJECT.md": f"""# {title}
 
-[Story](STORY.md) · [Visual direction](STYLE.md)
+[Director choices](DIRECTION.md) | [Story](STORY.md) · [Visual direction](STYLE.md)
 
 ## Where we are
 We are shaping the first idea. No creative choices or spending have been approved yet.
 
 ## What the director brought
 Record the premise, goals, references and constraints as they arrive.
+
+## Delivery and limits
+Audience and viewing platform · aspect ratio · runtime · frame rate · spoken and subtitle languages · accessibility · deadline
+Local storage and export folder · available tools · permitted uploads · spend ceiling and unit
+Leave unknowns open. A ceiling never authorizes a charge.
 
 ## Next decision
 What should the audience feel at the end? Replace this with the next unanswered question.
@@ -33,6 +38,31 @@ Record the version, decision, scope, what it replaces and what stays open.
 
 ## Production
 Track estimates, explicitly authorised runs and actual charges separately. No credentials.
+""",
+        "DIRECTION.md": f"""# {title} | Director choices
+
+The studio fills this in during conversation. Keep open choices unchecked. Tick only the director's choices and intentional omissions. Append the version, evidence and what stays flexible on the same line. Reopen dependent decisions when something changes. No tick authorizes a charge.
+
+## First conversation
+
+- [ ] Runtime | How long is the whole film including titles and credits? Hard limit or target range? Where will it play?
+- [ ] Story | Who do we follow, what changes, and what should the last image make us feel?
+- [ ] Art direction | What should the drawing, light and movement feel like? Anything to avoid?
+- [ ] Cast | Who matters, how old are they, how do they relate and which designs exist?
+- [ ] World | Where and when? What kinds of buildings, objects and spaces belong? Should we explore the set in 3D?
+- [ ] Sound and delivery | Spoken language, subtitles, voice, music, silence, aspect, frame rate, resolution and destinations?
+- [ ] Limits | What exists, where can work live, what may leave the computer, deadline and spend ceiling? Default to local planning.
+
+## Director reviews before motion
+
+- [ ] Script | Version, read-through duration, changes after the writer and independent script pass, director's choice.
+- [ ] Look | Chosen style frame at delivery size. State which parts carry forward.
+- [ ] Characters | Lead sheet, expressions, supporting cast and shared height lineup. Link approved versions in STYLE.md.
+- [ ] Set and map | Chosen environment, props, location map and views or reason for skipping 3D. Identify the returning landmarks.
+- [ ] Timing and sound | Scene durations plus titles and credits against total. Link approved animatic, listener, music changes and quiet.
+- [ ] Board | Scene and panel range approved, numbered order, incoming and outgoing frame, timing risks resolved.
+
+For later scenes link a separate dated decision per scene in scene.md. Never reuse a tick for a new version.
 """,
         "STORY.md": f"""# {title} · Story
 
@@ -61,6 +91,15 @@ No style chosen yet. Link this film's images here as they are approved.
 ## Picture references and the job of each
 
 ## Drawing, light and movement
+
+## Reference sheet register
+
+| ID and version | Subject and state | Source file | Use for | Ignore | Director decision and date | Dependent scenes |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## Location continuity
+
+Link each approved overhead map, world axes, scale, landmarks, light and camera views. Track damage and time changes by scene.
 
 ## Corrections and replaced versions
 

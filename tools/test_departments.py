@@ -30,10 +30,13 @@ class Departments(unittest.TestCase):
                 studio.verify_ownership()
 
     def test_prompt_handoff(self):
-        self.assertEqual(studio.plan(["still"]), ["motion-director"])
+        owners = {job["owner"] for job in studio.OWNERSHIP.values()}
+        for tag in ("still", "motion", "prompt"):
+            self.assertTrue(owners <= set(studio.plan([tag])))
         for s in ("pictures", "motion"):
             stage = studio.stage(s)
             self.assertIn("Motion director", studio.describe(stage))
+            self.assertTrue(owners <= set(sum(studio.who(stage)[:-1], [])))
             self.assertEqual(studio.who(stage)[-2], ["motion-director"])
             with patch.dict(stage, waves=list(reversed(stage["waves"]))):
                 with self.assertRaises(ValueError):

@@ -1,5 +1,7 @@
 # Starting or resuming an anime
 
+Use [first run](../../../docs/first-run.md) and the selected film's DIRECTION.md for a new director. The orchestrator maintains this page with their answers. Start with total runtime, the emotional turn, existing material and the visual direction. Decide who needs a [model sheet](design-sheets.md), what the set must allow and whether the director wants a 3D study before committing to scene boards.
+
 ## Choose the film first
 
 Follow the current request and the film directory the director selected. For a new idea, use a fresh folder in their preferred workspace. If they explicitly request a different film from inside an existing one, create a sibling project and keep that film's records isolated. If multiple existing projects fit and no title or path disambiguates them, ask which one. Do not import an earlier film's cast, colours, tone, frame rate, provider, dialogue language, approvals or spending permissions. Borrow a technique or a reference when requested and record its limited role.

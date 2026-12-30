@@ -2,10 +2,12 @@
 
 **The question:** what changed, and did we see it?
 
+For each action prompt study [the missed strike and sound cases](../field-notes.md) and use [the timed action guide](../prompts/action.md). Compare the nearest director-approved example first.
+
 ## Plan
 
 1. Name the turn: test, surprise, cost, low point, decision or finish. Remove one exchange in your head. If nothing later breaks, cut it.
-2. Block the space in 3D first with the space director. Pick one home angle and return to it whenever the balance shifts.
+2. Use the approved map or 3D study with the space director. Show the path across a side swap. Return to the home angle only when orientation is lost.
 3. Give each fighter a way of moving. Someone who barely moves to dodge looks proud, so being forced to move is a story beat.
 4. Choose the biggest image. Nothing before it may look stronger.
 5. Set the number of blows in each burst before drawing, then leave a stop where the audience can breathe.

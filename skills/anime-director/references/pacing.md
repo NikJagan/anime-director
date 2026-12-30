@@ -74,3 +74,9 @@ The first two come from an experienced TV anime director, the rest from reviewin
 | After a key line, before the cut | 12 to 24 frames more than feels necessary at the desk |
 | Exaggerated comic face | 10 to 12 frames, then back to the normal drawing |
 | Arrival in a new place without dialogue | 2 to 3 seconds |
+
+## Check bursts before and after generation
+
+Show the director the shot count, the fastest cluster and the uninterrupted reaction in seconds before quoting. Three cuts within a rolling second is a studio warning. A shorter montage may work intentionally. Screen it at normal speed, then test the same duration with one moving angle. A new speaker does not automatically justify a cut. A listener needs enough time to register a change.
+
+Run the beats sheet on both the take and the joined sequence. A separate shot interrupting the written hold can leave a fraction of the planned screen time. Mark audio-only overlaps with no new shot. Run beats.py cut on the actual clip and assembly. Confirm flagged cuts by eye because motion and flashes can trigger detection. For an intentional interruption record the director's reason. For an accidental burst first remove the redundant angle, then extend the hold or split the take. No artificial freeze or blanket slowdown.

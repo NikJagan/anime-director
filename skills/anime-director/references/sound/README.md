@@ -2,6 +2,8 @@
 
 Sound is planned before anyone draws, because it needs a gap in the picture and a person who hears it.
 
+For a sob, music return, heavy impact or dialogue transition open the [studio cases](../field-notes.md). Listen to the approved reference and the actual join. Test the foreground and score separately before adding more layers.
+
 | Role | Hands over | Joins at |
 |---|---|---|
 | **Sound director**, lead | Whose ears we have, the one leading sound of each moment, the silences, the final balance | Plan, animatic, cut |
@@ -15,7 +17,7 @@ Everything goes into [cues.csv](../../../../templates/cues.csv): what plays, fro
 
 ## Rules
 
-Apply [sound depth and listening checks](depth.md) from planning through sign-off. Each action scene and transformation requires the action checks.
+Apply [sound depth and listening checks](depth.md) from planning through sign-off. Each action scene and transformation requires the action checks. If a hit feels thin or needs more bass, use [weight](weight.md).
 
 | Rule | Check |
 |---|---|
@@ -60,14 +62,6 @@ It checks loudness, peaks, holes, jumps at cuts, voice against everything else, 
 
 ## Where to find sounds
 
-Read the terms yourself before a release, and save each sound's link, licence and date in cues.csv.
+Use [the post-production procedure](../post.md) for the Pixabay and YouTube Audio Library workflow, audition ranges, approved two-effect example, cue records and patch verification. Additional places to check include [Sound Effect Lab](https://soundeffect-lab.info/agreement/), [Sonniss](https://sonniss.com/gdc-bundle-license/) and [Freesound](https://freesound.org/help/faq/). Inspect the actual terms for each file and intended release. Record proof before release.
 
-| Library | Commercial use when we checked, December 2026 |
-|---|---|
-| [Sound Effect Lab](https://soundeffect-lab.info/agreement/) | Yes, no credit. No resale or AI training |
-| [Sonniss GDC bundles](https://sonniss.com/gdc-bundle-license/) | Yes, no credit. No AI training |
-| [Freesound](https://freesound.org/help/faq/) | Depends on the sound: CC0 yes, BY with credit, BY-NC no |
-| [Pixabay](https://pixabay.com/service/license-summary/) | Yes, not sold alone |
-| [YouTube Audio Library](https://support.google.com/youtube/answer/3376882) | Cleared on YouTube, unclear elsewhere |
-
-Sources: [scene research](../../../../docs/scene-research.md#sound).
+[Scene research](../../../../docs/scene-research.md#sound)

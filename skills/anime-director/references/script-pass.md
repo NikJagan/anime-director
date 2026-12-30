@@ -2,6 +2,8 @@
 
 Every script and every changed line goes through this pass before anyone draws a board. The script doctor does it, never the person who wrote the draft.
 
+Read the bundled [Humanizer](../../humanizer/SKILL.md). After the pass give the director the original and changed lines, who hears them, the timed read and the silence after the turn. Let them choose or revise. Record the chosen text in the performance language, subtitle intent and version. Recheck changes with the doctor and pacing editor before the shot list.
+
 ## Order
 
 1. **Cut.** Read the scene once at speaking pace. Remove each line in turn and ask what the audience loses. If the picture, a prop or the next line already gives it, cut the line.

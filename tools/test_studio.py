@@ -119,14 +119,19 @@ class PictureTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.folder = Path(temp.name)
+        self.folder = Path(temp.name) / "pictures"
+        self.folder.mkdir()
+        (self.folder.parent / "Learning").mkdir()
+        make_image.write(self.folder / "settings.json", {
+            "size": "1536x864", "quality": "high", "for": "design", "model": "fixture-image",
+            "studio": {key: "Fixture evidence " + key for key in studio.prompt_notes()}})
         (self.folder / "prompt.txt").write_text("A clay pot", encoding="utf-8")
         (self.folder / "refs").mkdir()
         (self.folder / "refs/1.png").write_bytes(b"reference")
 
     def clear(self):
         for role in make_image.REVIEWERS:
-            make_image.review(self.folder, role, "PASS", "separate agent", "looks right")
+            make_image.review(self.folder, role, "PASS", "separate agent " + role, "looks right")
 
     def test_needs_both_reviews(self):
         make_image.review(self.folder, "style-reviewer", "PASS", "agent", "fine")
@@ -221,7 +226,7 @@ class PictureTests(unittest.TestCase):
         take = self.folder / "take-01.png"
         take.write_bytes(b"picture")
         make_image.write(take.with_suffix(".json"), {"backend": "codex"})
-        digest = studio.stamp([take])
+        digest = make_image.output_key(take, make_image.package(self.folder)[3])
         for role in make_image.REVIEWERS:
             make_image.review(self.folder, role, "PASS", "separate read-only Codex run", "fine", take.name)
         self.assertEqual(make_image.cleared(self.folder, digest, "output", make_image.maker_of(take)), ["one reviewer outside Codex (without Codex in --by)"])

@@ -11,6 +11,10 @@ The human director sets the brief, chooses what to keep and authorises spending.
 5. **Editing and finishing**. The picture editor tracks source ranges, timing, compositing, colour, captions and full playback. Check the actual export, including neighbouring scenes, and return a change list. Work from [the editing guide](../skills/anime-director/references/editing.md), and measure the time after key lines with `tools/beats.py holds`. The orchestrator owns final delivery.
 6. **Sound**. The sound director coordinates music, effects, room tone and delivery with the dialogue and picture editors from planning onward. Bring cue versions to the board cut. Independent mix review uses the actual master.
 
+## Prompt responsibility
+
+For every production prompt and revision collect [six department contributions](../skills/anime-director/references/department-checks.md). The space director owns the location map across scenes. The picture editor owns the incoming and outgoing transitions. Everyone checks the relevant sources. The motion director turns the evidence into a single prompt. The style reviewer and production supervisor then inspect the exact inputs independently and repeat that check on the result.
+
 ## How to use the structure
 
 Department owners are accountable for their outputs. Owner labels do not add automatic calls. The orchestrator collects advice directly, keeps specialist work read-only and consults only relevant briefs. Script doctor, pacing editor, style reviewer, production supervisor and mix checker give independent verdicts. Each has a craft area for routing and reports outside the making team. Keep both visual decisions separate.

@@ -3,6 +3,7 @@
 A package is a folder with prompt.txt and a refs folder. References are sent in filename order.
 Nothing is sent until a style reviewer and a production supervisor have passed that exact package.
 """
+import hashlib
 import argparse
 import base64
 import datetime
@@ -28,7 +29,6 @@ import studio
 
 REVIEWERS = ("style-reviewer", "production-supervisor")
 PICTURES = {".png", ".jpg", ".jpeg", ".webp"}
-MODEL = "gpt-image-2.6-sunburst"
 NO_KEY = "Set OPENAI_API_KEY in your environment. Never save it in the film or this toolkit."
 
 
@@ -58,7 +58,7 @@ def package(folder):
         raise ValueError("Use at most 16 references.")
     settings = folder / "settings.json"
     if not settings.is_file():
-        write(settings, {"size": "1536x864", "quality": "high", "for": "shot", "shot": folder.name, "brief": "", "rules": []})
+        write(settings, {"size": "1536x864", "quality": "high", "for": "shot", "shot": folder.name, "brief": "", "rules": [], "studio": studio.prompt_notes()})
     return folder, prompt, images, studio.stamp([prompt, settings, *images])
 
 
@@ -69,6 +69,8 @@ def cleared(folder, digest, stage, maker=None):
     missing = [role for role in REVIEWERS if role not in latest or latest[role]["verdict"] != "PASS"]
     if not missing and maker == "codex" and all("codex" in item["by"].lower() for item in latest.values()):
         missing = ["one reviewer outside Codex (without Codex in --by)"]
+    if not missing and len({item["by"].strip().casefold() for item in latest.values()}) != 2:
+        missing = ["two different reviewer identities"]
     return missing
 
 
@@ -99,13 +101,17 @@ def check_settings(folder):
         if not settings.get(name):
             raise ValueError(f"Add {name} to {folder / 'settings.json'}")
     known, home = {item["id"] for item in learn.shared()}, film_of(folder)
-    known |= {item["id"] for item in learn.lessons(home)} if home else set()
-    if home and set(settings.get("rules") or []) - known:
+    if not home:
+        raise ValueError("Put the picture package inside a film first. See tools/film.py use.")
+    known |= {item["id"] for item in learn.lessons(home)}
+    if set(settings.get("rules") or []) - known:
         raise ValueError("Unknown lesson in settings.json: " + ", ".join(sorted(set(settings["rules"]) - known)))
     if settings.get("for", "shot") not in ("shot", "design"):
         raise ValueError('"for" in settings.json is shot, or design for a character sheet, prop or place')
-    if home and settings.get("for", "shot") == "shot":
-        shot = settings.get("shot") or folder.name
+    if settings.get("for", "shot") == "shot":
+        shot = settings.get("shot", folder.name)
+        if not shot or not isinstance(shot, (list, str)) or not all(isinstance(x, str) and x.strip() for x in (shot if isinstance(shot, list) else [shot])):
+            raise ValueError("Specify the shot names in settings.json.")
         for name in shot if isinstance(shot, list) else [shot]:
             trouble = references.problem(home, name)
             if trouble:
@@ -151,7 +157,7 @@ def by_api(prompt, images, settings, target):
     key = os.environ.get("OPENAI_API_KEY")
     if not key:
         raise ValueError(NO_KEY)
-    fields = {"model": settings.get("model", MODEL), "prompt": prompt, "size": settings["size"],
+    fields = {"model": settings["model"], "prompt": prompt, "size": settings["size"],
               "quality": settings["quality"], "n": "1"}
     if images:
         edge, parts = uuid.uuid4().hex, []
@@ -184,7 +190,10 @@ def make(folder, backend, cost=None):
     if missing:
         raise ValueError("This exact package still needs a PASS from: " + ", ".join(missing))
     settings = check_settings(folder)
+    studio.check_prompt(settings)
     if backend == "api":
+        if not isinstance(settings.get("model"), str) or not settings["model"].strip():
+            raise ValueError("Set the quoted API model in settings.json before review.")
         if cost is None:
             raise ValueError("Look up today's price and add --expected-cost in USD.")
         if not os.environ.get("OPENAI_API_KEY"):
@@ -242,7 +251,7 @@ def accept(folder, picture, maker="chatgpt"):
     missing = cleared(folder, digest, "input")
     if missing:
         raise ValueError("This exact package still needs a PASS from: " + ", ".join(missing))
-    check_settings(folder)
+    studio.check_prompt(check_settings(folder))
     picture = Path(picture)
     if picture.suffix.lower() not in PICTURES:
         raise ValueError("Save the picture as PNG, JPG or WebP.")
@@ -254,12 +263,24 @@ def accept(folder, picture, maker="chatgpt"):
     return target
 
 
+def output_key(path, inputs):
+    record = read(path.with_suffix(".json"), {})
+    if record.get("digest") and record["digest"] != inputs:
+        raise ValueError("Previous package. Keep the original inputs and review this version separately.")
+    if record.get("output") and studio.stamp([path]) != record["output"]:
+        raise ValueError("Picture bytes changed. Check the original take.")
+    return hashlib.sha256(
+        (inputs + "/" + studio.stamp([path])).encode()).hexdigest()
+
+
 def review(folder, role, verdict, by, note, take=None, seen=None):
     """File a verdict. `seen` is the start of the version the reviewer looked at, as `status` prints it."""
     folder, _, _, digest = package(folder)
+    if not by.strip() or not note.strip():
+        raise ValueError("Record the reviewer and their evidence.")
     stage = "input"
     if take:
-        stage, digest = "output", studio.stamp([folder / take])
+        stage, digest = "output", output_key(folder / take, digest)
     if seen and not (len(seen) >= 8 and digest.startswith(seen)):
         raise ValueError(f"The files changed. The reviewer saw {seen[:12]} and this is {digest[:12]}. Nothing was recorded.")
     with records.change(folder / "reviews.json", []) as reviews:
@@ -270,7 +291,7 @@ def review(folder, role, verdict, by, note, take=None, seen=None):
 def ask(folder, role, question, take=None):
     """Have a separate read-only Codex run review this version, and file its own words."""
     folder, _, images, before = package(folder)
-    seen = studio.stamp([folder / take]) if take else before
+    seen = output_key(folder / take, before) if take else before
     shown = ([folder / take] if take else []) + images
     order = "\n".join(f"{number}. {item.name}" for number, item in enumerate(shown, 1)) or "none"
     answer = codex_cli.run(codex_cli.brief(role, f"{question}\n\nReview the {'finished picture ' + take if take else 'package before it is sent'}. "
@@ -281,18 +302,27 @@ def ask(folder, role, question, take=None):
         raise ValueError("No clear verdict, so nothing was recorded. It said: " + answer[:600])
     if package(folder)[3] != before:
         raise ValueError("The files changed during the review, so nothing was recorded. Ask again.")
-    review(folder, role, verdict, "separate read-only Codex run", answer, take, seen)
+    review(folder, role, verdict, "separate read-only Codex run " + role, answer, take, seen)
     return answer
 
 
 def status(folder):
     folder, _, images, digest = package(folder)
+    try:
+        studio.check_prompt(read(folder / "settings.json", {}))
+    except ValueError as error:
+        print("Before generation:", error)
     print(f"Package {digest[:12]} with {len(images)} references")
     missing = cleared(folder, digest, "input")
-    print("Input: " + ("needs " + ", ".join(missing) if missing else "ready to make"))
+    print("Input: " + ("needs " + ", ".join(missing) if missing else "reviews recorded, verify settings and permission"))
+    inputs = digest
     for item in sorted(folder.glob("take-*")):
         if item.suffix.lower() in PICTURES:
-            digest = studio.stamp([item])
+            try:
+                digest = output_key(item, inputs)
+            except ValueError as error:
+                print(item.name, error)
+                continue
             missing = cleared(folder, digest, "output", maker_of(item))
             print(f"{item.name} {digest[:12]}: " + ("needs " + ", ".join(missing) if missing else "ready to show"))
 

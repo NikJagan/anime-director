@@ -45,7 +45,7 @@ Step in as the viewer's question changes:
 | How did that land? | The listener's face |
 | What is the line that matters? | The closest shot in the scene |
 
-- Begin with both people in frame so distance and height are clear.
+- Establish distance and height once. If the action already did that, carry the speaker through the turn into dialogue and let the listener take the next cut. Avoid a stationary wide reset.
 - Do not cut to each speaker in turn. Stay on the listener when the line is about them.
 - A line may run across a cut. Break it at a natural point in the sentence and show who is hearing it.
 - Note where each line starts inside its shot: straight away, or after a look.

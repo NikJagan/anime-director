@@ -18,16 +18,33 @@ LEAD = "scene-director"  # Stands for the lead of whatever kind of scene this is
 START, END = "<!-- chart: python tools/studio.py sync -->", "<!-- end chart -->"
 PIPELINE = json.loads((ROOT / "team/pipeline.json").read_text(encoding="utf-8"))["stages"]
 SKILLS = {
-    "anime-director": ("Direct an original anime production, route specialists and check scripts, boards, shots or edits.",
+    "anime-director": ("Start or resume an original anime. Guide runtime, design sheets, scripts, boards, motion, sound and edits with the director.",
         "From the toolkit root, read AGENTS.md and skills/anime-director/SKILL.md. "
         "Read docs/departments.md, team/pipeline.json for the order of work and team/roles.json for assignments. "
-        "Read the active film's own direction. "
+        "Follow references/requests.md in that skill. For setup use docs/first-run.md and python tools/film.py intake. Read the selected film decisions. "
         "Apply the relevant stage to the requested work. Keep film files out of this checkout."),
     "humanizer": ("Rewrite AI-sounding text so it reads like a person wrote it. Use on scripts, dialogue, subtitles and prose.",
         "From the toolkit root, read skills/humanizer/SKILL.md. For scripts, dialogue and subtitles also read "
         "skills/anime-director/references/script-pass.md, which says which rules change in speech."),
 }
 GATES = {"script-doctor": "READY", "pacing-editor": "READY", "style-reviewer": "PASS", "production-supervisor": "PASS", "mix-checker": "PASS"}
+
+
+def prompt_notes():
+    """Evidence from the six departments plus the example and ordered source map."""
+    return dict.fromkeys([*DEPARTMENTS, "example", "references"], "")
+
+
+def check_prompt(spec):
+    notes = spec.get("studio")
+    if not isinstance(notes, dict):
+        raise ValueError("Add studio notes before generation. See references/department-checks.md.")
+    missing = [key for key in prompt_notes() if not isinstance(notes.get(key), str)
+               or notes[key].strip().casefold() in {"", "-", "tbd", "todo", "n/a", "pass", "ok"}]
+    if not missing and len({notes[key].strip().casefold() for key in DEPARTMENTS}) == 1:
+        raise ValueError("Record each department's own evidence.")
+    if missing:
+        raise ValueError("Missing prompt evidence: " + ", ".join(missing) + ". See references/department-checks.md.")
 
 
 def plan(tags):
@@ -169,12 +186,21 @@ def verify_ownership():
     for item in PIPELINE:
         if item.get("owner") not in owners:
             raise ValueError("Bad stage owner for " + item["name"])
+    for name, roles in {
+        "script": ("script-doctor", "pacing-editor"), "shots": ("pacing-editor",),
+        "animatic": ("pacing-editor",), "takes": ("style-reviewer", "production-supervisor"),
+        "cut": ("pacing-editor", "mix-checker"),
+    }.items():
+        item = stage(name)
+        if item["gate"] != {role: GATES[role] for role in roles} or not set(roles) <= set(sum(item["waves"], [])):
+            raise ValueError("Missing required review in " + name)
     for name in ("pictures", "motion"):
         item = stage(name)
         required = {"style-reviewer": "PASS", "production-supervisor": "PASS"}
         if (item["owner"] != "motion-director" or item["gate"] != required
                 or not item["waves"] or set(item["waves"][-1]) != set(required)
-                or ["motion-director"] not in item["waves"][:-1]):
+                or item["waves"][-2:-1] != [["motion-director"]]
+                or not set(ROUTES["prompt"]) <= set(sum(item["waves"][:-1], []))):
             raise ValueError("Prompt drafting must precede both independent checks in " + name)
 
 
@@ -224,6 +250,8 @@ def verify():
     for name, scene in SCENES.items():
         if ROLES[scene["lead"]]["kind"] != "lead" or not (ROOT / PAGES / "scenes" / scene["page"]).is_file() or not set(scene["add"]) <= set(ROLES):
             raise ValueError("Bad scene type " + name)
+    if set(ROUTES.get("prompt", [])) != {job["owner"] for job in OWNERSHIP.values()}:
+        raise ValueError("Every department contributes to the prompt")
     for tag, roles in ROUTES.items():
         if set(plan([tag])) != set(roles) or len(roles) != len(set(roles)):
             raise ValueError("Bad route " + tag)
@@ -240,6 +268,8 @@ def verify():
             raise ValueError("Bad gate in " + item["name"])
     for path in ("AGENTS.md", "CLAUDE.md", "skills/anime-director/SKILL.md", "skills/humanizer/SKILL.md",
                  "skills/humanizer/LICENSE", PAGES + "supervisor.md", PAGES + "script-pass.md",
+                 PAGES + "requests.md", PAGES + "design-sheets.md", PAGES + "department-checks.md",
+                 PAGES + "animation.md", PAGES + "finishing.md", PAGES + "field-notes.md", PAGES + "post.md", PAGES + "prompts/action.md",
                  PAGES + "pacing.md", PAGES + "shot-selection.md", PAGES + "blocking.md", PAGES + "drawing-for-story.md",
                  PAGES + "learning.md", PAGES + "whole-film.md", PAGES + "scenes/README.md", PAGES + "sound/README.md", PAGES + "sound/music.md"):
         if not (ROOT / path).is_file():

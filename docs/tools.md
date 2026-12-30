@@ -55,7 +55,7 @@ pictures/girl-looks-up/
     2-costume.png
 ```
 
-References are sent in filename order. The prompt should say what each number is for. A `settings.json` with size and quality is added for you.
+References are sent in filename order. The prompt should say what each number is for. Run the status command below once to create settings.json. Fill size, quality, purpose, model if paid and [the eight studio fields](../skills/anime-director/references/department-checks.md) before review. Use zero-padded filenames, for example 01 through 12. Then run status again for the version to review. The commands are examples. Use the actual verdict and version.
 
 Have the two reviewers check the package, then make it. `ask` gets a verdict from a separate read-only Codex run and files its own words. `review` files a verdict from any other separate agent.
 
@@ -124,3 +124,11 @@ They only load when you open this toolkit folder itself, so add your film as a s
 
 - **Claude Code** asks you to trust the folder, then loads `.claude/settings.json`. Blocking when a check breaks needs version 2.1.295 or newer.
 - **Codex** loads `.codex/hooks.json` after you approve the checks in `/hooks`, and again after any change. Codex can't pause to ask, so you run approvals in your own terminal.
+
+## Before making a take
+
+For the optional paid still API, specify the current quoted model in `settings.json` before review. Put the package inside the selected film. Include settings, prompt and numbered references in the same order the command expects. Use distinct reviewer identities and their own evidence. See [the motion procedure](../skills/anime-director/references/animation.md) for a local handoff or [direct Kie generation](kie.md). The direct route can request approval in a private desktop dialog. Neither creative approval nor a successful tool check authorizes a provider call.
+
+## Post-production
+
+Use [sources, edits and verification](../skills/anime-director/references/post.md) for every assembly. Run `python tools/verify_patch.py --help` for an audio-only change. The test compares uncompressed float32 masters and optional unchanged encoded picture packets, including timing. This does not replace a full listen.

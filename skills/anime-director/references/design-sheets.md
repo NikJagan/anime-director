@@ -1,0 +1,21 @@
+# From the first look to a numbered board
+
+The director chooses style, cast, sets and the use of 3D. Ask which drawings already control identity, age, finish, architecture and motion. Record what each can change. Offer two genuinely different directions if undecided. Start with one representative frame at the final aspect ratio. Review its small faces at viewing size before expanding the library.
+
+## Reference sheets in production order
+
+1. **Style key.** One character in a real location with foreground, middle distance and sky. Show face and hand at useful scale, line weight, shadows, edge detail, texture and light source. Record a palette and exclusions. Compare one alternate only if the director is choosing.
+2. **Lead model.** A clean landscape sheet, even light, neutral ground. Full body front, three-quarter, side and back on a common baseline, plus a larger face. Keep head units and costume landmarks aligned. Put hands, fasteners, props and left/right asymmetry on a detail sheet if crowded.
+3. **Acting and states.** Same face at rest, listening, restraining an emotion, breaking and recovering. Include eyeline and mouth shapes used in the scene. Separate child, adult, costume, injury or transformed states. Preserve layout for comparison. Identify the first frame on which each change can appear.
+4. **Supporting cast and props.** Use the selected lead sheet for drawing finish only. Give each new person an independent silhouette. Compare heights on the same floor. Detail a handled object from both sides with a hand for scale, grip, damage and storage.
+5. **Set.** Establish location wide, reverse, two recognisable landmarks, entrances and close material details. Check period, architecture, wear, weather and practical light. Include night or damage variants only where used. Ask the director which location and version to keep.
+6. **Space and cameras.** The space director owns one versioned map per location. Mark origin, axes, scale, doorways, terrain, distances, light and blocked paths. For returning shots compare the same landmarks, heights, travel time and sight lines. If requested, [build a 3D study](blocking.md) and offer a clear view, an emotional view and one bolder angle. Get the director's camera choice. If they prefer 2D, supply an overhead sketch and mark the line of action. Layout owns how the place looks. Space checks where everything can be.
+7. **Scene board.** Show time in reading order. A convenient six-panel action board runs from geography to anticipation, action, closest approach, consequence and a playable exit. Give the director clean numbers only unless requested otherwise. Keep lens, sound, dialogue, start/end times and source filenames in a matching table. Separate design-only references from events. Never turn a costume detail into a new shot.
+
+Use [numbered boards](prompts/numbered-boards.md) for construction. Keep individual clean files as well as the board. Log each ID, state, source, permitted use, exclusions, version, director decision and dependent scenes in STYLE.md. A revision to hair should preserve the chosen camera, body and setting. Review both the revised panel and the assembled sheet.
+
+## How the prompt director uses the sheets
+
+The layout director supplies the design brief. The motion director reads the [prompt guide](prompts/README.md) and assembles one still or motion prompt from the [department notes](department-checks.md). For example, reference 1 controls finish only, 2 controls face and hair, 3 sets scale and geography, 4 supplies the exact exit pose. If a source disagrees with the director's latest choice, remove or correct it. Inspect actual upload order, including crops and any first-frame behavior.
+
+Two production studies inform the order. [Higgsfield's breakdown](https://higgsfield.ai/@higgsfield.studio/blogs/anime-studio-full-anime-scene-breakdown) uses a consistent layout for age changes and separates character identity from drawing style. [ITOKIRI](https://higgsfield.ai/guides/itokiri-anime) follows a visual clue through a story and its production. Study the relevant passage when planning a first sheet or difficult variant. Record the principle used and what is different here. Neither study dictates the creator's style, budget or provider. The sheet sequence above is this studio's procedure.

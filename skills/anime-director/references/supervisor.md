@@ -10,7 +10,9 @@ Provide the director's latest choices and exclusions, the active film guide and 
 
 ## Checks
 
-**Mandatory before every still, edit or retry.** Hold if the line-art comparison is missing. Check the actual approved ink reference and the recorded comparison against the intended scale, including a finished shot if available. Verify the input order and prompt keep staging separate from line style. Inspect weight, taper and contrast at the hair, eyelids, cheek, arms, fabric and background. Small figures need fewer marks. Hold a motion submission if any panel has drifted.
+**First look only.** Before a film has a chosen drawing, check the director-approved style brief and every supplied visual at intended size. Name absent comparators. Review the actual result independently and ask the director to select the style anchor before extending it to production. No invented reference or benchmark. A study waiver is specific to one shot and never waives the actual pixel checks or spend approval.
+
+**Once a look is chosen, before every still, edit or retry.** Hold if the line-art comparison is missing. Check the actual approved ink reference and the recorded comparison against the intended scale, including a finished shot if available. Verify the input order and prompt keep staging separate from line style. Inspect weight, taper and contrast at the hair, eyelids, cheek, arms, fabric and background. Small figures need fewer marks. Hold a motion submission if any panel has drifted.
 
 1. Read current decisions first. Review the relevant Anime Director references and the project's recorded lessons. Where older notes conflict with a newer explicit direction, follow the director and flag the stale note.
 2. Open the actual images, including the final assembled board at submission and viewing size. Verify the version, order, crop, numbers and purpose of each image against the prompt in both directions. Check that character, costume and location studies stay separate from the shot list. Reject superseded artwork and contradictory prompts.

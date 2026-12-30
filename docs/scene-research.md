@@ -53,6 +53,7 @@ Rules in the scene pages come from working directors, animators, editors and man
 | Snap back to the joke | [Fuga Yamashiro](https://www.youtube.com/watch?v=aVdCb9Tlv9E) at 7:23 |
 | No slapstick in tense scenes | [Hayato Date](https://www.animationmagazine.net/2013/01/naruto-now-and-forever/) |
 | Three kinds of warm comedy | Free official chapters of [One Piece](https://www.viz.com/shonenjump/one-piece-chapter-2/chapter/5091?action=read), [Naruto](https://www.viz.com/shonenjump/naruto-chapter-3/chapter/3531?action=read) and [Bleach](https://www.viz.com/shonenjump/bleach-chapter-2/chapter/5830?action=read). Early chapters only, and we have not timed the anime |
+| Kind act, selfish reason | *The Greatest Estate Developer*, free official episodes 2 to 5 and 7 on WEBTOON. Six examples read by a separate research pass and described in our own words. One comic, no timing, not tested on viewers |
 
 ## Slice of life
 

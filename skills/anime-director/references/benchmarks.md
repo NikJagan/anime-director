@@ -21,6 +21,14 @@ The clip and its exact range, the prompt that was sent, reference pictures, sett
 4. The reviewer watches the new take beside the benchmark, muted and then with sound, and says for each part: as clear, or less clear.
 5. No approved card for this kind of scene? Say so. A clip that nobody objected to is not a benchmark.
 
+## When the director names one main reference show
+
+Write the choice in the film folder, in the director's words, with what it covers, such as beats and comedy. It stays with that film. Then compare every beat with that show:
+
+- Name the episode and what backs the comparison: a measured clip, an opened still, the makers, or a critic. No backing means "not checked".
+- Give each beat one verdict: keep, retime, add a shot, or reanimate. Try them in that order.
+- Take its sense of time and how it plays a joke. Don't take its characters, gags or pictures. Say where this film should differ.
+
 ## How a clip becomes one
 
 - Any agent can suggest a card with `add`, starting from [benchmark.json](../../../templates/benchmark.json). Measure the times from the clip itself, frame by frame. Don't copy them from the prompt.

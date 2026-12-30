@@ -3,6 +3,7 @@
 An approval covers these exact files, one service and a top cost. Change a file and it no longer counts.
 This is a guard against accidents. The hard limits are the spending cap and the key at the provider.
 """
+import math
 import argparse
 import datetime
 from pathlib import Path
@@ -24,25 +25,29 @@ def read(files):
     return records.read(log(files), [])
 
 
-def approve(files, service, top_cost, unit, words):
+def approve(files, service, top_cost, unit, words, expected=None):
     if not words.strip():
         raise ValueError("Copy the director's own words. An agent can't approve a paid run.")
-    if not top_cost > 0:
+    if not service.strip() or not unit.strip() or not math.isfinite(top_cost) or top_cost <= 0:
         raise ValueError("Give the most this run may cost.")
     digest = studio.stamp(files)
+    if expected and digest != expected:
+        raise ValueError("Files changed since review. No new authorization or charge.")
     with records.change(log(files), []) as items:
         items.append({"digest": digest, "service": service, "top_cost": top_cost, "unit": unit,
                       "words": words, "at": now(), "used": None})
     return digest
 
 
-def use(files, service, cost, unit):
+def use(files, service, cost, unit, expected=None):
     """Spend one approval. Call this just before the paid request. It is used up even if the request then fails."""
     digest = studio.stamp(files)
+    if expected and digest != expected:
+        raise ValueError("Files changed since review. No new authorization or charge.")
     if log(files).is_file():
         with records.change(log(files), []) as items:  # Two runs can't both take the same yes.
             for item in items:
-                if (item["digest"], item["service"], item["unit"], item["used"]) == (digest, service, unit, None) and 0 <= cost <= item["top_cost"]:
+                if (item["digest"], item["service"], item["unit"], item["used"]) == (digest, service, unit, None) and 0 < cost <= item["top_cost"]:
                     item["used"] = {"at": now(), "expected_cost": cost}
                     return item
     raise ValueError(f"No unused approval for this exact {service} run at {cost} {unit}. Show the director the files and "

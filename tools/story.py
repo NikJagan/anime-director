@@ -35,6 +35,8 @@ def check(scene):
     for name, allowed in (("type", tuple(studio.SCENES)), ("status", STATUS)):
         if scene[name] not in allowed:
             raise ValueError(f"{name} is one of: " + ", ".join(allowed))
+    if not isinstance(scene["order"], int) or isinstance(scene["order"], bool):
+        raise ValueError("Give the scene a whole number for its story order.")
     if not scene["name"].strip() or re.search(r'[<>:"/\\|?*]', scene["name"]):
         raise ValueError("Use a plain scene name, without / or :")
     if not scene["why"] or not all(item.get("text") and item.get("who") and item.get("source") for item in scene["why"]):
@@ -81,6 +83,8 @@ def open_threads(items):
 def holes(film):
     items = scenes(film)
     found = [f"{name} {trouble}" for name, trouble in open_threads(items)]
+    if not any(scene["status"] in ("script only", "boards only", "in the cut") for scene in items):
+        found.append("No active scenes indexed. Fill in scene-record.json, select its real status and run tools/story.py save.")
     for scene in items:
         if scene["status"] == "replaced":
             continue
@@ -169,6 +173,9 @@ def review_sheet(film, stage, version):
         raise ValueError("No active scene records. Index the working script or cut first, including boards.")
     if len({s["order"] for s in active}) != len(active):
         raise ValueError("Resolve duplicate scene order before reviewing the story")
+    names = [references.key(shot["name"]) for scene in active for shot in scene["shots"]]
+    if len(names) != len(set(names)):
+        raise ValueError("Use unique active shot IDs across scenes, for example Platform-01 and Kitchen-01.")
     rows = {}
     for scene in active:
         rows[scene["name"]] = dict.fromkeys(REVIEW_FIELDS, "")

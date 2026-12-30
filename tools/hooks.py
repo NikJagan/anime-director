@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-APPROVE = re.compile(r"(spend|learn|benchmarks)\.py[\"']?\s[^|;&]*?\bapprove\b|references\.py[\"']?\s[^|;&]*?\bwaive\b")
+APPROVE = re.compile(r"(spend|learn|benchmarks)\.py[\"']?\s[^|;&]*?\bapprove\b|references\.py[\"']?\s[^|;&]*?\bwaive\b", re.I)
 PROVIDER = re.compile(r"api\.kie\.ai|klingai\.com|fal\.run|api\.replicate\.com|higgsfield\.ai|runwayml\.com|lumalabs\.ai|"
                       r"minimax\.io|api\.elevenlabs\.io|api\.openai\.com/v1/(images|videos|audio)", re.I)
 SENDS = re.compile(r"\bPOST\b|--data|--json|\s-d\s|\s-F\s|createTask|/generat|/images|/videos|text-to-speech|\bsubmit\b", re.I)
@@ -26,7 +26,7 @@ WATCHED = ("team/", "skills/", "tools/", "templates/", ".claude/", ".codex/", ".
 
 def spend(data, app):
     name, value = data["tool_name"], data.get("tool_input") or {}
-    command = value.get("command", "") if isinstance(value, dict) else ""
+    command = (value.get("command") or value.get("cmd") or "") if isinstance(value, dict) else ""
     if name.startswith("mcp__"):
         reason = "This connector may charge for generation." if CONNECTOR.search(name) else None
     elif APPROVE.search(command):
@@ -60,9 +60,10 @@ def stop(data, app):
 
 def film(data):
     saved = ROOT / "film.local.txt"
-    for place in (os.environ.get("ANIME_FILM"), saved.read_text(encoding="utf-8").strip() if saved.is_file() else None, data.get("cwd")):
-        if place and (Path(place) / "Progress").is_dir():
-            return Path(place)
+    place = os.environ.get("ANIME_FILM") or (
+        saved.read_text(encoding="utf-8").strip() if saved.is_file() else None) or data.get("cwd")
+    if place and (Path(place).expanduser() / "Progress").is_dir():
+        return Path(place).expanduser().resolve()
     return None
 
 

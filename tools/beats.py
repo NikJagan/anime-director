@@ -80,6 +80,22 @@ def shots_of(rows):
     return shots
 
 
+def snap_cuts(times, window=1.0):
+    """One warning per cluster of three or more cuts inside a rolling second."""
+    times = sorted(set(times))
+    start = last = None
+    for i in range(2, len(times)):
+        if times[i] - times[i - 2] <= window + 1e-8:
+            if start is None:
+                start = i - 2
+            last = i
+        elif start is not None:
+            yield times[start], f"Snap cuts: {last - start + 1} cuts through {times[last]:.2f}s. Try one sustained angle."
+            start = None
+    if start is not None:
+        yield times[start], f"Snap cuts: {last - start + 1} cuts through {times[last]:.2f}s. Try one sustained angle."
+
+
 def check_sheet(rows, after=0.75, speed=20.0, shortest=5 / 6):
     flags = []
     shots = shots_of(rows)
@@ -114,6 +130,17 @@ def check_sheet(rows, after=0.75, speed=20.0, shortest=5 / 6):
                            for other in rows)
             if not answered:
                 flags.append((row["end"], f"KEY {label}: no reaction or hold is written after it"))
+    flags.extend(snap_cuts(start for _, start, _ in shots[1:]))
+    for key in (r for r in rows if r["key"]):
+        hold = next((r for r in rows if r["kind"] in ("reaction", "hold")
+                     and 0 <= r["start"] - key["end"] < 1.5), None)
+        if not hold:
+            continue
+        interrupt = min((r["start"] for r in rows if r["kind"] != "line" and r is not hold
+                         and r["shot"] != hold["shot"] and hold["start"] <= r["start"] < hold["end"]),
+                        default=hold["end"])
+        if interrupt - hold["start"] < after and interrupt < hold["end"]:
+            flags.append((interrupt, f"Reaction interrupted after {interrupt - hold['start']:.2f} s. Check the next picture."))
     lengths = [end - start for _, start, end in shots]
     for first, last in similar_runs(lengths):
         sizes = ", ".join(f"{item:.1f}" for item in lengths[first:last + 1])
@@ -149,6 +176,7 @@ def check_cut(cuts, duration, short=0.6):
     edges = [0.0, *[cut for cut in cuts if 0 < cut < duration], duration]
     shots = [(start, end - start) for start, end in zip(edges, edges[1:])]
     flags = [(start, f"Shot of {length:.2f} s") for start, length in shots if length < short]
+    flags.extend(snap_cuts(edges[1:-1]))
     for first, last in similar_runs([length for _, length in shots]):
         sizes = ", ".join(f"{length:.1f}" for _, length in shots[first:last + 1])
         flags.append((shots[first][0], f"{last - first + 1} shots of about the same length ({sizes} s). Is that on purpose, and what breaks it?"))

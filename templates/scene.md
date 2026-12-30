@@ -9,6 +9,24 @@ Scene type:
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
+## Director choices
+
+Whole film target and allowance for this scene, including recovery and joins
+Script read time, script doctor changes, director decision and version
+Chosen character, location, map and camera IDs or intentional omissions
+What carries over, what can change and what must go back to the director
+
+## Prompt evidence
+
+Before each still or motion prompt collect the six department notes and reference assignments in the package. Record the chosen benchmark, the technique taken and the difference here. Check the latest matching field notes. Estimate the time from the key beat to the next competing event.
+
+## Both transitions
+
+| Boundary | Last and first frames | Motion, gaze and screen side | Landmark, hand, costume and state | Sound across cut | Editor evidence and decision |
+| --- | --- | --- | --- | --- | --- |
+| Previous into this scene | | | | | |
+| This scene into next | | | | | |
+
 ## Plan
 
 **The one moment this scene exists for**

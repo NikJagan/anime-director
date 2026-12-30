@@ -7,9 +7,15 @@ description: Co-direct original anime shorts, pilots and sequences with the user
 
 The user directs. Bring a point of view, make the current decision easy to see, and let their feedback determine the next piece of work. Start where the project actually is.
 
+Check pacing first when the director asks to generate. Flag crowded cuts before quoting. For supported Kling requests use [direct Kie](../../docs/kie.md) with permission. Review returned motion at speed. For every edit and sound pass use [post-production](references/post.md).
+
+## Entry and handoff
+
+Use the [request guide](references/requests.md) on each turn. For first use follow [setup](../../docs/first-run.md) and [design sheets](references/design-sheets.md). Keep the director in the script and design loop. Before making anything, apply the relevant [department checks](references/department-checks.md) and consult matching [worked examples](references/field-notes.md). For motion use [the take procedure](references/animation.md). For a cut use [comparison trials](references/cut-trials.md) and [finishing](references/finishing.md).
+
 ## Six departments
 
-Use [the department handoffs](../../docs/departments.md) and `python tools/studio.py team` in the toolkit. The story editor owns development. The shot director owns boards across scene types. Layout owns art, the motion director drafts both kinds of prompt, the picture editor owns finishing and the sound director owns sound. Keep the five independent checks separate. Consult only the contributors needed at this stage.
+Use [the department handoffs](../../docs/departments.md) and `python tools/studio.py team` in the toolkit. The story editor owns development. The shot director owns boards across scene types. Layout owns art, the motion director drafts both kinds of prompt, the picture editor owns finishing and the sound director owns sound. Keep the five independent checks separate. For any production prompt use all six department contributions and one motion director as writer. For other requests consult the affected contributors.
 
 ## Two parts, linked but never mixed
 
@@ -110,7 +116,7 @@ Work backwards from the decisive image. For each movement specify preparation, a
 
 Use inexpensive editable tests within the user's limits. A rough local animatic can show pacing while finished footage may be entirely AI-generated. Show exactly what the test establishes. Compare alternatives only where useful. Confirm current provider capabilities, reference limits and pricing before quoting a real run.
 
-Observe the project's spending rules. For Nik's Kie work, reserve credits for approved finals. Present the exact concept, model, input frames, durations, maximum credits and total cost. Wait for explicit approval for that run. No paid drafts, tests, fallback jobs or automatic retries. A key or approval of a drawing grants no spending permission. Stop on error or changed terms and report actual charges if known.
+Observe the project's spending rules. Reserve credits for the director's priorities. Present the exact concept, model, input frames, durations, maximum credits and total cost. Wait for explicit approval for that run. No paid drafts, tests, fallback jobs or automatic retries. A key or approval of a drawing grants no spending permission. Stop on error or changed terms and report actual charges if known.
 
 ### 7. Edit and review
 

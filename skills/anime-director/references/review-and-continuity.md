@@ -80,3 +80,10 @@ Keep an approved angle unless the director wants a different composition. Diagno
 - If an image has the right layout but the wrong ink, keep it in the comparison archive. Describe positions, landmarks and direction with words, or use a neutral staging diagram if necessary. Rebuild from the selected finish. Feeding a rejected frame back into an edit can preserve the very lines the user disliked.
 - Translate the approval into material-specific instructions. For a fine-line film, use low-contrast local edges at the forearm, sleeve, ankle and garment hem. Group the folds and hair masses. Preserve deliberate dark accents at the eyes, weight-bearing contact and under the chin. Do not flatten the whole frame or prescribe this finish for a different film.
 - Before delivery, inspect the nearest and smallest figures, including bystanders, against the matched example. Compare arms, fabric trim, lower legs, hair and outlines against light backgrounds. At shot size check contrast and shared light. Record the actual order, language used, what was compared, rejected versions, and which decisions still need the director. Withdraw a rejected picture from downstream boards even if its composition was useful.
+
+
+## Location continuity before and after drawing
+
+For shots with visible buildings, open the approved setting reference alongside the character art. Identify the roof covering, supports, wall cores and finishes, paving and ordinary props. Check every plane, including the skyline, broken edges, exposed interiors and rubble. A damaged version must break into the same materials. Note which features an older composition is allowed to supply. Where the story guide leaves a date open, record the visual reference and keep the date open.
+
+Layout includes the reference and material cues in the brief. Before submission, style and production each check the ordered images and prompt for conflicting details. After rendering, both reviewers inspect the frame at full size and in the cut. Record the structure or prop inspected, its location and any mismatch. Hold a conflicting shot for correction.

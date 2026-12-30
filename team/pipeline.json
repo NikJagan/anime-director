@@ -3,7 +3,7 @@
  "stages": [
   {
    "name": "idea",
-   "goal": "Define the central choice, consequence and final image. Distinguish new premises from new ways to tell one story.",
+   "goal": "Define the central choice, consequence and final image. Distinguish new premises from new ways to tell one story. Confirm overall runtime, audience, art references, cast, world and available material with the director.",
    "waves": [
     [
      "reference-researcher"
@@ -22,7 +22,7 @@
   },
   {
    "name": "plan",
-   "goal": "One moment the scene exists for, and where sound helps it.",
+   "goal": "One moment the scene exists for, and where sound helps it. Allocate the full running time including pauses, opening and credits. Name the protected reaction and the sound bridge. Start sources.csv for soundtrack rights and edits.csv for versioned cut decisions.",
    "waves": [
     [
      "scene-director"
@@ -42,7 +42,7 @@
   },
   {
    "name": "script",
-   "goal": "A scene that works silently, then with the fewest lines.",
+   "goal": "A scene that works silently, then with the fewest lines. Return the read-through, humanizer changes and alternative to the director before boarding.",
    "waves": [
     [
      "screenwriter"
@@ -70,7 +70,7 @@
   },
   {
    "name": "shots",
-   "goal": "The fewest shots that carry the beats.",
+   "goal": "The fewest shots that carry the beats. Check the director-approved character and set sheets and the location map, including the preceding and following shots.",
    "waves": [
     [
      "reference-researcher"
@@ -98,10 +98,16 @@
   },
   {
    "name": "pictures",
-   "goal": "Approved boards in the film's own drawing style.",
+   "goal": "Approved boards in the film's own drawing style. Use the sheet structure and reference roles in design-sheets.md. The director chooses the look and designs.",
    "waves": [
     [
-     "layout-director"
+     "story-editor",
+     "scene-director",
+     "shot-director",
+     "space-director",
+     "layout-director",
+     "picture-editor",
+     "sound-director"
     ],
     [
      "motion-director"
@@ -144,9 +150,18 @@
   },
   {
    "name": "motion",
-   "goal": "One feasible prompt per take.",
+   "goal": "One feasible prompt per take. Run the pre-generation checks in department-checks.md. Show squeezed beats, missing sound decisions and fixes before quoting. Show pacing risks first, including bursts of cuts, before quoting. Use docs/kie.md for direct Kling.",
    "whole_film": "Before animation require an opening-to-ending script review and concept plan, including all fights, transitions and payoffs. Resolve any affected REWORK first.",
    "waves": [
+    [
+     "story-editor",
+     "scene-director",
+     "shot-director",
+     "space-director",
+     "layout-director",
+     "picture-editor",
+     "sound-director"
+    ],
     [
      "motion-director"
     ],
@@ -165,7 +180,7 @@
   },
   {
    "name": "takes",
-   "goal": "Know what each take gives you before buying another.",
+   "goal": "Know what each take gives you before buying another. Check actual time on the reaction, motion through both joins and audio sync. Run the pacing scan on the returned take and verify each flag by eye.",
    "waves": [
     [
      "style-reviewer",
@@ -185,7 +200,7 @@
   },
   {
    "name": "cut",
-   "goal": "The scene at full speed, with voices, effects, music and silence.",
+   "goal": "The scene at full speed, with voices, effects, music and silence. Compare one change against the intact benchmark. Play the full cut after local fixes. Follow references/post.md. Compare to the pinned control with original audio. Check the full dialogue pause and verify patch boundaries.",
    "waves": [
     [
      "picture-editor",

@@ -40,6 +40,23 @@ Joke beside the pain, never about it. We laugh with someone, then their real pro
 
 For a serious lead, start dry and allow one big reaction about something they care too much about.
 
+## Kind act, selfish reason
+
+Reference findings from one comic, for the joke where someone does something kind, others are moved, and then we see the selfish reason. A starting point, not a formula. The film's director decides.
+
+| Finding | Check |
+|---|---|
+| Show what they want before the kindness. The turn confirms a suspicion | Stop before the turn and ask a new viewer what this person wants |
+| Turn the kind word itself. Same subject, new meaning | Underline the word both lines share. None means the turn has changed the subject |
+| One personal gain that we can picture | Can it be drawn in one picture, with no sum to do? |
+| Play the kindness straight, and make it real | Somebody is really better off |
+| Someone else does the praising. One melts, one stays flat in a word or two | The kind person never praises themselves |
+| Keep the turn short, with the gain at the end | 3 to 14 words in the examples. Test the word order again in the spoken language |
+| Cut to the result. Nobody explains | The next picture proves the gain |
+| Later uses change one thing | Reason first, a backfire, or another person does it |
+
+In four of the six examples the selfish line is a thought that nobody hears. That saves the kind face, and there are no lips to match. The louder the build-up, the clearer the line has to be. A comic can't show timing, so nothing here says how long to hold.
+
 ## Sound and music
 
 Play it with voices only first. If it needs a sting to be funny, fix the picture or the timing. A sudden stop in background noise is often the best cue.

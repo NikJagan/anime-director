@@ -95,7 +95,7 @@ def shots(path):
         elif inside and cells[0] and not re.fullmatch(r":?-+:?", cells[0]):
             rows.append(cells[0].strip("* "))
     if not rows:
-        raise ValueError(f"No shots found in {path.name}. The first column of the table must be called Shot.")
+        raise ValueError(f"No shots found in {path.name}. Add a named row under the Shot column before checking references.")
     return rows
 
 

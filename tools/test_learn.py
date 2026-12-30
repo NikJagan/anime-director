@@ -192,9 +192,10 @@ class LoopTests(unittest.TestCase):
         folder = self.film / "Scenes/one/face"
         folder.mkdir(parents=True)
         (folder / "prompt.txt").write_text("A face", encoding="utf-8")
-        make_image.write(folder / "settings.json", {"size": "1536x864", "quality": "high", "for": "design"})
+        make_image.write(folder / "settings.json", {"size": "1536x864", "quality": "high", "for": "design",
+            "studio": {key: "Fixture evidence " + key for key in make_image.studio.prompt_notes()}})
         for role in make_image.REVIEWERS:
-            make_image.review(folder, role, "PASS", "separate agent", "fine")
+            make_image.review(folder, role, "PASS", "separate agent " + role, "fine")
 
         def fake(prompt, where, images, **options):
             (Path(where) / "take-01.png").write_bytes(b"picture")
