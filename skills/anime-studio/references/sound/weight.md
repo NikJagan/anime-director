@@ -36,6 +36,10 @@ A sharp fracture followed by rolling debris may carry a ground break by itself. 
 
 One ground break our director kept: it starts 3 frames before the event, the rest of the film steps down about 4 dB for it and is back 7 frames later. A starting point to listen to, on a shot where the ground really breaks.
 
+## Over a song
+
+When a director misses the effects, raising the effects track isn't enough. Measure the finished mix at each hit and compare it with the version they turned down. In the teaser one director kept, the whole mix was about 3 dB louder at the palm strike and the sword, and 9 to 11 dB louder above 1.5 kHz when the armour locked and the foot came down. The song stepped back 2 to 5 dB under each hit and came straight back. Another version raised the effects 6 to 10 dB and left the song alone. Three of its four hits changed by less than 1 dB.
+
 ## Filling a whole fight
 
 - A quiet action is not a gap by itself. Pick the one or two moments the story turns on, and leave the rest to the music and the existing mix. Offer more only when the director asks.

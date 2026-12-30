@@ -98,8 +98,8 @@ When a director says a passage is rushed, the first new version is usually too c
 | What was wrong | Turned down | Kept |
 |---|---|---|
 | A joke "a bit fast" | 5 seconds | 8 seconds. The look, the thing she looks at, the silence before the dry line, the blank face and the tongue all got more |
-| Four lines after a fight, too close together | 0.2, 0.4, 0.8 and 1.0 seconds of silence between them | 0.9, 1.5, 1.5 and 4.0 seconds. The whole passage went from 23 to 31 seconds |
-| No breath between the last blow and the next line | 1.8 seconds. Then 2.2, with three cuts in it | 2.8 seconds in one shot |
+| Five lines after a fight, too close together | 0.2, 0.4, 0.8 and 1.0 seconds of silence between them | 0.9, 1.5, 1.5 and 4.0 seconds. The whole passage went from 23 to 31 seconds |
+| No breath between the last blow and the next line | 2.2 seconds with three cuts in it, then 1.8 with one | 2.8 seconds, most of it one shot of the recovery |
 | A line that began in the middle of a slash | 0.2 seconds after the cut | 0.8 seconds, once the fighter had straightened up |
 
 So the passages grew by a third to a half and more, and no voice was slowed.
