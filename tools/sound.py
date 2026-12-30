@@ -94,9 +94,9 @@ def clicks(path, least=22, rate=24000, step=120):
 
 
 def begins(heard, when, reach=.5):
-    """Where the sharpest rise near this moment starts, and how far it stands above the quarter second before.
+    """Where the sharpest rise near this moment starts, where it is steepest, and how far it stands above the quarter second before.
 
-    A whoosh grows. So walk back from its steepest place to where it leaves the calm before it."""
+    A whoosh grows, and a swing leads into a blow. So walk back from the steepest place to where the sound leaves the calm before it."""
     second, best = RATE // SLICE, (0, 0)
     for place in range(max(round((when - reach) * second), 1), min(round((when + reach) * second), len(heard))):
         before = heard[max(place - second // 4, 0):place]
@@ -107,7 +107,7 @@ def begins(heard, when, reach=.5):
     calm = statistics.median(heard[max(place - second // 2, 0):max(place - second // 5, 1)])
     while place > 1 and heard[place - 1] > calm + 3 and heard[place - 1] < heard[place] + 1:
         place -= 1
-    return place / second, best[0]
+    return place / second, best[1] / second, best[0]
 
 
 def talking(voice):
@@ -326,13 +326,17 @@ def main():
     if args.hits:
         heard, found = levels(args.file), []
         for when in beats.typed(args.hits):
-            start = begins(heard, when)
-            print(f"{beats.show(when)}  " + (f"A sound starts at {beats.show(start[0])}, {start[1]:.0f} dB above what was there" if start else
-                                             "No sound starts suddenly within half a second of it"))
-            found += [beats.show(start[0])] if start else []
+            near = begins(heard, when)
+            if not near:
+                print(f"{beats.show(when)}  No sound starts suddenly within half a second of it")
+                continue
+            start, loud, rise = near
+            print(f"{beats.show(when)}  A sound starts at {beats.show(start)}" + (f" and gets loud at {beats.show(loud)}" if loud - start > .03 else "") +
+                  f", {rise:.0f} dB above what was there")
+            found.append(beats.show(loud))
         if found:
-            print(f'See the frames around them, with a new folder: python tools/frames.py joins "{args.file}" FOLDER --cuts {",".join(found)}\n'
-                  "The yellow line is the start of the sound. Does the hit, the step or the door land there?")
+            print(f'See the frames around them, with a new folder: python tools/frames.py joins "{args.file}" FOLDER --cuts {",".join(dict.fromkeys(found))}\n'
+                  "The yellow line is where it gets loud. Does the hit, the step or the door land there?")
         return
     picture = frames.fresh(frames.outside(args.picture)) if args.picture else None
     chart = frames.fresh(frames.outside(args.map)) if args.map else None
@@ -343,6 +347,7 @@ def main():
                                            capture_output=True, text=True).stdout.strip():
         cuts, length = beats.cuts_of(args.file, listed=args.cuts)
         beats.warn_cuts(cuts, length, args.cuts)
+        length *= length > 1  # The cover of a song is no film.
     elif args.cuts:
         raise ValueError("--cuts needs a video with a picture. Leave it out for a sound file.")
     if chart:

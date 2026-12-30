@@ -1,9 +1,12 @@
+import contextlib
+import io
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import frames
 import sound
@@ -121,12 +124,20 @@ class SoundTests(unittest.TestCase):
         path = self.make("hits", "anoisesrc=a=0.003:s=2,volume=40:enable='between(t,1.5,1.7)+between(t,3,3.1)'")
         heard = sound.levels(path)
         for when, starts in ((1.4, 1.5), (1.8, 1.5), (3.2, 3)):
-            place, rise = sound.begins(heard, when)
+            place, loud, rise = sound.begins(heard, when)
             self.assertAlmostEqual(place, starts, delta=.03)
+            self.assertAlmostEqual(loud, starts, delta=.03)
             self.assertGreater(rise, 20)
         self.assertIsNone(sound.begins(heard, 2.4))
         grows = [-35.0] * 100 + [-30.0, -26.0, -22.0, -19.0, -16.0, -14.0] + [-14.0] * 50  # A whoosh over music starts at 2.0, not where it is steepest.
         self.assertAlmostEqual(sound.begins(grows, 2.1)[0], 2, delta=.021)
+        swing = [-60.0] * 100 + [-50.0 + step for step in range(15)] + [-8.0] * 5 + [-20.0] * 50  # The blow lands at 2.3, after a swing.
+        self.assertEqual(sound.begins(swing, 2.2)[:2], (2, 2.3))
+        with mock.patch.object(sound, "levels", return_value=swing), mock.patch.object(sys, "argv", ["sound.py", str(path), "--hits", "2.2"]), \
+                contextlib.redirect_stdout(io.StringIO()) as text:
+            sound.main()
+        self.assertIn("starts at 0:02.00 and gets loud at 0:02.30", text.getvalue())
+        self.assertIn("--cuts 0:02.30\n", text.getvalue())
         done = subprocess.run([sys.executable, str(Path(sound.__file__)), str(path), "--hits", "0:01.6,0:02.4"], capture_output=True, text=True, encoding="utf-8")
         self.assertIn("0:01.60  A sound starts at 0:01.50", done.stdout, done.stderr)
         self.assertIn("0:02.40  No sound starts suddenly", done.stdout)
@@ -147,6 +158,14 @@ class SoundTests(unittest.TestCase):
     def test_the_weakest_moment_is_a_loud_one(self):
         whole, phone = {"threes": [(3, -20), (6, -21), (9, -50)]}, {"threes": [(3, -21), (6, -26), (9, -90)]}
         self.assertEqual(sound.weakest(whole, phone), (5, 3))  # A phone loses 40 dB of the quiet part, and nobody misses it.
+
+    def test_a_song_with_a_cover(self):
+        song = self.folder / "song.m4a"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anoisesrc=a=0.1:d=4", "-f", "lavfi", "-i", "testsrc=s=64x64:r=25:d=0.04", "-map", "0", "-map", "1",
+                        "-c:a", "aac", "-c:v", "mjpeg", "-pix_fmt", "yuvj420p", "-disposition:v:0", "attached_pic", str(song)], check=True)
+        done = subprocess.run([sys.executable, str(Path(sound.__file__)), str(song)], capture_output=True, text=True, encoding="utf-8")
+        self.assertIn("Loudness", done.stdout, done.stderr)
+        self.assertNotIn("The picture ends", done.stdout)
 
     def test_a_sound_that_stops_before_the_picture(self):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=64x36:r=12:d=4", "-f", "lavfi", "-i", "anoisesrc=a=0.3:s=3:d=2",

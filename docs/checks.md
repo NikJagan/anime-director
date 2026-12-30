@@ -25,7 +25,7 @@ Log each case with `tools/learn.py`, so a failure that returns shows up in the r
 | Figures drift, angles hide the key moment | Space director | 3D scene with real distances and pictures of each chosen angle |
 | Music arrives after the edit and fights the lines | Music director | Cue sheet agreed at the plan, with start, end and reason |
 | Music starts, dips, repeats or changes where nobody planned it | Music director | The map and the list from `tools/sound.py CUT --music MUSIC --map NEW.png --cues cues.csv`, then ten seconds across each change heard by the director |
-| An effect lands before or after its picture | Sound designer | `tools/sound.py CUT --hits 0:12.3` gives the start of the sound, and the frames around it show the contact |
+| An effect lands before or after its picture | Sound designer | `tools/sound.py CUT --hits 0:12.3` gives the moment the sound starts and the moment it gets loud, and the frames around it show the contact |
 | Stale approval, unsupported prompt or unexpected charge | Production supervisor | Matching version and settings, available evidence and approved ceiling |
 
 A plan is advisory. Evaluate results separately. A strong average cannot cancel a wrong identity, failed contact or missing authorization.

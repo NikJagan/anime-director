@@ -40,8 +40,13 @@ def clock(value):
 
 
 def typed(text):
-    """Times written in one go, with commas or spaces between them."""
-    return [clock(one) for one in re.split(r"[,;\s]+", str(text).strip(" ,;"))]
+    """Times written in one go. With spaces or semicolons between them, a comma inside a time is a decimal point."""
+    parts = re.split(r"[\s,;]*[;\s][\s,;]*", str(text).strip(" ,;"))
+    if len(parts) == 1:
+        parts = parts[0].split(",")
+        if any(":" in one for one in parts) and any(one.isdigit() for one in parts):  # Is 0:02,1 one time or two?
+            raise ValueError(f"Write every time the same way, such as 0:02.1,0:05.4. Not this: {text}")
+    return [clock(one) for one in parts]
 
 
 def show(seconds):
@@ -75,7 +80,7 @@ def load(path):
         if row["end"] <= row["start"]:
             raise ValueError(f"Row {number}: end must be after start")
         if row["kind"] not in KINDS:
-            raise ValueError(f"Row {number}: kind must be one of " + ", ".join(sorted(KINDS)) + ". An empty place is a hold.")
+            raise ValueError(f"Row {number}: kind must be one of " + ", ".join(sorted(KINDS)) + ". Use hold for a place with nobody in it.")
         row["key"] = row["key"].lower() in {"y", "yes", "1", "key", "x"}
         rows.append(row)
     if not rows:
@@ -335,8 +340,8 @@ def said(text):
 def spoken(listed, typed, duration):
     """The lines of a film, from a file or typed into the command. A list that can't belong to this film is refused."""
     if not listed and not typed:
-        raise ValueError('Which words are said, and when? Give a beats.csv or an .srt. Without one, read the subtitles on a shot sheet, or ask the director, and '
-                         'type every line as --line "0:08.5-0:09.3 You look tired." with KEY before the words that matter most.')
+        raise ValueError('Which words are said, and when? Give a beats.csv or an .srt. Without one, run frames.py shots with --every 0.25 to see when each '
+                         'subtitle comes and goes, or ask the director. Then type every line as --line "0:08.5-0:09.3 You look tired." with KEY before the words that matter most.')
     lines = sorted([said(text) for text in typed or []] + (lines_of(listed) if listed else []))
     late = [line for line in lines if line[0] >= duration]
     if late or not lines:

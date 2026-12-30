@@ -26,7 +26,7 @@ TEMPLATE = {
 
 
 TIMES = r"(\d+(?::\d\d)?(?:[.,]\d+)?)\s*s?\s*(?:[–—-]|to)\s*(\d+(?::\d\d)?(?:[.,]\d+)?)\s*s?\b"
-OPENS = re.compile(r"^[\s>*•#|\[(-]*(?:\d+[.)]\s+)?(?:(?:shot|cut|beat|panel)\s*\d+\s*[:.,\[(-]*\s*)?" + TIMES, re.I | re.M)  # A line of the prompt that begins with its times.
+OPENS = re.compile(r"^[\s>*•#|\[(-]*(?:\d+[.)]\s+)?(?:(?:shot|cut|beat|panel)\s*\d+\s*[:.,\[(-]*\s*)?" + TIMES + r"(?!\s*(?:mm|fps)\b)", re.I | re.M)  # A line that begins with its times. A 35-50 mm lens is none.
 WITHIN = re.compile(r"\bfrom\s+" + TIMES, re.I)
 
 
@@ -78,7 +78,7 @@ def timing(folder, spec):
 def read_against(prompt, rows, seconds):
     """What the beat sheet asks for and the prompt doesn't say. In our clips a pause without its own seconds came back as about half a second."""
     ranges = [tuple(map(beats.clock, found)) for found in OPENS.findall(prompt)]
-    ranges = [(start, end) for start, end in ranges if start < min(end, seconds)]  # A 35-50 mm lens is no time.
+    ranges = [(start, end) for start, end in ranges if start < end]
     if not ranges and not WITHIN.search(prompt):
         return [(0, "I can't read any times in the prompt. Start a new line for every beat with its times, such as 0.00-2.00")]
     found, reached = [], 0
@@ -97,7 +97,7 @@ def read_against(prompt, rows, seconds):
             found.append((row["start"], f"The {row['kind']} to {row['end']:.2f} has no time range of its own in the prompt, so it may come back as half a second"))
 
     def plain(text):
-        return " ".join(re.findall(r"\w+", text.casefold()))
+        return " ".join(re.findall(r"[^\W_]+", text.casefold()))
     said, lines = f" {plain(prompt)} ", [row for row in rows if row["kind"] == "line" and plain(row["text"])]
     missing = [row for row in lines if f" {plain(row['text'])} " not in said]
     if missing and len(missing) == len(lines):

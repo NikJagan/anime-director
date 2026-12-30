@@ -112,6 +112,8 @@ def louder(old, new, runs, rate):
             if before is not None and now is not None and max(before, now) > -50:
                 measured.append((here / rate + step / 2, there / rate + step / 2, now - before))
     usual = statistics.median(change for *_, change in measured) if measured else 0
+    if sum(abs(change) < abs(usual) / 2 for *_, change in measured) > len(measured) / 10:
+        usual = 0  # A tenth of the film kept its level, so it isn't the whole film that is louder.
     found = []
     for when, now, change in measured:
         change -= usual
@@ -176,7 +178,7 @@ def main():
         if abs(usual) >= 1.5:
             print(f"The whole new one is about {abs(usual):.0f} dB {'louder' if usual > 0 else 'quieter'}. What follows leaves that out.")
         if part > .4:
-            print(f"The same pictures sound different for {part:.0%} of the time. That is another song or mix, so listen to all of it.")
+            print(f"The same pictures sound different for {part:.0%} of the time. That is another song or mix, or the same sound out of step with the picture. Listen to all of it.")
         if found:
             print("The same picture, but the sound changed:")
         for start, there, lasts, change in sorted(sorted(found, key=lambda item: -abs(item[3]))[:10]):

@@ -53,6 +53,7 @@ class FollowTests(unittest.TestCase):
         self.assertEqual(louder([-20.0] * 200), ([], 0, 10))  # The whole film is louder, so nothing in it stands out.
         self.assertEqual(louder([-30.0] * 150 + [-28.0] * 50)[0], [])
         self.assertEqual(louder([-30.0] * 150 + [-26.0] * 50)[0], [(3, 3, 1, 4)])
+        self.assertEqual(louder([-30.0] * 75 + [-24.0] * 125), ([(1.5, 1.5, 2.5, 6)], .625, 0))  # More than half of it, but not the whole film.
 
 
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")

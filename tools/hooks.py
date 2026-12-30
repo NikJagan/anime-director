@@ -20,7 +20,7 @@ APPROVE = re.compile(r"((spend|learn|benchmarks)\.py[\"']?|-m\s+(spend|learn|ben
 PROVIDER = re.compile(r"\bkie\.ai|klingai\.com|fal\.run|replicate\.com|higgsfield\.ai|runwayml\.com|lumalabs\.ai|minimax\.io|elevenlabs\.io|"
                       r"api\.openai\.com/v1/(images|videos|audio)|(generativelanguage|aiplatform)\.googleapis\.com|volces\.com|byteplus|bfl\.(ai|ml)|"
                       r"wavespeed\.ai|stability\.ai|suno(api)?\.(ai|com|org)|\bx\.ai|pixverse\.ai|openrouter\.ai|vidu\.(com|cn)|ideogram\.ai|leonardo\.ai|krea\.ai", re.I)
-SENDS = re.compile(r"(\b|-X)POST\b|\s-T\s|--upload-file|--data|--json|\s-[a-z]*d[\s@'\"{]|\s-F[\s'\"]|\s-Body\b", re.I)
+SENDS = re.compile(r"(\b|-X)POST\b|--upload-file|--data|--json|--form|(?-i:\s-[a-zA-Z]{0,4}[dTF][\s@'\"{])|\s-Body\b", re.I)  # curl's -T sends a file, FFmpeg's -t is a length.
 LIBRARY = re.compile(r"\breplicate\.(run|predictions)|\bfal_client\b|\b(images|videos|speech)\.(generate|create|edit)\(|\bgenerate_(images|videos)\(|"
                      r"\bopenai\s+(images|videos|audio)\b|\bhiggsfield(/cli)?\s+generate\b", re.I)
 KEYED = re.compile(r"Authorization|Bearer|x-api-key|api[_-]?key|[?&]key=", re.I)

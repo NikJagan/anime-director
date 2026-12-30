@@ -16,7 +16,7 @@ Look at what the director typed with this command.
 > 5. Ask one specialist: for an idea, a character, a camera angle, music, a poster
 > 6. Set up this computer
 >
-> Nothing is sent, made or paid for without your yes.
+> I ask before anything goes to another service or costs money.
 
 **One part of the studio**, such as "sound cut.mp4" or "a poster". Follow only that page, and leave the rest closed:
 

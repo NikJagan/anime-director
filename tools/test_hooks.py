@@ -53,7 +53,7 @@ class SpendTests(unittest.TestCase):
         for command in ("curl -sd @job.json https://api.replicate.com/v1/predictions", "cat > job.json <<EOF\n{}\nEOF\ncurl https://api.bfl.ai/v1/flux -d @job.json",
                         "python - <<'PY'\nimport requests\nrequests.post('https://api.stability.ai/v2beta/x', files=f)\nPY",
                         """python -c "import replicate; replicate.run('kling', input={})" """, "npx @higgsfield/cli generate --prompt x",
-                        "curl -XPOST https://api.kie.ai/x", "curl -T a.png https://api.kie.ai/x", "curl https://api.sunoapi.org/v1/make -d @song.json"):
+                        "curl -XPOST https://api.kie.ai/x", "curl -T a.png https://api.kie.ai/x", "curl -sT a.png https://api.kie.ai/x", "curl -F file=@a.png https://api.kie.ai/x", "curl https://api.sunoapi.org/v1/make -d @song.json"):
             self.assertEqual(self.verdict(shell(command)), "deny", command)
 
     def test_a_key_sent_to_a_service_nobody_listed(self):
@@ -70,7 +70,8 @@ class SpendTests(unittest.TestCase):
         self.assertEqual(self.verdict({"tool_name": "mcp__studio__generate_video", "tool_input": {}}, "codex"), "deny")
 
     def test_normal_work_is_left_alone(self):
-        for command in ('cp "Music/suno theme.wav" "Post/theme.wav"', 'python tools/film.py note "Post work" "The Suno song now starts at 0:12"',
+        for command in ('ffmpeg -i "https://v15-kling.klingai.com/a/take.mp4" -t 5 -f mp4 take.mp4', "curl -f -o take.mp4 https://v15-kling.klingai.com/a/take.mp4",
+                        "Invoke-RestMethod -Method Get -Uri https://api.kie.ai/api/v1/jobs/recordInfo", 'cp "Music/suno theme.wav" "Post/theme.wav"', 'python tools/film.py note "Post work" "The Suno song now starts at 0:12"',
                         "git status", "python tools/spend.py show prompt.txt", "python tools/studio.py check",
                         "ffmpeg -i a.mp4 b.mp4", "rg createTask docs", 'grep -rn "api.kie.ai" tools | grep POST',
                         "curl -o clip.mp4 https://v3.fal.run/files/videos/abc.mp4", "curl https://api.kie.ai/api/v1/jobs/recordInfo?taskId=1"):

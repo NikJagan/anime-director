@@ -473,9 +473,12 @@ Shot 2 (2.0-3.5s): his face. Nobody speaks.
         self.assertIn("not in the prompt word for word: I missed the last train!", says(good.replace("the last", "my")))
         self.assertIn("None of the lines", says("A silent clip. From 2 to 3.5 he looks at her."))
         self.assertNotIn("reaction", says("A silent clip. From 2 to 3.5 he looks at her."))
-        for change in (("0.00–2.00. Wide", "1. 0-2 s: Wide"), ("0.00–2.00. Wide", "## 0-2 s\nWide"), ("A 35-50 mm feel", "\n35-50 mm lens")):
+        for change in (("0.00–2.00. Wide", "1. 0-2 s: Wide"), ("0.00–2.00. Wide", "## 0-2 s\nWide"), ("A 35-50 mm feel", "\n35-50 mm lens"),
+                       ('"I missed the last train!"', "_I missed the last train!_")):
             self.assertEqual(says(good.replace(*change)), "", change)  # Other ways to write the same thing.
         self.assertIn("can't read any times", says("She turns. He looks at her."))
+        long = " / ".join(text for _, text in motion.read_against("0-5 s Wide.\n5-10 s She turns.\n10-15 s She runs.", [row(0, 5, "action"), row(5, 10, "action")], 10))
+        self.assertIn("The order is for 10 seconds", long)  # Five seconds more than we pay for.
         self.assertIn("nothing from here to 2.30", says(good.replace("2.0-3.5s", "2.3-3.5s")))
         self.assertIn("reaction to 3.50 has no time range", says(good.replace("Shot 2 (2.0-3.5s): his face.", "2.0-2.5 His face.\n2.5-3.5 She leaves.")))
         self.assertIn("word for word: Go.", " / ".join(text for _, text in motion.read_against(good + "\nHer hand looks good.", [*rows, row(4, 5, "line", "Go.")], 5)))

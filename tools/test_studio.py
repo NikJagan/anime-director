@@ -144,7 +144,11 @@ class BeatTests(unittest.TestCase):
         self.assertEqual(beats.checked_times("0:05.4, 0:02.1"), [2.1, 5.4])
         with self.assertRaisesRegex(ValueError, "Not this: soon"):
             beats.checked_times("soon")
-        self.assertEqual(beats.checked_times("0:02.1 0:05.4,"), [2.1, 5.4])
+        for text in ("0:02.1 0:05.4,", "0:02.1,0:05.4", "0:02.1, 0:05.4", "0:02,1; 0:05,4", "0:02,1 0:05,4", "2.1,5.4", "5.4;2.1"):
+            self.assertEqual(beats.checked_times(text), [2.1, 5.4], text)
+        self.assertEqual(beats.checked_times("2,5"), [2, 5])
+        with self.assertRaises(ValueError):
+            beats.checked_times("0:02,1,0:05,4")  # Two times or four? Better to ask.
         self.assertEqual([beats.clock(text) for text in ("12.3", "12,3", "0:12.3", "1:02:03", ".5")], [12.3, 12.3, 12.3, 3723, .5])
         for text in ("abc", "inf", "-3", "1.2.3", "00:00:01:12", ""):
             with self.assertRaisesRegex(ValueError, "as seconds or m:ss", msg=text):
