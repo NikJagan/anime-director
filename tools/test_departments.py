@@ -91,6 +91,14 @@ class Departments(unittest.TestCase):
         plain = [re.sub(r"\[([^\]]*)\]\([^)]*\)|[*`]", r"\1", head) for head in heads]
         return {re.sub(r"[^\w\- ]", "", head.lower()).replace(" ", "-") for head in plain}
 
+    def test_the_guide_names_everybody(self):
+        """People choose who to ask from this page. A new or renamed role has to appear in it."""
+        guide = (studio.ROOT / "docs/who-does-what.md").read_text(encoding="utf-8")
+        for role in studio.ROLES:
+            self.assertIn(f"| **{role.replace('-', ' ').capitalize()}** |", guide)
+        for page in (guide, (studio.ROOT / "README.md").read_text(encoding="utf-8")):
+            self.assertRegex(page, rf"\b{len(studio.ROLES)}\b")
+
     def test_the_first_pages_stay_short(self):
         """Every session loads some of these. They grow with each good idea, and nobody notices."""
         for page, most in {"README.md": 5_000, "AGENTS.md": 11_600, "docs/first-run.md": 10_500, "skills/anime-studio/SKILL.md": 13_400}.items():

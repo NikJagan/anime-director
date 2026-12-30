@@ -8,6 +8,20 @@ From the toolkit root, run `python tools/film.py use "../My film"` once with the
 
 For setup trouble run `python tools/film.py setup` and `python tools/studio.py check`. Check Python 3.11+, Git, hidden folders and the [host instructions](first-run.md). A missing media tool can wait until you need its feature. For a changed roster, follow [sync instructions](departments.md#change-the-team). For a recurring production issue, see [what to inspect](checks.md).
 
+## Do by hand what the studio does while you talk
+
+You can run these yourself, but you don't have to.
+
+```sh
+python tools/film.py demo                                  # practise, then throw it away
+python tools/film.py new "../My film" "Last train"         # an empty folder, or one with your drawings in it
+python tools/film.py intake                                # the next open question
+python tools/film.py answer Runtime "45 seconds, on phones"   # add --open when it isn't decided yet
+python tools/film.py scene "Platform" --type dialogue      # working pages for one scene
+python tools/film.py status                                # where we are and what comes next
+python tools/film.py note "Platform" "Dusk is chosen. Runtime open." --by "Studio"
+```
+
 ## Write and time a scene
 
 `python tools/film.py scene "Platform" --type dialogue` makes a folder for a scene, with the [beat sheet](../templates/beats.csv), the [shot list](../templates/shots.md) and the [scene page](../templates/scene.md) in it. Mark the beats that matter most with `y` in the `key` column, then:

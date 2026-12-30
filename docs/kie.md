@@ -1,12 +1,14 @@
 # Generate a Kling take directly from the studio
 
+The procedure the studio follows. To make a clip yourself, start with [Make a clip with Kling](kling.md).
+
 Codex or Claude Code can prepare a local preview, open a confirmation window, upload approved pictures, submit one job, monitor it and save the original MP4. Use the same host for the full session. You do not need to paste a prompt into a video website.
 
 ## Set up once
 
 Use your own [Kie account](https://kie.ai/api-key) and a dedicated key. Set a provider spending limit if available. Set **KIE_API_KEY** in the private environment of the process running the host. Do not enter it into chat, a project file, a command argument or a screenshot. Restart the host after changing its environment. The toolkit uses Python 3.11+ and its standard library.
 
-For a one-session setup, open a terminal in the toolkit root. On PowerShell 7 run `$env:KIE_API_KEY = Read-Host 'Kie key' -MaskInput`. On Bash run `read -rs -p 'Kie key: ' KIE_API_KEY` followed by `export KIE_API_KEY`. Enter the secret only at the hidden terminal prompt. Start `codex` or `claude` from that same shell. Close it after use. For a desktop host, use its secure environment settings or launch it from that shell. An already running instance may still have the old environment.
+For a one-session setup, open a terminal in the toolkit root. On PowerShell run `$env:KIE_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Kie key' -AsSecureString)).Password`. In a Mac or Linux terminal run `printf 'Kie key: '; read -rs KIE_API_KEY; export KIE_API_KEY` as one line. Enter the secret only at the hidden terminal prompt. Start `codex` or `claude` from that same shell. Close it after use. For a desktop host, use its secure environment settings or launch it from that shell. An already running instance may still have the old environment.
 
 Run `python tools/film.py setup` to check presence locally. Ask the host to run `python tools/kie.py balance` to check the account. This contacts Kie and sends no footage. Never print the environment to diagnose a missing key.
 

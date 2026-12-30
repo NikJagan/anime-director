@@ -1,6 +1,20 @@
 # Your first session
 
-You need Claude Code or Codex, and an idea, a drawing or a clip. Claude Code needs a [paid Claude plan](https://code.claude.com/docs/en/setup), Codex comes with ChatGPT. The first session needs no other account, no key and no extra money. Plan about half an hour. You end with your main choices and a plan for the first pictures.
+The quickest start is to paste [the prompt from the front page](../README.md#start). If that showed you the menu, go on with [step 4](#4-answer-seven-questions).
+
+You need Claude Code or Codex, and an idea, a drawing or a clip. Claude Code needs a [paid Claude plan](https://code.claude.com/docs/en/setup), Codex comes with ChatGPT. The first session needs no other account and no extra money. It takes about half an hour, and you leave with your main choices and a plan for the first pictures.
+
+```mermaid
+flowchart TD
+  a{Pasted the prompt?}
+  a -->|no| c[1. Get the studio]
+  c --> d[2. Open it with your film folder]
+  d --> e[3. Say hello]
+  a -->|yes, I see the menu| f[4. Answer seven questions]
+  a -->|yes, but it got stuck| g[See: When something is off]
+  e --> f
+  f --> h[5. Go through the seven steps]
+```
 
 ## 1. Get the studio
 
@@ -26,17 +40,17 @@ Give it a second folder for your film, next to the studio. Films never go inside
 mkdir "../My film"
 ```
 
-Then start your app with both folders. In a desktop app, open **anime-studio** and add the film folder.
+Start your app with both. In a desktop app, open **anime-studio** and add the film folder.
 
 | Claude Code | Codex |
 |---|---|
 | `claude --add-dir "../My film"` | `codex --add-dir "../My film"` |
 
-The app asks whether you trust the folder. The studio brings [a few small checks](tools.md#checks-that-run-by-themselves) that run by themselves, and one of them asks you before a paid call. Codex asks you to approve each one under `/hooks`.
+The app asks if you trust the folder. The studio brings [a few small checks](tools.md#checks-that-run-by-themselves) that run by themselves. One of them stops a paid call until you say yes. In Codex approve them under `/hooks`, and again after an update changes them. Until then they don't run.
 
 ## 3. Say hello
 
-Type `/anime-studio` in Claude Code, `$anime-studio` in Codex, or `@anime-studio` in the ChatGPT app. You get a short menu. To begin a film straight away, paste this:
+Type `/anime-studio` in Claude Code, `$anime-studio` in Codex, or `@anime-studio` in the ChatGPT app. You get a short menu. To begin a film, paste this:
 
 > Guide me through my first film. Ask one question at a time. I have [an idea, a drawing, a clip]. Upload nothing, and stop before making pictures.
 
@@ -44,21 +58,21 @@ To go on with a film you already have:
 
 > Carry on with my film in [folder]. Tell me which cut you found and what is still open.
 
-Nothing in an existing film is overwritten. A second chat can do a small check meanwhile, but let only one of them change the film. The work stops when your computer sleeps.
+Nothing in an existing film is overwritten. Let only one chat at a time change the film.
 
 ## 4. Answer seven questions
 
 | | The studio asks | Why it comes early |
 |---|---|---|
 | **Runtime** | How long is the whole film, titles and credits too? Where will people watch it, and is it wide or upright? | Everything else has to fit in it, and every picture is drawn in that shape |
-| **Story** | Who do we follow, what changes, what do we see first, and what does the last picture leave us feeling? | The ending decides what the first minute is for |
-| **Look** | How should it be drawn, and what should it never look like? | Two or three pictures you like say more than words |
-| **Cast** | Who matters, and what does each one want? | A want gives every line a reason |
-| **World** | Which places come back? | A place you return to needs a map |
-| **Sound** | Which language? Where should music lead, and where silence? | Music added at the end fights the voices |
-| **Tools and limits** | What is the most you will spend, and may anything leave this computer? | A limit is not a yes to spend it |
+| **Story** | Who do we follow, what changes, what do we see first, and what does the last picture leave us feeling? | The opening has to set up the ending |
+| **Look** | How should it be drawn, and what should it never look like? | Every picture gets drawn this way. Bring two or three you like |
+| **Cast** | Who matters, and what does each one want? | The lines are written from what each person wants |
+| **World** | Which places come back? | The studio draws a map, so doors and windows stay where they are |
+| **Sound** | Which language? Where should music lead, and where silence? | Music that comes in at the end often covers the voices |
+| **Tools and limits** | What is the most you will spend, and may anything leave this computer? | The studio plans within it, and still asks before each payment |
 
-"I don't know yet" is a good answer. The studio then shows you two options, goes on and comes back to it. Start with a character or a picture if that is what you have, and put your drawings, clips and script into the new film folder.
+"I don't know yet" is a good answer. The studio then shows you two options, goes on and comes back to it. Put your drawings, clips and script into the new film folder.
 
 ## 5. Go through the seven steps
 
@@ -67,7 +81,7 @@ Nothing in an existing film is overwritten. A second chat can do a small check m
 | **Idea** | Two or three stories that cost the hero something different | Which one, and the moment each scene is for | `/anime-ask` three ideas about a lighthouse |
 | **Script** | The lines, read aloud with a clock | Which lines stay | `/anime-script-check` |
 | **Look** | One finished picture, then people, places and colours | The style, each person, each place | `/anime-ask` a sheet for my hero |
-| **Storyboard** | A rough reel with grey cards and your voice, then the boards | The timing first, the pictures second | `/anime-board` |
+| **Storyboard** | A rough reel with grey cards and your voice, then the boards | The timing first, the pictures second | `/anime-ask` a rough reel, then `/anime-board` |
 | **Rough cut** | The boards with voices, music and silence | Whether you feel what you should feel | `/anime-pacing-check` |
 | **Animate** | The prompt, the pictures and the exact price | Each paid run, one at a time | `/anime-prompt` |
 | **Edit and sound** | The film beside the version you liked last | The cut, the mix and when it is done | `/anime-transitions-check`, `/anime-visuals-check`, `/anime-sound-check` |
@@ -76,37 +90,27 @@ You can stop after any step and come back. [How such a talk goes](../skills/anim
 
 The last column works without a film folder and without the other steps. For anything it doesn't name, type `/anime-ask` and say what you need: a camera angle, a song, a poster, a real anime example. In Codex these names start with `$`.
 
-**The rough reel is worth the most.** The fault that comes back most often is a scene that leaves no time to react, and you can hear it on grey cards before you have paid for anything. First the studio writes the lengths into the beat sheet with you. Then record yourself playing the scene, with the lines, the noises and the quiet. Put the file in the film folder and run this. Leave out `--voice` if you have no recording, and `--ratio` if your film is wide.
+**Make the rough reel before any pictures.** It is a video of plain grey cards. Each card stays as long as that shot will last, and you hear your own voice. The most common fault is a scene that leaves no time to react, and here you notice it before you have paid for anything. You need FFmpeg from now on.
+
+1. Go through the scene with the studio. It writes the seconds of every moment into a small table, the beat sheet.
+2. Play the scene yourself and record it on your phone, with the lines, the noises and the quiet. Put the file in the film folder.
+3. Say "make the rough reel with my voice", or run this with your scene's name for Platform. Leave out `--voice` if you have no recording, and `--ratio` if your film is wide.
 
 ```sh
 python tools/frames.py reel "../My film/Scenes/Platform/beats.csv" "../My film/Scenes/Platform/Boards" "../My film/Scenes/Platform/reel 1.mp4" --ratio 9:16 --voice "../My film/my voice.m4a"
 ```
 
-Turn the subtitles on and play it once to somebody who doesn't know the story. Ask only: what happened? What they missed needs more time or a clearer picture.
+If your voice is cut off at the end, the plan is too short. Give those shots more seconds and make `reel 2`. Then turn the subtitles on and play it once to somebody who doesn't know the story. Ask only: what happened? What they missed needs more time or a clearer picture.
 
 ## What does it cost?
 
-Story, script, plans, rough reels and all checks use the plan you have with Claude or ChatGPT. Finished pictures come from ChatGPT or from a picture service. Moving clips cost money. [Kling through Kie](kie.md) is built in, about $2 for ten seconds in full HD (30 December 2026). You will throw some clips away. Plan to buy two to four times the seconds you show, so about $25 to $55 for one finished minute. People who make films alone report 7 to 25 hours of work for that minute. You see the exact price first and say yes to that one clip.
+Story, script, rough reels and all checks use the plan you have with Claude or ChatGPT. Finished pictures come from ChatGPT or a picture service. Moving clips cost extra, about $25 to $55 for one finished minute with [Kling](kling.md#what-it-costs) (30 December 2026). You see the exact price first and say yes to that one clip.
 
 ## What leaves my computer?
 
-The tools run on your computer. What you type, and the pictures and frames your app looks at, go to the maker of that app, Anthropic or OpenAI, as in any talk with it. The studio asks before anything goes to another service, and once before your film goes from Claude Code to Codex.
+The tools run on your computer. What you type, and the pictures and frames your app looks at go to its maker, Anthropic or OpenAI. The studio asks before anything goes to another service, and once before your film goes from Claude Code to Codex.
 
-**Only Claude?** Everything works except making pictures through Codex. The studio writes a sheet you can paste into any picture tool, and files what you bring back. **Only Codex?** For pictures made by Codex you are one of the two people who check them.
-
-## What the studio does behind the talk
-
-You can run these yourself, but you don't have to.
-
-```sh
-python tools/film.py demo                                  # practise, then throw it away
-python tools/film.py new "../My film" "Last train"         # an empty folder, or one with your drawings in it
-python tools/film.py intake                                # the next open question
-python tools/film.py answer Runtime "45 seconds, on phones"   # add --open when it isn't decided yet
-python tools/film.py scene "Platform" --type dialogue      # working pages for one scene
-python tools/film.py status                                # where we are and what comes next
-python tools/film.py note "Platform" "Dusk is chosen. Runtime open." --by "Studio"
-```
+**Only Claude?** Everything works except making pictures through Codex. The studio writes a sheet you can paste into any picture tool, and files what you bring back. **Only Codex?** Codex shouldn't approve its own pictures alone, so the studio asks you to check each one too.
 
 ## Get a newer studio
 
@@ -141,4 +145,4 @@ No Git? Unpack the new ZIP beside the old folder and run `python tools/film.py u
 | You installed Python or FFmpeg and it is still not found | Open a new terminal, and a new session in your app. If only Codex on Windows can't run them, say yes when it asks to go outside its sandbox |
 | Anything else | `python tools/film.py setup` and `python tools/studio.py check`, then [more fixes](tools.md#resume-or-troubleshoot) or [ask](https://github.com/NikJagan/anime-studio/issues) |
 
-[Help test it](pilot.md) · [Words](words.md) · [Tools](tools.md) · [Who does what](departments.md)
+[Who does what](who-does-what.md) · [Fix a scene](fix-a-scene.md) · [Boards and prompts](prompts.md) · [Kling clips](kling.md) · [Words](words.md) · [All the tools](tools.md) · [Help test it](pilot.md)

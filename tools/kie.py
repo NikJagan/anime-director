@@ -39,7 +39,7 @@ def connect(req):
 def request(endpoint, body=None, mime="application/json"):
     key = os.environ.get("KIE_API_KEY", "").strip()
     if not key:
-        raise ValueError("Set KIE_API_KEY privately in the host environment. See docs/kie.md.")
+        raise ValueError("Set KIE_API_KEY privately in the host environment. See docs/kling.md.")
     url = UPLOAD if endpoint == "upload" else API + endpoint
     try:
         req = Request(url, data=body, headers={"Authorization": "Bearer " + key, "Content-Type": mime})

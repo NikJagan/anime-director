@@ -244,7 +244,7 @@ def setup():
             "Run these one after the other: brew unlink ffmpeg, brew install ffmpeg-full, brew link --force ffmpeg-full" if sys.platform == "darwin"
             else f"To get one that can: {beats.GET_FFMPEG}")
     yield "Chrome or Edge", browser, "pictures from the 3D scene tool"
-    yield "Kie key in environment", bool(os.environ.get("KIE_API_KEY", "").strip()), "optional, for direct Kling video. See docs/kie.md"
+    yield "Kie key in environment", bool(os.environ.get("KIE_API_KEY", "").strip()), "optional, for direct Kling video. See docs/kling.md"
     yield "yt-dlp", have("yt-dlp"), "optional, for studying a public video"
     yield "Claude Code in the terminal", have("claude", "claude.cmd"), "optional. The desktop app works without it"
     yield "Codex in the terminal", have("codex", "codex.cmd"), "optional, for pictures through your ChatGPT plan and a second opinion"
