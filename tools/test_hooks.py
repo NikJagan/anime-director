@@ -63,7 +63,7 @@ class StopTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        for name in ("tools", "team", "skills", ".claude", ".codex", ".agents"):
+        for name in ("tools", "team", "skills", "docs", ".claude", ".codex", ".agents"):
             shutil.copytree(ROOT / name, self.root / name, ignore=shutil.ignore_patterns("__pycache__", "vendor"))
         for name in ("AGENTS.md", "CLAUDE.md", "README.md"):
             shutil.copyfile(ROOT / name, self.root / name)

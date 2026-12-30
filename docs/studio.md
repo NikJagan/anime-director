@@ -1,5 +1,7 @@
 # How work moves through a production
 
+See [the production walkthrough](studio-practice.md) for evidence on layouts, rough cuts, picture replacement and sound.
+
 These are design decisions for a small agent-assisted film team. The sources describe different productions. They do not establish a universal process or an internal studio manual.
 
 ## Put someone in charge of the cut

@@ -11,7 +11,7 @@ Check pacing first when the director asks to generate. Flag crowded cuts before 
 
 ## Entry and handoff
 
-Use the [request guide](references/requests.md) on each turn. For first use follow [setup](../../docs/first-run.md) and [design sheets](references/design-sheets.md). Keep the director in the script and design loop. Before making anything, apply the relevant [department checks](references/department-checks.md) and consult matching [worked examples](references/field-notes.md). For motion use [the take procedure](references/animation.md). For a cut use [comparison trials](references/cut-trials.md) and [finishing](references/finishing.md).
+Use the [request guide](references/requests.md) on each turn and the [director review loop](references/director-loop.md) for decisions. Carry forward settled choices. Ask one useful question when a director decision is missing. For first use follow [setup](../../docs/first-run.md) and [design sheets](references/design-sheets.md). Keep the director in the script and design loop. Before making anything, apply the relevant [department checks](references/department-checks.md) and consult matching [worked examples](references/field-notes.md). For motion use [the take procedure](references/animation.md). For a cut use [comparison trials](references/cut-trials.md) and [finishing](references/finishing.md).
 
 ## Six departments
 

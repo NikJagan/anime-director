@@ -2,6 +2,12 @@
 
 Run everything from the toolkit folder with `python`. On Mac or Linux it may be `python3`.
 
+## Resume or troubleshoot
+
+From the toolkit root, run `python tools/film.py use "../My film"` once with the path to your existing film, then `python tools/film.py status`. Check the selected path, latest note, stage and open decisions. If the wrong film appears, inspect `ANIME_FILM` and `film.local.txt`. Keep footage outside the toolkit.
+
+For setup trouble run `python tools/film.py setup` and `python tools/studio.py check`. Check Python 3.11+, Git, hidden folders and the [host instructions](first-run.md). A missing media tool can wait until you need its feature. For a changed roster, follow [sync instructions](departments.md#change-the-team). For a recurring production issue, see [what to inspect](checks.md).
+
 ## Write and time a scene
 
 Copy [beats.csv](../templates/beats.csv), [shots.md](../templates/shots.md) and [scene.md](../templates/scene.md) into the film folder. Mark the beats that matter most with `y` in the `key` column, then:

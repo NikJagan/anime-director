@@ -26,3 +26,15 @@ For an existing cut, start at the affected stage. Identify the exact change and 
 Use archived packages to compare missed constraints, revision count, elapsed time and measured spend. Department names alone cost no calls. New still drafting and a fresh design can add work where these tasks were previously implicit. Reuse approved packet versions. Leave missing measurements unknown.
 
 See [studio research](studio.md) for background.
+
+## Change the team
+
+Edit [role briefs](../team/roles.json), [stage order](../team/pipeline.json) or [scene types](../team/scenes.json). Keep film-specific choices in the film folder. Run these commands from the toolkit root, inspect the diff and restart the host.
+
+```sh
+python tools/studio.py sync
+python tools/studio.py check
+python -m unittest discover -s tools
+```
+
+Sync rebuilds both hosts’ agent and skill entry points, the README roster and the [full production map](production-map.md). Edit the sources to make changes survive the next sync. See [the production studies](studio-practice.md) for why the handoffs matter.

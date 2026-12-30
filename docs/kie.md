@@ -23,7 +23,7 @@ Run `python tools/film.py setup` to check presence locally. Ask the host to run 
 5. Run `python tools/kie.py poll FOLDER --wait`. It checks the saved job every ten seconds for up to ten minutes. Repeat poll on the same folder if still processing. It never starts another generation. Confirm status and reported cost from handoff.json. Unknown charges stay unknown.
 6. Run `python tools/motion.py status FOLDER --take result.mp4`. Review the real output, detected cuts and both neighbours at speed. Record both output reviews with the returned output ID. Keep the downloaded original. Edit copies separately.
 
-## Direct routes in this pilot
+## Supported direct routes
 
 | Exact model | Input order and settings |
 | --- | --- |

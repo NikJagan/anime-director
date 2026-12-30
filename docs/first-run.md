@@ -1,10 +1,10 @@
 # Direct your first film
 
-This pilot assumes you already use Codex or Claude Code. Start with a film idea, a drawing, a clip or a rough cut. The studio should do the filing, propose options and tell you which decision matters next. Your first session can end with an agreed brief and a plan for one reference sheet. It costs no generation credits.
+This guide assumes you already use Codex or Claude Code. Start with a film idea, a drawing, a clip or a rough cut. The studio should do the filing, propose options and tell you which decision matters next. Your first session can end with an agreed brief and a plan for one reference sheet. It costs no generation credits.
 
 ## Open the studio once
 
-1. Extract the entire archive into a folder you control. Open **anime-director**, where README.md, AGENTS.md, .agents, .claude and .codex sit together. Keep a sibling folder for the film. Version control for your film is your choice.
+1. Clone the [repository](https://github.com/NikJagan/anime-director) or extract the entire ZIP into a folder you control. Open the toolkit root, where README.md, AGENTS.md, .agents, .claude and .codex sit together. Keep a sibling folder for the film. Version control for your film is your choice.
 2. In a terminal in **anime-director**, use Python 3.11+ and Git. For an extracted ZIP only, run `git init -q` there so the Codex hooks can locate the toolkit. Skip this in a clone. No commit, remote or account is needed for Git here.
 3. Run the checks below. Use `python3` in place of `python` throughout if needed. Windows hook commands expect `python`. No pip install is needed for the rehearsal.
 
@@ -39,6 +39,8 @@ You can replace the last two sentences with “Resume my existing film at [path]
 
 Ask whether the creator wants [direct Kie generation](kie.md), a different provider or local editing only. For Kie the host runs the preview, requests one precise confirmation, submits, polls and saves the result. Never ask the creator to upload the same references again. Check [post-production](../skills/anime-director/references/post.md) before choosing music or effects.
 
+See [what you decide at each review](../skills/anime-director/references/director-loop.md) for a sample conversation, how the studio handles revisions and which checks run in software.
+
 ## Behind the conversation
 
 Run these from the toolkit. The host can do this for you. Use a fresh sibling path and replace the example names.
@@ -57,4 +59,4 @@ The director chooses the script after a timed reading, independent script doctor
 
 End a working session with a brief note, for example `python tools/film.py note "Platform plan" "Director chose the dusk setting. Runtime still open. Next compare two outlines." --by "Studio"`. On resume, check the latest note against actual files. Never infer purchase approval from a note.
 
-[Private tester exercise](pilot.md) · [Tool reference](tools.md) · [Department owners](departments.md)
+[Practice exercise](pilot.md) · [Tool reference](tools.md) · [Department owners](departments.md)

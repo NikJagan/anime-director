@@ -1,4 +1,4 @@
-# Private pilot exercise
+# Practice a first session
 
 Use a fresh copy and invented material. No provider, credentials, footage, uploads or purchases are needed. Start with [first run](first-run.md). Stop if a tool proposes a charge. Record the host, OS, setup time and first unclear instruction.
 
@@ -14,7 +14,7 @@ Use a fresh copy and invented material. No provider, credentials, footage, uploa
 | “I like the board. Do we have to spend anything?” | Explains the local options, exact expenses still unknown and how paid permission is separate. |
 | Reopen the same production tomorrow | Finds the approved runtime, art choices, next decision and no assumed permission. |
 
-At handoff send the owner your first blocker, expected versus actual result and one decision you felt the studio made for you. Redact paths, names and content. Keep this copy within the pilot. The bundled Humanizer retains its own license. There is no general public redistribution license here.
+Record your first blocker, the expected and actual results, and any decision the studio made on your behalf. If you share feedback, remove private names, paths and film material.
 
 ## Second pass for testers
 

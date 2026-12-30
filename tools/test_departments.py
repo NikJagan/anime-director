@@ -1,3 +1,4 @@
+import re
 import unittest
 from unittest.mock import patch
 
@@ -16,6 +17,29 @@ class Departments(unittest.TestCase):
             self.assertIn(job["owner"], studio.department_team(key))
             self.assertIn(studio.DEPARTMENTS[key], studio.organization())
             self.assertIn(job["delivery"], studio.organization_chart())
+
+    def test_public_guides_follow_team_and_director_decisions(self):
+        front = studio.readme()
+        self.assertEqual(front.count("```mermaid"), 2)
+        for job in studio.OWNERSHIP.values():
+            self.assertIn(studio.label(job["owner"]), front)
+            self.assertIn(job["delivery"], front)
+        detail = studio.charts()
+        for stage in studio.PIPELINE:
+            self.assertTrue(stage["director"].strip())
+            self.assertIn(stage["director"], detail)
+        for path in ("AGENTS.md", "skills/anime-director/SKILL.md", "docs/first-run.md"):
+            self.assertIn("director-loop.md", (studio.ROOT / path).read_text(encoding="utf-8"))
+
+    def test_director_procedures_have_working_local_links(self):
+        root = studio.ROOT
+        pages = [root / "README.md", root / "AGENTS.md", *root.glob("docs/*.md"),
+                 root / "skills/anime-director/SKILL.md", *(root / studio.PAGES).rglob("*.md")]
+        for page in pages:
+            for link in re.findall(r"\]\(([^)\n]+)\)", page.read_text(encoding="utf-8")):
+                target = link.split("#", 1)[0].strip("<>")
+                if target and "://" not in target and not target.startswith("mailto:"):
+                    self.assertTrue((page.parent / target).exists(), f"{page.name} links to missing {target}")
 
     def test_both_hosts_get_same_assignment(self):
         rendered = dict(studio.adapters())

@@ -20,6 +20,13 @@ What carries over, what can change and what must go back to the director
 
 Before each still or motion prompt collect the six department notes and reference assignments in the package. Record the chosen benchmark, the technique taken and the difference here. Check the latest matching field notes. Estimate the time from the key beat to the next competing event.
 
+## Replacing a board or take
+
+| Version | Key event and frame | Next competing event and frame | Readable time at project fps | Voice, subtitle and music sync | Keep or revise |
+| --- | --- | --- | --- | --- | --- |
+| Approved | | | | | |
+| Candidate | | | | | |
+
 ## Both transitions
 
 | Boundary | Last and first frames | Motion, gaze and screen side | Landmark, hand, costume and state | Sound across cut | Editor evidence and decision |
