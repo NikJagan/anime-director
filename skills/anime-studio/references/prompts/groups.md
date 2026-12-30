@@ -2,7 +2,7 @@
 
 Groups are the hardest thing to ask from a video model. We looked for makers who solved it (30 December 2026). We found none who shows fifteen people each doing something else in one long anime shot, and no company that says how many people its model can move.
 
-The ones that look good all do the same: **one picture holds the whole crowd, one or two people act, and after a second or two the film cuts to a face.** The sound says how many they are.
+The crowds that look good are made alike. **One picture holds the whole crowd, one or two people act, and after a second or two the film cuts to a face.** The sound says how many they are.
 
 ## Plan it
 
@@ -21,7 +21,7 @@ The ones that look good all do the same: **one picture holds the whole crowd, on
 
 ## Cut it
 
-The shot order from one published anime, with its own times. Use it as a pattern to test.
+The shot order from one published anime, with its own times. Almost all of it was one take of 33 seconds. A close-up and two short shots came from other takes. Use it as a pattern to test.
 
 | Shot | Time | Who moves |
 |---|---|---|
@@ -62,4 +62,4 @@ See [which model for which shot](README.md#which-model-for-which-shot). Test a g
 
 ## Where this comes from
 
-[ITOKIRI, step by step](https://higgsfield.ai/@adilinthewildtempo/blogs/how-to-direct-an-insane-4-minute-ai-anime-with-kling-4-5) has the crowd picture, the prompt and the times. It is made by a company that sells access to the model. [The twelve-person sheet that went wrong](https://www.youtube.com/watch?v=KLrLrS4z7Zo&t=96). [How early TV anime used stills for crowds](https://www.tofugu.com/japan/anime-vs-cartoons/).
+[ITOKIRI, step by step](https://higgsfield.ai/@adilinthewildtempo/blogs/how-to-direct-an-insane-4-minute-ai-anime-with-kling-4-5) has the crowd picture, the prompt and the times. The company behind it sells access to the model. It says that about 7 in 10 takes of the whole film gave something usable, and gives no number for the crowd. [The twelve-person sheet that went wrong](https://www.youtube.com/watch?v=KLrLrS4z7Zo&t=96). [How early TV anime used stills for crowds](https://www.tofugu.com/japan/anime-vs-cartoons/).
