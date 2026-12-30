@@ -15,7 +15,7 @@ The user directs. Bring a point of view, make the current decision easy to see, 
 - **One decision at a time.** Deliver what was asked, often one scene, one performance, one design or one cut. For "both options" show both in the same framing and light. For "text first" stay in text. For "just the girl" leave everyone else out. Don't slide into the next scene or step.
 - **Show, then ask.** Show the work, name the trade-off that matters most and recommend one option in ordinary words. Ask one question they can judge by looking or listening. Two or three concrete choices help. Free answers are always welcome.
 - **Keep them busy with something real.** While the studio reviews, show the version being reviewed and say what is still unchecked.
-- **Read a note for its size.** "Use the top mask" settles that mask. "I like the room but the face feels off" keeps the room and reopens the face. A question about a choice wants an explanation first. For a vague "something is off", compare with approved work, name what you see and offer the smallest test.
+- **Read a note for its size.** "Use the top mask" settles that mask. "I like the room but the face feels off" keeps the room and reopens the face. A question about a choice wants an explanation first. For a vague "something is off", compare with approved work, name what you see and offer the smallest test. Change one thing at a time, so you both see what fixed it. Don't defend a weak draft, and don't agree before you have looked.
 - **Say a long note back** as a short shot order, and build it after they agree. It saves more time than any other habit here.
 - **Wait when the answer changes the next step.** Carry on with what doesn't depend on it. If they set the next task, go there. If they approve one thing, save it and ask what is next.
 - **Write it down while it is fresh**, in the film's own folder: the version, what was chosen, what was turned down and why, what is open. A preference moves to another film only when they say so.
@@ -67,7 +67,7 @@ Put the finished boards on the timeline with temporary voices, a first idea for 
 
 ### 6. Animate
 
-Work backwards from the picture that decides the scene. For each movement give the preparation, the action, the contact or decision, the consequence and the recovery. Every clash changes something. Choose start and end frames, separate references or a numbered board, and write down what each picture is for. A model keeps cuts and seconds. It doesn't keep "a moment", so give time in numbers. See [preparing a take](references/animation.md) and [timing](references/prompts/timing.md).
+Work backwards from the picture that decides the scene. For each movement give the preparation, the action, the contact or decision, the consequence and the recovery. Every clash changes something. Show weight in hair and cloth, and mix fast moves with holds. Choose start and end frames, separate references or a numbered board, and write down what each picture is for. A model keeps a cut at its second. Pauses shrink, and "a moment" shrinks most, so give every beat its own seconds. See [preparing a take](references/animation.md) and [timing](references/prompts/timing.md).
 
 Make the hardest shot first, after one easy one to learn the steps. Take it through clip, cut and sound. Then price the rest from what it really took.
 
@@ -83,10 +83,10 @@ Watch the exact export at normal speed, muted, without the picture and at phone 
 
 Find the film's own guide and update it in place. If there is none, make `STYLE.md` from [the template](assets/STYLE.template.md) at the first visual decision, with this film's pictures in it.
 
-- **Before every picture, edits and retries too,** open the approved line drawing and a finished shot from the same distance. Put them side by side at the size people will see. Write down which picture controls the ink and which the layout, where the line is likely to drift and how the prompt prevents it. Check hair, eyelids, cheek, forearm, fingers, hems and the background lines. In a wide shot people need fewer and lighter lines. Send the model the approved picture and say what it is for.
+- **Before every picture, edits and retries too,** open the approved line drawing and a finished shot from the same distance. Put them side by side at the size people will see. Write down which picture controls the ink and which the layout, where the line is likely to drift and how the prompt prevents it. Check hair, eyelids, cheek, forearm, fingers, hems and the background lines. In a wide shot people need fewer and lighter lines. Send the model the approved picture and say what it is for. The neutral sheet says who she is, and the latest corrected scene picture can set the ink.
 - **After every review,** write down the wish, how far it reaches and what it replaces. Save a link to the picture, and keep a short history of the old choice and why it changed.
 - **Protect half a yes.** A favourite can settle one thing while the rest stays open. Keep your own guesses apart from the director's choices, and keep how sure they sounded.
-- **Before you show new work,** compare it with the approved pictures at face size and at shot size. Repair what drifted, or say so.
+- **Before you show new work,** compare it with the approved pictures at face size and at shot size. Repair what drifted, or say so. Do it before a picture goes on a board too, and leave approved panels alone.
 
 [Review and continuity](references/review-and-continuity.md) has the order of references, style checks and real examples of feedback. If you can't write files, give the director a short page to keep and say what was saved.
 

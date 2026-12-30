@@ -4,7 +4,7 @@ Read the [action lead's guide](../scenes/action.md), [studio cases](../field-not
 
 ## Example for an original five-second take
 
-The following is an illustrative draft. Adapt the timings to the read and animatic. References 1 and 2 control the two designs, 3 controls the path and 4 is the exit pose. The previous shot ends with a palm already moving. The following shot begins with the defender turning to speak.
+The following is an illustrative draft. Adapt the timings to the read and animatic. Pictures 1 and 2 control the two designs, 3 controls the path and 4 is the exit pose. On Kie they are called `@image_1` to `@image_4`. The previous shot ends with a palm already moving. The following shot begins with the defender turning to speak.
 
 > Fixed riverbank landmarks. Keep the attacker on screen left and the defender on the right after the pass. His right hand holds one blade. His bare left arm balances him. Stay on the near bank throughout.
 >
@@ -16,7 +16,7 @@ The following is an illustrative draft. Adapt the timings to the read and animat
 >
 > 1.90–3.15. Keep the same side. His front leg straightens and the blade settles. Her braid trails the turn. No second attack.
 >
-> 3.15–5.00. He rises into the first question. Keep her listening. Leave motion in his head turn for the next cut. Silent take with speech and impact sound added in the edit.
+> 3.15–5.00. He rises into the first question. Keep her listening. Leave motion in his head turn for the next cut. Nobody speaks in this take, and there is no music. Speech and the impact come in the edit.
 
 Check the arc in body space and screen space, especially at the camera change. No contact means no clang. Reserve an air pass, traction and the first consonant in the cue sheet. If timing fails, protect the response and split at recovery. Watch both joins before proposing another paid take.
 

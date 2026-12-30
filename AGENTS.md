@@ -82,7 +82,7 @@ The five reviewers stay outside the making team. A missing review stays open. Th
 
 Run `python tools/studio.py plan prompt` and add the scene's lead. Each department makes its [check](skills/anime-studio/references/department-checks.md) with evidence. The motion director writes one prompt. The picture editor owns both joins. Both reviewers get the exact files in order, apart from each other, before sending and again on the result. Any change cancels a PASS. A filled-in form isn't a review.
 
-Make stills with `tools/make_image.py`, one request for one picture. A picture made by Codex needs one reviewer outside Codex, which can be the director looking at a preview marked unreviewed. Run Kling through [Kie](docs/kie.md). If that route is blocked, say why before you suggest another.
+Make stills with `tools/make_image.py`, one request for one picture, or for two panels that share a moment. A picture made by Codex needs one reviewer outside Codex, which can be the director looking at a preview marked unreviewed. Run Kling through [Kie](docs/kie.md). If that route is blocked, say why before you suggest another.
 
 ## Money, uploads and keys
 

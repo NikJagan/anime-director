@@ -1,6 +1,6 @@
 # Prompting comedy
 
-What is funny, and for whom, comes from [comedy](../scenes/comedy.md). This page is about asking for the timing. Read [beat timing](timing.md) first. We found much less evidence here than for action or dialogue, so test on stills and cheap drafts.
+What is funny, and for whom, comes from [comedy](../scenes/comedy.md). This page is about asking for the timing. Read [beat timing](timing.md) first. We found much less evidence here than for action or dialogue, so test on stills and a timed board before you pay for a take.
 
 Marks as in [everyday life](slice-of-life.md): shown, maker, guide, ours.
 

@@ -26,14 +26,14 @@ This saves a clean frame of a film, without a number on it, to send as a picture
 1. Pick the pattern: a [numbered board](../../../skills/anime-studio/references/prompts/numbered-boards.md), a [fight](../../../skills/anime-studio/references/prompts/action.md), or [another kind of shot](../../../skills/anime-studio/references/prompts/README.md).
 2. Give every picture one job and say which one wins for face, clothes, place and light. Say who stands or sits where, also at the back.
 3. Give each beat its own seconds. The reaction gets its own too. See [beat timing](../../../skills/anime-studio/references/prompts/timing.md). If the pauses can't all fit the length, say that first, with the length that would fit.
-4. Say one change for each time range, one camera instruction, exact lines, and where it is silent. **No words yet?** Write [HER LINE], say how many words fit, mark the prompt NOT READY, and make the line your one question.
+4. Say one change for each time range, the word "cut" where you want one, one camera instruction, exact lines, and where it is silent. **No words yet?** Write [HER LINE], say how many words fit, mark the prompt NOT READY, and make the line your one question.
 5. Leave a spare second at the end.
 
 ## Check it
 
 - Do opening, beats and spare time add up to the length?
 - Does each number and picture appear in the prompt, and the other way round?
-- Does a word fight a picture? The picture usually wins, so correct the picture.
+- Does a word fight a picture? In our takes the picture won every time, so correct the picture.
 - What does the provider allow today for size, shape, length and sound? See [direct Kling](../../../docs/kie.md).
 
 ## What to hand back
