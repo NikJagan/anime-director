@@ -80,6 +80,41 @@ class SpendTests(unittest.TestCase):
                      "elevenlabs__list_voices", "kie__get_balance", "higgsfield__balance"):
             self.assertIsNone(self.verdict({"tool_name": "mcp__" + name, "tool_input": {}}), name)
 
+    def test_a_finished_file_stays(self):
+        with tempfile.TemporaryDirectory() as temp:
+            film = Path(temp) / "My film"
+            for name in ("Progress", "Cuts", "Checks", "Scenes/Yard"):
+                (film / name).mkdir(parents=True)
+            old = time.time() - 7200
+            for name in ("Cuts/cut 11.mp4", "Cuts/cut 12.mp4", "Checks/try.mp4", "Scenes/Yard/take [1].mp4", "Scenes/Yard/notes.md"):
+                (film / name).write_bytes(b"x")
+                os.utime(film / name, (old, old))
+            session = "test-" + Path(temp).name
+
+            def verdict(command, app="claude", tool="Bash"):
+                code, answer = hook("spend", {**shell(command, tool), "session_id": session, "cwd": str(film)}, app, ANIME_FILM=str(film))
+                self.assertEqual(code, 0)
+                return answer and answer["hookSpecificOutput"]["permissionDecision"]
+            hook("words", {"prompt": "make it slower", "session_id": session, "cwd": str(film)}, ANIME_FILM=str(film))
+            self.assertEqual(verdict('ffmpeg -v error -y -i "Checks/try.mp4" -c copy "Cuts/cut 11.mp4"'), "deny")
+            self.assertEqual(verdict(f'cd "{temp}" && ffmpeg -i a.mp4 "My film/Cuts/cut 11.mp4" -y'), "deny")
+            self.assertEqual(verdict(f"ffmpeg -y -i a.mp4 '{film}{os.sep}Cuts{os.sep}cut 11.mp4'", tool="PowerShell"), "deny")
+            self.assertEqual(verdict('cp Checks/try.mp4 "Cuts/cut 12.mp4"'), "deny")
+            self.assertEqual(verdict('mv "Checks/try.mp4" Checks/../Cuts'), None)
+            for command in ('rm "Cuts/cut 11.mp4"', "rm -f Cuts/*.mp4", "rm -rf Scenes", 'rm "Scenes/Yard/take [1].mp4"', "Remove-Item -Recurse -Force Scenes/Yard"):
+                self.assertEqual(verdict(command), "ask", command)
+                self.assertEqual(verdict(command, "codex"), "deny", command)
+            for command in ('ffmpeg -y -i "Cuts/cut 11.mp4" -c copy "Cuts/cut 13.mp4"', 'ffmpeg -y -i a.mp4 Checks/try.mp4', "rm Checks/try.mp4", "rm -rf Checks", "rm Scenes/Yard/notes.md",
+                            'mv "Cuts/cut 11.mp4" "Cuts/Archive 11.mp4"', "rm -rf ../somewhere-else", 'grep -rn "rm Cuts" .', 'ffmpeg -y -i a.mp4 "$OUT"'):
+                self.assertIsNone(verdict(command), command)
+            time.sleep(.05)
+            (film / "Cuts/cut 13.mp4").write_bytes(b"x")  # Made after the director's last message, so it may be made again.
+            self.assertIsNone(verdict('ffmpeg -y -i "Cuts/cut 11.mp4" "Cuts/cut 13.mp4"'))
+            hook("words", {"prompt": "love it", "session_id": session, "cwd": str(film)}, ANIME_FILM=str(film))
+            os.utime(film / "Cuts/cut 13.mp4", (time.time() - 5, time.time() - 5))
+            self.assertEqual(verdict('ffmpeg -y -i "Cuts/cut 11.mp4" "Cuts/cut 13.mp4"'), "deny")
+            (Path(tempfile.gettempdir()) / ("anime-studio-" + session.replace("-", ""))).unlink()
+
     def test_broken_message_is_held(self):
         self.assertEqual(self.verdict(b"not json"), "deny")
 

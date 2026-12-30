@@ -8,7 +8,7 @@ CODE = 'font-family="Consolas, Menlo, Liberation Mono, monospace"'
 SAY = "You say it in plain words"
 PICK = "The studio picks who it needs"
 SHORT = "The gold words are shortcuts you can use"
-SIZES = (("/anime-ask", "for one person"), ("/anime-director", "for a whole film"))
+SIZES = (("/anime-ask", "for one person"), ("/anime-studio", "for a whole film"))
 CHECK = "Another agent checks the work"
 KEEP = "You keep it or change it"
 

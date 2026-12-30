@@ -43,7 +43,7 @@ python tools/frames.py shots path/to/take.mp4 "path/to/Checks/every frame 1" --f
 python tools/frames.py joins path/to/cut.mp4 "path/to/Checks/joins 1" --at 0:12
 ```
 
-`board` puts clean pictures on one [numbered board](../skills/anime-director/references/prompts/numbered-boards.md) and writes a key beside it. `take.mp4@3.25` is one moment of a video, and `still` saves it as a clean picture at full size. `shots` shows one frame from each shot, `--every 0.5` one each half second, and `--all` every single frame between two times. Use that for fast movement, where a fault can last two frames. `joins` shows the last and first frames around each cut, which is where a jump comes from. `--at` shows one place, `--large` makes it bigger.
+`board` puts clean pictures on one [numbered board](../skills/anime-studio/references/prompts/numbered-boards.md) and writes a key beside it. `take.mp4@3.25` is one moment of a video, and `still` saves it as a clean picture at full size. `shots` shows one frame from each shot, `--every 0.5` one each half second, and `--all` every single frame between two times. Use that for fast movement, where a fault can last two frames. `joins` shows the last and first frames around each cut, which is where a jump comes from. `--at` shows one place, `--large` makes it bigger.
 
 ## See what a new version lost
 
@@ -75,7 +75,7 @@ python tools/benchmarks.py approve B261227-... --words "This one, yes"
 python tools/references.py check path/to/shots.md
 ```
 
-[Benchmarks](../skills/anime-director/references/benchmarks.md) are your own clips you called good. [Shot references](../skills/anime-director/references/finding-references.md) are real anime or manga moments, with what we take and what we change. A picture for a shot without one is refused.
+[Benchmarks](../skills/anime-studio/references/benchmarks.md) are your own clips you called good. [Shot references](../skills/anime-studio/references/finding-references.md) are real anime or manga moments, with what we take and what we change. A picture for a shot without one is refused.
 
 ## See why every scene exists
 
@@ -84,7 +84,7 @@ python tools/story.py check
 python tools/story.py page --cut path/to/current-cut.mp4
 ```
 
-This makes one page with each scene's reason, its threads through the story, tags, shots and real examples. [How to fill it in](../skills/anime-director/references/story-board.md).
+This makes one page with each scene's reason, its threads through the story, tags, shots and real examples. [How to fill it in](../skills/anime-studio/references/story-board.md).
 
 ## Block a scene in 3D
 
@@ -93,7 +93,7 @@ python tools/blockout.py build path/to/scene.json "path/to/Open the scene.html"
 python tools/blockout.py pictures path/to/scene.json path/to/folder --every
 ```
 
-Move the camera anywhere, look through a person's eyes, play the beats and keep your own angles. See [blocking a scene](../skills/anime-director/references/blocking.md). The page uses [three.js](../tools/blockout/vendor/three.LICENSE) and works without internet.
+Move the camera anywhere, look through a person's eyes, play the beats and keep your own angles. See [blocking a scene](../skills/anime-studio/references/blocking.md). The page uses [three.js](../tools/blockout/vendor/three.LICENSE) and works without internet.
 
 ## Make a picture
 
@@ -107,7 +107,7 @@ pictures/girl-looks-up/
     2-costume.png
 ```
 
-References are sent in filename order. The prompt should say what each number is for. Run the status command below once to create settings.json. Fill size, quality, purpose, model if paid and [the eight studio fields](../skills/anime-director/references/department-checks.md) before review. Use zero-padded filenames, for example 01 through 12. Then run status again for the version to review. The commands are examples. Use the actual verdict and version.
+References are sent in filename order. The prompt should say what each number is for. Run the status command below once to create settings.json. Fill size, quality, purpose, model if paid and [the eight studio fields](../skills/anime-studio/references/department-checks.md) before review. Use zero-padded filenames, for example 01 through 12. Then run status again for the version to review. The commands are examples. Use the actual verdict and version.
 
 Have the two reviewers check the package, then make it. `ask` gets a verdict from a separate read-only Codex run and files its own words. `review` files a verdict from any other separate agent.
 
@@ -126,7 +126,7 @@ python tools/make_image.py make "../My film/pictures/girl-looks-up" --with codex
 | `chatgpt` | Writes a sheet to paste into ChatGPT. File the result with `accept` | Counts toward your ChatGPT plan |
 | `api` | OpenAI's image API with `OPENAI_API_KEY` from your environment | Paid per picture. Needs `--expected-cost` and your approval, see [paid runs](#paid-runs) |
 
-`settings.json` names the `shot`, or a list of shots for a board with several. Use `"for": "design"` for a character sheet, prop or place. It also takes a `brief` and the `rules` you used, so the [learning loop](../skills/anime-director/references/learning.md) can compare results.
+`settings.json` names the `shot`, or a list of shots for a board with several. Use `"for": "design"` for a character sheet, prop or place. It also takes a `brief` and the `rules` you used, so the [learning loop](../skills/anime-studio/references/learning.md) can compare results.
 
 Each request makes one picture and is never repeated for you. If you change the prompt, a reference or a setting, both reviews are needed again. Review the finished picture the same way with `--take take-01.png`.
 
@@ -170,10 +170,11 @@ This prevents accidents. It is not a lock. The studio asks before the paid calls
 | When | What happens |
 |---|---|
 | Before a command or connector call | Recording your approval of a paid run, a rule, a benchmark or a shot without an example asks you first. So does a connector that makes pictures, video or sound, and a command that sends data with a key to a service we don't know. A direct call to a paid service we know is stopped, because paid work goes through the studio's own tools |
+| Before a command | A video, sound or picture that was in your film before your last message is never written over. The agent is told to use the next number. Deleting one asks you first. It only reads plain FFmpeg, copy, move and delete commands, and leaves `Checks` alone |
 | When you send a message | If the newest result has no reaction from you yet, or a newer video was never logged, the agent sees the commands that save it with your exact words. Nothing is saved by itself |
 | When the agent finishes | If the team files are broken, it is sent back once to fix them |
 | Before Claude Code shortens its memory | The summary is told what it must keep. Codex has no check for this |
-| When a session starts or resumes, or its memory was shortened | The newest progress note is shown. After a resume or shortening, the agent's [saved page](../skills/anime-director/references/memory.md) comes back too. Without a film, the agent is told to offer the short menu |
+| When a session starts or resumes, or its memory was shortened | The newest progress note is shown. After a resume or shortening, the agent's [saved page](../skills/anime-studio/references/memory.md) comes back too. Without a film, the agent is told to offer the short menu |
 
 They need Python. If it doesn't start, the spending check holds commands and tells you so. The others stay quiet.
 
@@ -184,8 +185,8 @@ They only load when you open this toolkit folder itself, so add your film as a s
 
 ## Before making a take
 
-For the optional paid still API, specify the current quoted model in `settings.json` before review. Put the package inside the selected film. Include settings, prompt and numbered references in the same order the command expects. Use distinct reviewer identities and their own evidence. See [the motion procedure](../skills/anime-director/references/animation.md) for a local handoff or [direct Kie generation](kie.md). The direct route can request approval in a private desktop dialog. Neither creative approval nor a successful tool check authorizes a provider call.
+For the optional paid still API, specify the current quoted model in `settings.json` before review. Put the package inside the selected film. Include settings, prompt and numbered references in the same order the command expects. Use distinct reviewer identities and their own evidence. See [the motion procedure](../skills/anime-studio/references/animation.md) for a local handoff or [direct Kie generation](kie.md). The direct route can request approval in a private desktop dialog. Neither creative approval nor a successful tool check authorizes a provider call.
 
 ## Post-production
 
-Use [sources, edits and verification](../skills/anime-director/references/post.md) for every assembly. Run `python tools/verify_patch.py --help` for an audio-only change. The test compares uncompressed float32 masters and optional unchanged encoded picture packets, including timing. This does not replace a full listen.
+Use [sources, edits and verification](../skills/anime-studio/references/post.md) for every assembly. Run `python tools/verify_patch.py --help` for an audio-only change. The test compares uncompressed float32 masters and optional unchanged encoded picture packets, including timing. This does not replace a full listen.

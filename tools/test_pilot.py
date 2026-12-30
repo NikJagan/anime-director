@@ -495,6 +495,14 @@ Shot 2 (2.0-3.5s): his face. Nobody speaks.
         self.assertIn("reaction to 3.50 has no time range", says(good.replace("Shot 2 (2.0-3.5s): his face.", "2.0-2.5 His face.\n2.5-3.5 She leaves.")))
         self.assertIn("word for word: Go.", " / ".join(text for _, text in motion.read_against(good + "\nHer hand looks good.", [*rows, row(4, 5, "line", "Go.")], 5)))
 
+    def test_what_a_prompt_never_says(self):
+        whole = ("INPUT. The picture is a numbered guide with 6 panels. At 0.25, HARD CUT to one shot. No numbers, borders or text.\nExactly two people, she stays on the left.\n"
+                 "Fine ink lines. SOUND. Station air only, no music.\n0.25-3.00 Locked wide. END. Her hand is still moving.")
+        self.assertEqual(motion.unsaid(whole), [])
+        self.assertEqual(motion.unsaid(whole.replace("HARD CUT", "clean cut")), ["HARD CUT from the sheet to the first shot"])  # 25 of 26 opened cleanly with these words, 3 of 5 with others.
+        self.assertEqual(motion.unsaid(whole.replace("Exactly two people, she", "She")), ["how many people there are"])
+        self.assertEqual(motion.unsaid("0.00-2.00 Close on her hand. She lets go of the cup."), [part for part, _ in motion.SAYS])
+
     def test_shots_missing_in_a_take(self):
         rows = [dict(start=start, end=start + 1, shot=shot) for start, shot in enumerate(("a", "", "b", "a"))]
         self.assertIsNone(motion.lost_shots(rows, 3))
@@ -509,7 +517,7 @@ Shot 2 (2.0-3.5s): his face. Nobody speaks.
 
     def test_the_examples_in_our_own_guide_pass(self):
         """The timed examples on the prompt pages must not trip the check a newcomer runs on a copy of them."""
-        pages = studio.ROOT / "skills/anime-director/references/prompts"
+        pages = studio.ROOT / "skills/anime-studio/references/prompts"
         for page, seconds in (("action.md", 5), ("numbered-boards.md", 6)):
             text = pages.joinpath(page).read_text(encoding="utf-8")
             found = motion.read_against("\n".join(line for line in text.splitlines() if re.match(r"(> |    )\d", line)), [], seconds)

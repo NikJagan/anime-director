@@ -7,8 +7,8 @@ You need Claude Code or Codex, and an idea, a drawing or a clip. Claude Code nee
 In a terminal, in a folder you can find again:
 
 ```sh
-git clone https://github.com/NikJagan/anime-director
-cd anime-director
+git clone https://github.com/NikJagan/anime-studio
+cd anime-studio
 python tools/film.py setup
 ```
 
@@ -16,7 +16,7 @@ It lists what your computer has and how to get the rest. On a Mac or Linux type 
 
 **On a Mac** the Python that is already there is too old. Get one from [python.org](https://www.python.org/downloads/) and double-click **Install Certificates** in its folder. With Homebrew: `brew install python python-tk ffmpeg-full` and `brew link --force ffmpeg-full`. The normal `ffmpeg` can't write titles.
 
-No Git? Use **Code > Download ZIP** and unpack the whole folder. It is called `anime-director-main`. On Windows with Claude Code install [Git for Windows](https://git-scm.com/downloads/win) anyway. Without it Claude Code blocks every command in this folder.
+No Git? Use **Code > Download ZIP** and unpack the whole folder. It is called `anime-studio-main`. On Windows with Claude Code install [Git for Windows](https://git-scm.com/downloads/win) anyway. Without it Claude Code blocks every command in this folder.
 
 ## 2. Open that folder in your app
 
@@ -26,7 +26,7 @@ Give it a second folder for your film, next to the studio. Films never go inside
 mkdir "../My film"
 ```
 
-Then start your app with both folders. In a desktop app, open **anime-director** and add the film folder.
+Then start your app with both folders. In a desktop app, open **anime-studio** and add the film folder.
 
 | Claude Code | Codex |
 |---|---|
@@ -36,7 +36,7 @@ The app asks whether you trust the folder. The studio brings [a few small checks
 
 ## 3. Say hello
 
-Type `/anime-director` in Claude Code, `$anime-director` in Codex, or `@anime-director` in the ChatGPT app. You get a short menu. To begin a film straight away, paste this:
+Type `/anime-studio` in Claude Code, `$anime-studio` in Codex, or `@anime-studio` in the ChatGPT app. You get a short menu. To begin a film straight away, paste this:
 
 > Guide me through my first film. Ask one question at a time. I have [an idea, a drawing, a clip]. Upload nothing, and stop before making pictures.
 
@@ -72,7 +72,7 @@ Nothing in an existing film is overwritten. A second chat can do a small check m
 | **Animate** | The prompt, the pictures and the exact price | Each paid run, one at a time | `/anime-prompt` |
 | **Edit and sound** | The film beside the version you liked last | The cut, the mix and when it is done | `/anime-transitions-check`, `/anime-visuals-check`, `/anime-sound-check` |
 
-You can stop after any step and come back. [How such a talk goes](../skills/anime-director/references/director-loop.md)
+You can stop after any step and come back. [How such a talk goes](../skills/anime-studio/references/director-loop.md)
 
 The last column works without a film folder and without the other steps. For anything it doesn't name, type `/anime-ask` and say what you need: a camera angle, a song, a poster, a real anime example. In Codex these names start with `$`.
 
@@ -114,7 +114,7 @@ Your film lives in its own folder, so an update can't touch it. Paste this:
 
 > Is there a newer studio? Tell me in three lines what changes for me, and wait for my yes.
 
-Or do it by hand, in the **anime-director** folder:
+Or do it by hand, in the **anime-studio** folder:
 
 ```sh
 git pull --ff-only --autostash
@@ -130,15 +130,15 @@ No Git? Unpack the new ZIP beside the old folder and run `python tools/film.py u
 | What happens | Try this |
 |---|---|
 | It can't download, open folders or run commands | You may be in the chat part of the Claude app. Open its **Code** tab and paste it there |
-| The app doesn't know `/anime-director` | Open the **anime-director** folder itself, not the folder above it, and start a new session. After unpacking a ZIP check that `.claude`, `.agents` and `.codex` came along. They can be hidden |
-| It answers like an ordinary assistant | "Read AGENTS.md and skills/anime-director/SKILL.md, then start again" |
-| It opens an old `anime-director` | A skill with the same name in your personal skills folder wins in Claude Code. Rename or move that one |
+| The app doesn't know `/anime-studio` | Open the **anime-studio** folder itself, not the folder above it, and start a new session. After unpacking a ZIP check that `.claude`, `.agents` and `.codex` came along. They can be hidden |
+| It answers like an ordinary assistant | "Read AGENTS.md and skills/anime-studio/SKILL.md, then start again" |
+| It opens an old `anime-studio` | A skill with the same name in your personal skills folder wins in Claude Code. Rename or move that one |
 | The wrong film comes up, you moved the film folder, or you want to work on another one | `python tools/film.py use "../My film"` |
 | It can't open your film folder | Add the folder with `--add-dir`, or allow it when the app asks. Never move a film into the studio |
 | Commands are on hold with a message about Python | Install Python 3.11 or newer and open a new terminal |
 | Every command is blocked, and the message names Git Bash | Install [Git for Windows](https://git-scm.com/downloads/win), then start a new session |
-| "can't open file ... film.py" | The terminal is in another folder. Go to **anime-director** first |
+| "can't open file ... film.py" | The terminal is in another folder. Go to **anime-studio** first |
 | You installed Python or FFmpeg and it is still not found | Open a new terminal, and a new session in your app. If only Codex on Windows can't run them, say yes when it asks to go outside its sandbox |
-| Anything else | `python tools/film.py setup` and `python tools/studio.py check`, then [more fixes](tools.md#resume-or-troubleshoot) or [ask](https://github.com/NikJagan/anime-director/issues) |
+| Anything else | `python tools/film.py setup` and `python tools/studio.py check`, then [more fixes](tools.md#resume-or-troubleshoot) or [ask](https://github.com/NikJagan/anime-studio/issues) |
 
 [Help test it](pilot.md) · [Words](words.md) · [Tools](tools.md) · [Who does what](departments.md)

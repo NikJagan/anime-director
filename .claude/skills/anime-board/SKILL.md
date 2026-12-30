@@ -7,7 +7,7 @@ allowed-tools: Bash(python tools/frames.py *) Bash(python3 tools/frames.py *) Po
 
 # Numbered board
 
-Follow [one workflow on its own](../../../skills/anime-director/references/one-workflow.md). [Numbered boards](../../../skills/anime-director/references/prompts/numbered-boards.md) has the exact structure and a sample.
+Follow [one workflow on its own](../../../skills/anime-studio/references/one-workflow.md). [Numbered boards](../../../skills/anime-studio/references/prompts/numbered-boards.md) has the exact structure and a sample.
 
 **Needs** four to nine pictures, or a film and the times of the frames. **Better with** one sentence about what happens.
 

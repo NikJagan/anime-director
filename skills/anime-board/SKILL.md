@@ -11,7 +11,7 @@ metadata:
 
 # Numbered board
 
-Follow [one workflow on its own](../anime-director/references/one-workflow.md). [Numbered boards](../anime-director/references/prompts/numbered-boards.md) has the exact structure and a sample.
+Follow [one workflow on its own](../anime-studio/references/one-workflow.md). [Numbered boards](../anime-studio/references/prompts/numbered-boards.md) has the exact structure and a sample.
 
 **Needs** four to nine pictures, or a film and the times of the frames. **Better with** one sentence about what happens.
 

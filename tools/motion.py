@@ -27,6 +27,16 @@ TEMPLATE = {
 
 TIMES = r"(\d+(?::\d\d)?(?:[.,]\d+)?)\s*s?\s*(?:[–—-]|to)\s*(\d+(?::\d\d)?(?:[.,]\d+)?)\s*s?\b"
 OPENS = re.compile(r"^[\s>*•#|\[(-]*(?:\d+[.)]\s+)?(?:(?:shot|cut|beat|panel)\s*\d+\s*[:.,\[(-]*\s*)?" + TIMES + r"(?!\s*(?:mm|fps)\b)", re.I | re.M)  # A line that begins with its times. A 35-50 mm lens is none.
+COUNT = r"(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|both)"
+SAYS = tuple((part, re.compile(words, re.I)) for part, words in (  # What nearly all of one film's 29 paid prompts said, and the number of people, which only half of them did.
+    ("how many people there are", rf"\b(exactly|only|just|total of|contains?)\s+(the\s+)?{COUNT}\b|\b{COUNT}\s+(\w+\s+)?(people|persons|characters|figures|women|men|girls|boys|children|fighters|adults|bodies)\b|"
+                                 r"\b(alone|nobody|no\s?one)\b|\bno (other|extra|additional|new|second|third|more|duplicate)\b"),
+    ("who is on which side", r"\b(left|right|behind|in front|beside|between)\b"),
+    ("how it is drawn", r"\b(lines?|ink|outlines?|drawn|drawings?|colou?rs?|palette|shading|2D)\b"),
+    ("what we hear, or that it is silent", r"\b(sounds?|silent|silence|voices?|breath\w*|audio|mute|quiet|hear|noise|footsteps|room tone)\b"),
+    ("music or no music", r"\b(music|score|song|soundtrack)\b"),
+    ("how it ends", r"\b(ends?|ending|last|final|tail|settles?|spare)\b")))
+BOARD = re.compile(r"\b(numbered|panels?|storyboard|contact sheet|board)\b", re.I)
 WITHIN = re.compile(r"\bfrom\s+" + TIMES, re.I)
 
 
@@ -43,7 +53,7 @@ def init(folder):
     (folder / "beats.csv").write_text(header + "\n", encoding="utf-8")
     (folder / "prompt.txt").touch()
     (folder / "motion.json").write_text(json.dumps(TEMPLATE, indent=2) + "\n", encoding="utf-8")
-    print("Fill beats.csv, prompt.txt and motion.json. See skills/anime-director/references/animation.md.")
+    print("Fill beats.csv, prompt.txt and motion.json. See skills/anime-studio/references/animation.md.")
 
 
 def timing(folder, spec):
@@ -105,6 +115,16 @@ def read_against(prompt, rows, seconds):
     else:
         found.extend((row["start"], f"This line is not in the prompt word for word: {row['text']}") for row in missing)
     return sorted(found)
+
+
+def unsaid(prompt):
+    """Parts of a good prompt this one never mentions. A question, not a fault: a two-second insert needs fewer words than a fight."""
+    found = [part for part, words in SAYS if not words.search(prompt)]
+    if BOARD.search(prompt):
+        found += [part for part, words in (("HARD CUT from the sheet to the first shot", r"hard[\s-]cut"),
+                                           ("no numbers, borders or text after it", r"\b(no|never|without)\b[^.\n]{0,90}\b(numbers?|digits?|borders?|gutters?|captions?|text|labels?|subtitles?)\b"))
+                  if not re.search(words, prompt, re.I)]
+    return found
 
 
 def lost_shots(rows, shown):
@@ -212,9 +232,12 @@ def main():
     if args.command == "status":
         rows = beats.load(folder / "beats.csv")
         if not args.take:
-            found = read_against((folder / "prompt.txt").read_text(encoding="utf-8"), rows, spec["duration_seconds"])
+            prompt = (folder / "prompt.txt").read_text(encoding="utf-8")
+            found = read_against(prompt, rows, spec["duration_seconds"])
             print("Prompt against the beat sheet:" if found else "The prompt gives every pause and line of the beat sheet its place.")
             print("".join(f"- {when:.2f}s {text}\n" for when, text in found), end="")
+            if unsaid(prompt):
+                print("The prompt never says: " + "; ".join(unsaid(prompt)) + ". Add it, or leave it out on purpose.")
         else:
             try:
                 cuts, length = beats.find_cuts(folder / args.take)

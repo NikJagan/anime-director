@@ -1,5 +1,5 @@
 ---
-name: anime-director
+name: anime-studio
 description: Make or resume an original anime short with the director, one decision at a time, from the idea to the finished cut. Called alone it shows a short menu. For one check, one board or one prompt use the smaller anime skills.
 ---
 
@@ -31,4 +31,4 @@ Look at what the director typed with this command.
 
 **Setup.** Follow docs/first-run.md from the toolkit root.
 
-**A film.** From the toolkit root read AGENTS.md and skills/anime-director/SKILL.md, then begin. Keep film files out of this toolkit.
+**A film.** From the toolkit root read AGENTS.md and skills/anime-studio/SKILL.md, then begin. Keep film files out of this toolkit.

@@ -91,7 +91,7 @@ def upload(data):
     ext = "png" if data.startswith(b"\x89PNG") else "jpg"
     mime = "image/png" if ext == "png" else "image/jpeg"
     parts = []
-    for field, value in (("uploadPath", "images/anime-director"), ("fileName", f"{name}.{ext}")):
+    for field, value in (("uploadPath", "images/anime-studio"), ("fileName", f"{name}.{ext}")):
         parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{field}"\r\n\r\n{value}\r\n'.encode())
     parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{name}.{ext}"\r\nContent-Type: {mime}\r\n\r\n'.encode())
     parts.extend((data, f"\r\n--{boundary}--\r\n".encode()))
@@ -179,7 +179,7 @@ def confirm(folder, spec, version, available):
                    "Confirm current pricing. The local check cannot cap provider billing.\n\n"
                    "The reviewed prompt and these images will leave this computer:\n" + "\n".join(spec["references"]))
         try:
-            return messagebox.askyesno("Anime Director | Kie approval", details, default="no", parent=root)
+            return messagebox.askyesno("Anime Studio | Kie approval", details, default="no", parent=root)
         finally:
             root.destroy()
     except tk.TclError:

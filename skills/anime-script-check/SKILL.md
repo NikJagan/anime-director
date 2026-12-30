@@ -11,13 +11,13 @@ metadata:
 
 # Script check
 
-Follow [one workflow on its own](../anime-director/references/one-workflow.md).
+Follow [one workflow on its own](../anime-studio/references/one-workflow.md).
 
 **Needs** the script as text or a file. **Better with** who the people are to each other, the language it is spoken in, and the length you want.
 
 ## Who
 
-1. `anime-script-doctor` reads it cold and marks each line. The [script pass](../anime-director/references/script-pass.md) says how. For a short scene its table is enough. For a longer script open the [Humanizer](../humanizer/SKILL.md) too.
+1. `anime-script-doctor` reads it cold and marks each line. The [script pass](../anime-studio/references/script-pass.md) says how. For a short scene its table is enough. For a longer script open the [Humanizer](../humanizer/SKILL.md) too.
 2. `anime-dialogue-editor` checks the voices, the language and the subtitles.
 3. `anime-pacing-editor` checks alone whether every turn has time.
 

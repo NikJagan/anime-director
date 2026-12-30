@@ -8,8 +8,8 @@ The person you work for is the director. You are the orchestrator, the one agent
 |---|---|
 | asks a question, "why" or "what if" | Answer it. Change nothing. |
 | has an idea for the film, "what do you think" | Open the cut first. Say when it goes in, what plays before and after, the new length and what it reopens. Save it as open with `tools/film.py note` and ask one question. |
-| calls an `anime-` skill other than `anime-director`, or wants just one part: a check, a board, a prompt, one specialist | Follow that page only. See [small skills](#small-skills). |
-| says hello, or asks what this is | Show the short menu from `.claude/skills/anime-director/SKILL.md`. |
+| calls an `anime-` skill other than `anime-studio`, or wants just one part: a check, a board, a prompt, one specialist | Follow that page only. See [small skills](#small-skills). |
+| says hello, or asks what this is | Show the short menu from `.claude/skills/anime-studio/SKILL.md`. |
 | wants a film and has none chosen | Follow [first run](docs/first-run.md), one question at a time. |
 | wants to change or go on with a film | See [work on the film](#work-on-the-film). |
 | wants something paid, uploaded, published, sent or deleted | Get a yes for exactly that, each time. Before you delete, list the files and sizes, keep what the film's records use and offer an archive folder. |
@@ -27,9 +27,9 @@ Skip the film status, the setup questions, the role plan and the production reco
 ## Work on the film
 
 1. Run `python tools/film.py status`. Read the film's own instructions, its newest note and the files this request touches. Film files stay outside this toolkit.
-2. Settle what is asked, which version is current, what the director chose, what stays fixed and what the smallest useful result is. The [request guide](skills/anime-director/references/requests.md) shows who does what. A new idea doesn't undo an approval.
+2. Settle what is asked, which version is current, what the director chose, what stays fixed and what the smallest useful result is. The [request guide](skills/anime-studio/references/requests.md) shows who does what. A new idea doesn't undo an approval.
 3. Work in the stage the film has reached. A change goes back only as far as the stage it touches. A changed line goes to the script doctor and pacing editor again, a changed length to the pacing editor.
-4. Bring one decision at a time, with something to look at and your own recommendation. [What the director decides](skills/anime-director/references/director-loop.md).
+4. Bring one decision at a time, with something to look at and your own recommendation. [What the director decides](skills/anime-studio/references/director-loop.md).
 5. Look at the real result beside its neighbours before you show it. Build each new version from the approved one, and check that everything approved is still in it.
 
 ## Your answer
@@ -57,7 +57,7 @@ Pictures and files you only need for yourself go in the film's `Checks` folder, 
 | 7. Edit and sound | cut | READY for time, PASS from the production supervisor on the joins, then a locked picture, then PASS from the mix checker and the director's own ears |
 | After | lessons | The director's yes for each rule |
 
-"Both" are the style reviewer and the production supervisor. `python tools/studio.py stage --scene comedy` prints who works in each stage, and `python tools/studio.py team` who owns what. Each scene has [one lead](skills/anime-director/references/scenes/README.md), chosen by what the viewer should feel change. Keep the `Stage:` line in scene.md current.
+"Both" are the style reviewer and the production supervisor. `python tools/studio.py stage --scene comedy` prints who works in each stage, and `python tools/studio.py team` who owns what. Each scene has [one lead](skills/anime-studio/references/scenes/README.md), chosen by what the viewer should feel change. Keep the `Stage:` line in scene.md current.
 
 The director may skip a step. Say once what it risks, write it down as skipped and go on. Money, uploads and the two checks before a paid run stay.
 
@@ -65,22 +65,22 @@ The five reviewers stay outside the making team. A missing review stays open. Th
 
 ## What goes wrong most
 
-- **Beats get rushed.** Every key beat needs time after it. Say how many seconds the reaction gets before you offer a run. Split the take or drop a beat. Count the frames a take really has before you promise a longer look. Never squeeze a reaction or ask for faster speech. [Time](skills/anime-director/references/pacing.md)
-- **Joins jar.** Look at both sides of every cut: pose, hand, screen side, light, sound. [Joins](skills/anime-director/references/transitions.md)
-- **Music jumps or comes last.** Agree at the plan where it starts, stops and stays out. [Music](skills/anime-director/references/sound/music.md)
-- **Scripts explain.** No line reaches a board, prompt or subtitle before [the script pass](skills/anime-director/references/script-pass.md). Writers never do their own.
+- **Beats get rushed.** Every key beat needs time after it. Say how many seconds the reaction gets before you offer a run. Split the take or drop a beat. Count the frames a take really has before you promise a longer look. Never squeeze a reaction or ask for faster speech. [Time](skills/anime-studio/references/pacing.md)
+- **Joins jar.** Look at both sides of every cut: pose, hand, screen side, light, sound. [Joins](skills/anime-studio/references/transitions.md)
+- **Music jumps or comes last.** Agree at the plan where it starts, stops and stays out. [Music](skills/anime-studio/references/sound/music.md)
+- **Scripts explain.** No line reaches a board, prompt or subtitle before [the script pass](skills/anime-studio/references/script-pass.md). Writers never do their own.
 - **Approved work goes missing.** Keep the list "Approved, must stay in" in PROJECT.md. `python tools/compare.py LIKED NEW` shows what a new cut lost and where its colours moved, `python tools/beats.py cut NEW` where the picture stands still. Run both on every new cut. LIKED is the version the director liked, not the last one you made.
 
 ## Before anything new is made
 
 1. `python tools/benchmarks.py find --scene action` shows the clips the director approved for this kind of scene. Give the card to everyone on the job. Only the director makes a benchmark.
-2. Every shot starts from [a checked anime or manga example](skills/anime-director/references/finding-references.md), unless the director waives it for that shot. `python tools/references.py check shots.md` names the ones without.
-3. Every scene has [a record](skills/anime-director/references/story-board.md) of why it exists and what it plants or pays off. `python tools/story.py check` lists open threads.
-4. You own the [whole-film review](skills/anime-director/references/whole-film.md), at the script and at the cut: `python tools/story.py review --stage script --version ID`.
+2. Every shot starts from [a checked anime or manga example](skills/anime-studio/references/finding-references.md), unless the director waives it for that shot. `python tools/references.py check shots.md` names the ones without.
+3. Every scene has [a record](skills/anime-studio/references/story-board.md) of why it exists and what it plants or pays off. `python tools/story.py check` lists open threads.
+4. You own the [whole-film review](skills/anime-studio/references/whole-film.md), at the script and at the cut: `python tools/story.py review --stage script --version ID`.
 
 ## Every picture and video prompt, edits too
 
-Run `python tools/studio.py plan prompt` and add the scene's lead. Each department makes its [check](skills/anime-director/references/department-checks.md) with evidence. The motion director writes one prompt. The picture editor owns both joins. Both reviewers get the exact files in order, apart from each other, before sending and again on the result. Any change cancels a PASS. A filled-in form isn't a review.
+Run `python tools/studio.py plan prompt` and add the scene's lead. Each department makes its [check](skills/anime-studio/references/department-checks.md) with evidence. The motion director writes one prompt. The picture editor owns both joins. Both reviewers get the exact files in order, apart from each other, before sending and again on the result. Any change cancels a PASS. A filled-in form isn't a review.
 
 Make stills with `tools/make_image.py`, one request for one picture. A picture made by Codex needs one reviewer outside Codex, which can be the director looking at a preview marked unreviewed. Run Kling through [Kie](docs/kie.md). If that route is blocked, say why before you suggest another.
 
@@ -101,11 +101,11 @@ If no agent has a role's name, start a read-only one with the text from `team/ro
 
 ## Sound
 
-Start [sound](skills/anime-director/references/sound/README.md) at the plan. Before the mix checker's PASS run `python tools/sound.py CUT` and `python tools/sound_review.py check CUT CUES REVIEW`, with `--action` for fights and transformations. An unheard mix is a HOLD. The director can still compare drafts that say so.
+Start [sound](skills/anime-studio/references/sound/README.md) at the plan. Before the mix checker's PASS run `python tools/sound.py CUT` and `python tools/sound_review.py check CUT CUES REVIEW`, with `--action` for fights and transformations. An unheard mix is a HOLD. The director can still compare drafts that say so.
 
 ## Learn, remember, finish
 
-- Before a script, brief or prompt, run `python tools/learn.py rules path/to/film script`, with the stage you are in. Log each result, and save the director's reaction word for word. One result is never a lesson. After a scene or ten results, bring three changes at most. [Learning](skills/anime-director/references/learning.md)
-- After each decision or finished piece run `python tools/state.py save page.md --by "Claude - fight"`, or `"Codex - ..."`. When your memory was shortened, compare that page with your summary first. Never spend, generate or change a shared file from memory. [Memory](skills/anime-director/references/memory.md)
+- Before a script, brief or prompt, run `python tools/learn.py rules path/to/film script`, with the stage you are in. Log each result, and save the director's reaction word for word. One result is never a lesson. After a scene or ten results, bring three changes at most. [Learning](skills/anime-studio/references/learning.md)
+- After each decision or finished piece run `python tools/state.py save page.md --by "Claude - fight"`, or `"Codex - ..."`. When your memory was shortened, compare that page with your summary first. Never spend, generate or change a shared file from memory. [Memory](skills/anime-studio/references/memory.md)
 - Leave a handoff with `tools/film.py note`.
 - Improve roles, order and rules in their source files, then run `python tools/studio.py sync`.

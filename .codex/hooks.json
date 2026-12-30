@@ -1,5 +1,5 @@
 {
-  "description": "Anime Director: spending gate, toolkit check, newest progress note and the director's reactions.",
+  "description": "Anime Studio: spending gate, toolkit check, newest progress note and the director's reactions.",
   "hooks": {
     "PreToolUse": [
       {
@@ -7,8 +7,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "r=$(git rev-parse --show-toplevel 2>/dev/null || pwd); for p in python3 python py /opt/homebrew/bin/python3 /usr/local/bin/python3; do \"$p\" \"$r/tools/hooks.py\" spend codex 2>/dev/null && exit 0; done; echo \"Anime Director could not run its spending check, so commands are on hold. The usual cause is Python. Install 3.11 or newer, check that it starts in a new terminal, then open a new session.\" >&2; exit 2",
-            "commandWindows": "$r = git rev-parse --show-toplevel 2>$null; if (-not $r) { $r = (Get-Location).Path }; foreach ($p in 'python', 'py', 'python3') { if (Get-Command $p -ErrorAction SilentlyContinue) { & $p (Join-Path $r 'tools/hooks.py') spend codex 2>$null; if ($LASTEXITCODE -eq 0) { exit 0 } } }; [Console]::Error.WriteLine('Anime Director could not run its spending check, so commands are on hold. The usual cause is Python. Install 3.11 or newer, check that it starts in a new terminal, then open a new session.'); exit 2",
+            "command": "r=$(git rev-parse --show-toplevel 2>/dev/null || pwd); for p in python3 python py /opt/homebrew/bin/python3 /usr/local/bin/python3; do \"$p\" \"$r/tools/hooks.py\" spend codex 2>/dev/null && exit 0; done; echo \"Anime Studio could not run its spending check, so commands are on hold. The usual cause is Python. Install 3.11 or newer, check that it starts in a new terminal, then open a new session.\" >&2; exit 2",
+            "commandWindows": "$r = git rev-parse --show-toplevel 2>$null; if (-not $r) { $r = (Get-Location).Path }; foreach ($p in 'python', 'py', 'python3') { if (Get-Command $p -ErrorAction SilentlyContinue) { & $p (Join-Path $r 'tools/hooks.py') spend codex 2>$null; if ($LASTEXITCODE -eq 0) { exit 0 } } }; [Console]::Error.WriteLine('Anime Studio could not run its spending check, so commands are on hold. The usual cause is Python. Install 3.11 or newer, check that it starts in a new terminal, then open a new session.'); exit 2",
             "timeout": 15,
             "statusMessage": "Checking for paid runs"
           }

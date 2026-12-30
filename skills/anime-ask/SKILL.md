@@ -11,7 +11,7 @@ metadata:
 
 # Ask one specialist
 
-Follow [one workflow on its own](../anime-director/references/one-workflow.md).
+Follow [one workflow on its own](../anime-studio/references/one-workflow.md).
 
 **Needs** one question or one wish, in ordinary words. **Better with** the file it is about. If nothing was typed, show the first column as a short list, ask what they need and wait.
 
@@ -22,23 +22,23 @@ Take the row that fits and open only its page. If the director names a specialis
 | They want | Answers | Checks alone | Page |
 |---|---|---|---|
 | Stories to choose from | `anime-screenwriter`, then `anime-story-editor` | `anime-script-doctor` | None. Two or three that differ in what somebody wants and what it costs them. Don't ask for a length first |
-| An example from a real anime or manga | `anime-reference-researcher` | You open the link | [Examples](../anime-director/references/finding-references.md) |
-| A scene or a line | `anime-screenwriter` | `anime-script-doctor` | [Script](../anime-director/references/script-pass.md) |
-| A voice, a translation, subtitles | `anime-dialogue-editor` | `anime-script-doctor` | [Two languages](../anime-director/references/script-pass.md#working-in-two-languages) |
-| A person, place, prop or colours | `anime-layout-director` | `anime-style-reviewer` | [Sheets](../anime-director/references/design-sheets.md) |
-| A fight, a joke, a quiet scene, a talk | `anime-action-director`, `anime-comedy-director`, `anime-slice-of-life-director` or `anime-dialogue-director` | `anime-pacing-editor` | [Scenes](../anime-director/references/scenes/README.md) |
-| The shots for a scene | `anime-shot-director` | `anime-pacing-editor` | [Shots](../anime-director/references/shot-selection.md) |
-| A camera angle, or who stands where | `anime-space-director` | `anime-production-supervisor` | [3D](../anime-director/references/blocking.md) |
+| An example from a real anime or manga | `anime-reference-researcher` | You open the link | [Examples](../anime-studio/references/finding-references.md) |
+| A scene or a line | `anime-screenwriter` | `anime-script-doctor` | [Script](../anime-studio/references/script-pass.md) |
+| A voice, a translation, subtitles | `anime-dialogue-editor` | `anime-script-doctor` | [Two languages](../anime-studio/references/script-pass.md#working-in-two-languages) |
+| A person, place, prop or colours | `anime-layout-director` | `anime-style-reviewer` | [Sheets](../anime-studio/references/design-sheets.md) |
+| A fight, a joke, a quiet scene, a talk | `anime-action-director`, `anime-comedy-director`, `anime-slice-of-life-director` or `anime-dialogue-director` | `anime-pacing-editor` | [Scenes](../anime-studio/references/scenes/README.md) |
+| The shots for a scene | `anime-shot-director` | `anime-pacing-editor` | [Shots](../anime-studio/references/shot-selection.md) |
+| A camera angle, or who stands where | `anime-space-director` | `anime-production-supervisor` | [3D](../anime-studio/references/blocking.md) |
 | A rough reel with grey cards | `anime-picture-editor` | `anime-pacing-editor` | [Rough reel](../../docs/tools.md#see-and-hear-it-before-you-draw) |
-| How something moves, or what a clip costs | `anime-motion-director` | `anime-production-supervisor` | [Movement](../anime-director/references/prompts/timing.md), [price](../../docs/kie.md) |
-| Another cut of one moment | `anime-picture-editor` | `anime-pacing-editor` | [Editing](../anime-director/references/editing.md) |
+| How something moves, or what a clip costs | `anime-motion-director` | `anime-production-supervisor` | [Movement](../anime-studio/references/prompts/timing.md), [price](../../docs/kie.md) |
+| Another cut of one moment | `anime-picture-editor` | `anime-pacing-editor` | [Editing](../anime-studio/references/editing.md) |
 | What changed between two versions | `anime-picture-editor` | `anime-production-supervisor` | None. `python tools/compare.py OLD NEW` |
-| Which music, and where it starts and stops | `anime-music-director` | `anime-mix-checker` | [Music](../anime-director/references/sound/music.md) |
-| The sound of a step, a blow, a place | `anime-sound-designer` | `anime-mix-checker` | [Weight](../anime-director/references/sound/weight.md) |
-| What we should hear first, and where silence | `anime-sound-director` | `anime-mix-checker` | [Sound](../anime-director/references/sound/README.md) |
-| Titles, credits, a teaser | `anime-picture-editor` | `anime-pacing-editor` | [Titles](../anime-director/references/posters-and-titles.md) |
-| A poster, a thumbnail, a logo | `anime-layout-director` | `anime-style-reviewer` | [Posters](../anime-director/references/posters-and-titles.md) |
-| An opinion on the whole film | `anime-story-editor` | `anime-script-doctor` | [Whole film](../anime-director/references/whole-film.md) |
+| Which music, and where it starts and stops | `anime-music-director` | `anime-mix-checker` | [Music](../anime-studio/references/sound/music.md) |
+| The sound of a step, a blow, a place | `anime-sound-designer` | `anime-mix-checker` | [Weight](../anime-studio/references/sound/weight.md) |
+| What we should hear first, and where silence | `anime-sound-director` | `anime-mix-checker` | [Sound](../anime-studio/references/sound/README.md) |
+| Titles, credits, a teaser | `anime-picture-editor` | `anime-pacing-editor` | [Titles](../anime-studio/references/posters-and-titles.md) |
+| A poster, a thumbnail, a logo | `anime-layout-director` | `anime-style-reviewer` | [Posters](../anime-studio/references/posters-and-titles.md) |
+| An opinion on the whole film | `anime-story-editor` | `anime-script-doctor` | [Whole film](../anime-studio/references/whole-film.md) |
 
 ## Steps
 

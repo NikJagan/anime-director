@@ -5,7 +5,7 @@ description: Check how the shots join in one clip, scene or film without startin
 
 # Transitions check
 
-Follow [one workflow on its own](../../../skills/anime-director/references/one-workflow.md).
+Follow [one workflow on its own](../../../skills/anime-studio/references/one-workflow.md).
 
 **Needs** one video. **Better with** the real cut times, if you know them.
 
@@ -38,7 +38,7 @@ The first draws every cut as a strip: the frames before it, a yellow line, the f
 8. Could one cut do the work of three?
 9. Which word fits the join: plain, movement, match, same camera, overlap or fade? If none does, nobody has decided it yet.
 
-[Joins between shots](../../../skills/anime-director/references/transitions.md) says what can carry over a cut, what to try for a fight, a question or a memory, and the order of repairs. Start by taking something away.
+[Joins between shots](../../../skills/anime-studio/references/transitions.md) says what can carry over a cut, what to try for a fight, a question or a memory, and the order of repairs. Start by taking something away.
 
 ## Ask the director to watch
 

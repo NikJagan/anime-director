@@ -8,7 +8,7 @@ disallowed-tools: Edit Write NotebookEdit
 
 # Sound check
 
-Follow [one workflow on its own](../../../skills/anime-director/references/one-workflow.md).
+Follow [one workflow on its own](../../../skills/anime-studio/references/one-workflow.md).
 
 **Needs** one video or sound file. **Better with** the voices alone, the music alone, and the list of sounds the director chose.
 
@@ -47,11 +47,11 @@ With one finished file, skip what needs separate tracks and say so. Turn it into
 
 ## Read only what the problem needs
 
-- Levels, backgrounds, clips: [the sound department](../../../skills/anime-director/references/sound/README.md)
-- A calm scene: [quiet scenes](../../../skills/anime-director/references/sound/depth.md#quiet-scenes)
-- A thin hit: [weight](../../../skills/anime-director/references/sound/weight.md)
-- Where a song starts and stops: [music](../../../skills/anime-director/references/sound/music.md)
-- Hiss, or a patch that must change nothing else: [post-production](../../../skills/anime-director/references/post.md)
+- Levels, backgrounds, clips: [the sound department](../../../skills/anime-studio/references/sound/README.md)
+- A calm scene: [quiet scenes](../../../skills/anime-studio/references/sound/depth.md#quiet-scenes)
+- A thin hit: [weight](../../../skills/anime-studio/references/sound/weight.md)
+- Where a song starts and stops: [music](../../../skills/anime-studio/references/sound/music.md)
+- Hiss, or a patch that must change nothing else: [post-production](../../../skills/anime-studio/references/post.md)
 
 ## Ask the director to listen to
 

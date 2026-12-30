@@ -5,7 +5,7 @@ description: Check the drawing in one picture, clip or film without starting the
 
 # Visuals check
 
-Follow [one workflow on its own](../../../skills/anime-director/references/one-workflow.md).
+Follow [one workflow on its own](../../../skills/anime-studio/references/one-workflow.md).
 
 **Needs** one picture or video. **Better with** an approved picture of the same person or place, and the film's style page. Without one, compare the shots with each other and say so.
 
@@ -41,7 +41,7 @@ The first shows the middle of every shot, numbered. The second shows one take ev
 10. **Movement.** Mouths closed when nobody speaks. A frozen drawing, a loop, or somebody who was crouching and now stands? In a long close-up, does the person ever blink, or did somebody choose that?
 11. **Once at normal speed, and once at phone size.** Can you still find the lead?
 
-[Shot comparison and style](../../../skills/anime-director/references/design-sheets.md) says how the sheets work. The film's own style page wins over any general rule.
+[Shot comparison and style](../../../skills/anime-studio/references/design-sheets.md) says how the sheets work. The film's own style page wins over any general rule.
 
 ## For each fault
 

@@ -39,6 +39,6 @@ The [production map](../../../docs/production-map.md) shows the seven steps, who
 
 ## Which checks are automatic?
 
-- **Instructions.** [AGENTS.md](../../../AGENTS.md) and [Anime Director](../SKILL.md) route each request to the relevant procedure. [Humanizer](../../humanizer/SKILL.md) supports the writing pass. Both hosts use the same source instructions. Specialist role files assign responsibility.
+- **Instructions.** [AGENTS.md](../../../AGENTS.md) and [Anime Studio](../SKILL.md) route each request to the relevant procedure. [Humanizer](../../humanizer/SKILL.md) supports the writing pass. Both hosts use the same source instructions. Specialist role files assign responsibility.
 - **Software.** [Studio check](../../../tools/studio.py) verifies assignments, review order and generated files. [Timing tools](../../../docs/tools.md) flag risks. The [Kie path](../../../docs/kie.md) checks the submitted package and requires authorization. Host hooks depend on the host and its settings.
 - **Judgment.** A completed form cannot establish that a reviewer listened, that a character feels consistent or that a joke lands. Keep unavailable checks open. Report evidence, the reviewer’s opinion and the director’s choice separately.

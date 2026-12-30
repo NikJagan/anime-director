@@ -15,8 +15,8 @@ The Japanese animation trade body publishes [a manual for production assistants]
 | People, places and colours are designed first. One designer makes [a colour chart for each scene](https://www.animenewsnetwork.com/interview/2024-11-15/the-complicated-process-of-color-design-in-anime-an-with-nokotan-arisa-komatsu/.216975) | The look step |
 | The first screening of a finished shot is about movement and timing only. Colour comes in the next round | Takes: time first |
 | Lengths are fixed, then voices and the mix follow. If they stop matching, the picture changes and the mix stays | Locked picture |
-| Each fault has an owner, by the kind of fault | The table in [preparing a take](../skills/anime-director/references/animation.md) |
-| Broadcasters limit [hard flashes](https://www.tcnet.ne.jp/wp-content/uploads/community_ch/broadcasting-plan-standard/standard_Exhibit.pdf) to about three a second | The last list in [finishing](../skills/anime-director/references/finishing.md) |
+| Each fault has an owner, by the kind of fault | The table in [preparing a take](../skills/anime-studio/references/animation.md) |
+| Broadcasters limit [hard flashes](https://www.tcnet.ne.jp/wp-content/uploads/community_ch/broadcasting-plan-standard/standard_Exhibit.pdf) to about three a second | The last list in [finishing](../skills/anime-studio/references/finishing.md) |
 
 An episode with about 20 minutes of story has some 250 to 350 shots, so three and a half to five seconds each. That is our sum from the manual's numbers. It is a feeling for scale and no target.
 

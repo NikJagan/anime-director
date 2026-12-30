@@ -11,7 +11,7 @@ metadata:
 
 # Sound check
 
-Follow [one workflow on its own](../anime-director/references/one-workflow.md).
+Follow [one workflow on its own](../anime-studio/references/one-workflow.md).
 
 **Needs** one video or sound file. **Better with** the voices alone, the music alone, and the list of sounds the director chose.
 
@@ -50,11 +50,11 @@ With one finished file, skip what needs separate tracks and say so. Turn it into
 
 ## Read only what the problem needs
 
-- Levels, backgrounds, clips: [the sound department](../anime-director/references/sound/README.md)
-- A calm scene: [quiet scenes](../anime-director/references/sound/depth.md#quiet-scenes)
-- A thin hit: [weight](../anime-director/references/sound/weight.md)
-- Where a song starts and stops: [music](../anime-director/references/sound/music.md)
-- Hiss, or a patch that must change nothing else: [post-production](../anime-director/references/post.md)
+- Levels, backgrounds, clips: [the sound department](../anime-studio/references/sound/README.md)
+- A calm scene: [quiet scenes](../anime-studio/references/sound/depth.md#quiet-scenes)
+- A thin hit: [weight](../anime-studio/references/sound/weight.md)
+- Where a song starts and stops: [music](../anime-studio/references/sound/music.md)
+- Hiss, or a patch that must change nothing else: [post-production](../anime-studio/references/post.md)
 
 ## Ask the director to listen to
 

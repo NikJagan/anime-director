@@ -1,17 +1,19 @@
 """Five small checks that Claude Code and Codex run by themselves. No network, no installs, any Python from 3.8.
 
-spend  before a command or connector call. Paid generation needs the director.
+spend  before a command or connector call. Paid generation needs the director. A finished file in the film is never written over or deleted.
 words  when the director sends a message. Shows the agent how to save a reaction to the newest result or video. Saves nothing itself.
 stop   when the agent wants to finish. Broken role files send it back once.
 keep   before Claude Code shortens its memory. Says what the summary must keep. Codex has no way to use this.
 start  when a session starts, resumes or had its memory shortened. Brings back the saved page and the newest progress note.
 """
+import glob
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +35,9 @@ CONNECTOR = re.compile(r"kling|higgsfield|runway|replicate|elevenlabs|heygen|min
                        r"(text|image|video|speech|audio)[_-]?to[_-]?(image|video|speech|audio|music|sound)|"
                        r"(generate|create|render)[a-z0-9_-]*?(image|video|audio|speech|music|sound|(?<!in)voice)|"
                        r"(image|video|audio|speech|music|sound|voice)[_-]?(generat|gen(?![a-z]))", re.I)
+MEDIA = (".mp4", ".mov", ".mkv", ".webm", ".wav", ".mp3", ".m4a", ".aac", ".flac", ".png", ".jpg", ".jpeg", ".webp")
+WORD = re.compile(r""""([^"]*)"|'([^']*)'|([^\s"']+)""")
+SCRATCH = re.compile(r"[._]|(checks|te?mp)$", re.I)
 ASIDE = re.compile(r"[._]|(learning|checks|(shot )?references?)$", re.I)
 WATCHED = ("team/", "skills/", "tools/", "templates/", "docs/", ".claude/", ".codex/", ".agents/", "AGENTS.md", "CLAUDE.md", "README.md")
 
@@ -52,10 +57,59 @@ def spend(data, app):
         reason = "This connector may charge for generation."
     else:
         reason = None
+        try:
+            verb, path = finished(command, data)
+        except Exception:  # A command this can't read is no reason to hold up work.
+            verb = None
+        if verb == "write over":
+            return decide("deny", f"{path} was there before the director's last message, and this would write over it. Save the new one under the next number, so they can go back.")
+        if verb == "delete":
+            reason = f"This deletes {path} from the film. Only the director may do that. An Archive folder keeps it out of the way."
     if not reason:
         return None
     # Codex can't pause for a yes here, so the director runs the command in their own terminal.
     return decide("ask", reason) if app == "claude" else decide("deny", reason + " Ask the director to run it in their own terminal.")
+
+
+def said(data):
+    """An empty file whose time is the director's last message in this session."""
+    return Path(tempfile.gettempdir()) / ("anime-studio-" + re.sub(r"\W", "", str(data.get("session_id") or "")))
+
+
+def finished(command, data):
+    """What this command would do to a video, sound or picture that was in the film before the director's last message, and which one.
+
+    A try from the same turn may be replaced, and so may anything under Checks. A path in a variable, or a script that calls FFmpeg itself, isn't seen."""
+    folder, here = film(data), Path(data.get("cwd") or ".")
+    if not folder:
+        return None, None
+    seen = said(data).stat().st_mtime if said(data).is_file() else time.time() - 900
+    for part in PART.findall(command):
+        words = [next(filter(None, one), "") for one in WORD.findall(part)]
+        names = [Path(word.replace("\\", "/")).stem.lower() for word in words] or [""]
+        if os.name == "nt":  # Git Bash writes D: as /d/.
+            words = [re.sub(r"^/([a-zA-Z])/", r"\1:/", word) for word in words]
+        files = [word for word in words[1:] if not word.startswith("-")]
+        if names[0] in ("cd", "set-location") and files:
+            here = here / files[0]
+            continue
+        verb = "write over"
+        if "ffmpeg" in names and "-y" in words:
+            files = [word for before, word in zip(words, words[1:]) if before != "-i" and word.lower().endswith(MEDIA)]
+        elif names[0] in ("cp", "copy", "copy-item", "mv", "move", "move-item") and len(files) > 1:
+            files = [str(here / files[-1] / Path(files[0]).name) if (here / files[-1]).is_dir() else files[-1]]
+        elif names[0] in ("rm", "del", "erase", "unlink", "ri", "remove-item"):
+            verb = "delete"
+        else:
+            continue
+        for path in (Path(found).resolve() for file in files for found in glob.glob(glob.escape(str(here / file)) if (here / file).exists() else str(here / file))):
+            inside = path.relative_to(folder) if path == folder or folder in path.parents else None
+            if inside is None or any(SCRATCH.match(one) for one in inside.parts):
+                continue
+            for one in path.rglob("*") if path.is_dir() else [path]:
+                if one.suffix.lower() in MEDIA and one.stat().st_mtime < seen and not any(SCRATCH.match(name) for name in one.relative_to(folder).parts):
+                    return verb, one.relative_to(folder).as_posix()
+    return None, None
 
 
 def decide(decision, reason):
@@ -68,8 +122,9 @@ def context(event, text):
 
 def words(data, app):
     """Most reactions were never saved, because an agent had to remember it. This puts the exact command in front of it."""
-    folder, said = film(data), str(data.get("prompt") or "").strip()
-    if not folder or not said or said[0] in "/$@<":  # A command, or a message from the app itself.
+    said(data).touch()
+    folder, message = film(data), str(data.get("prompt") or "").strip()
+    if not folder or not message or message[0] in "/$@<":  # A command, or a message from the app itself.
         return None
     results = sorted((folder / "Learning/results").glob("*.json"))
     newest = json.loads(results[-1].read_text(encoding="utf-8")) if results else None
@@ -184,7 +239,7 @@ def start(data, app):
             return context("SessionStart", f"The film chosen on this computer is not at {chosen()} any more. Say so before any work on it. If it was moved or "
                            'renamed, run python tools/film.py use "its new place" from the toolkit folder. Nothing is lost.')
         return context("SessionStart", "No film with notes from this studio is chosen on this computer. When the person greets you, asks what this is or asks "
-                       "what to do, show the short menu from the anime-director skill. For anything else, just help with that.")
+                       "what to do, show the short menu from the anime-studio skill. For anything else, just help with that.")
     parts = []
     if source in ("compact", "resume"):
         page, own = saved_page(folder, app, data.get("session_id"))

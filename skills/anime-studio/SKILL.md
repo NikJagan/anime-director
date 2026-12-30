@@ -1,9 +1,9 @@
 ---
-name: anime-director
+name: anime-studio
 description: Direct an original anime short, scene or cut together with the user, one creative decision at a time, from the idea to the finished film. Use to start, resume or continue a film, to work on its story, look, boards, video prompts, edit or sound as one production, to keep its style and voices the same from shot to shot, or to document how it was made. For one check, one board or one prompt use the smaller anime skills. Not for a single unrelated picture or a question about an existing show.
 ---
 
-# Anime Director
+# Anime Studio
 
 The user directs. Bring a point of view, make the current decision easy to see, and let their answer decide the next piece of work. Start where the film actually is.
 

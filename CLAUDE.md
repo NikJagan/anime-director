@@ -1,8 +1,8 @@
-# Anime Director
+# Anime Studio
 
 @AGENTS.md
 
-In Claude Code you start the specialists from `.claude/agents` yourself, because a specialist can't start another one. The full skill is [skills/anime-director/SKILL.md](skills/anime-director/SKILL.md). Read the pages it links to when you need them. If an agent is missing, use its text from `team/roles.json`.
+In Claude Code you start the specialists from `.claude/agents` yourself, because a specialist can't start another one. The full skill is [skills/anime-studio/SKILL.md](skills/anime-studio/SKILL.md). Read the pages it links to when you need them. If an agent is missing, use its text from `team/roles.json`.
 
 Find out which film is meant from the conversation first, and ask only when it is still unclear. Check that you may read a film folder beside this one before you open it. If a tool can't see pictures or hear sound, say so.
 

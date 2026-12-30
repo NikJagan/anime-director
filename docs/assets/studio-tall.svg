@@ -7,7 +7,7 @@
 <text x="170" y="96" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#faeccc">The studio picks who it needs</text>
 <text x="170" y="118" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">The gold words are shortcuts you can use</text>
 <text x="170" y="138" text-anchor="middle" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" fill="#e9b54e">/anime-ask<tspan dx="8" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" fill="#c3c0cf">for one person</tspan></text>
-<text x="170" y="158" text-anchor="middle" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" fill="#e9b54e">/anime-director<tspan dx="8" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" fill="#c3c0cf">for a whole film</tspan></text>
+<text x="170" y="158" text-anchor="middle" font-family="Consolas, Menlo, Liberation Mono, monospace" font-size="13.5" fill="#e9b54e">/anime-studio<tspan dx="8" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" fill="#c3c0cf">for a whole film</tspan></text>
 <rect x="14" y="174" width="300" height="104" rx="10" fill="#141b38" stroke="#2f3966"/>
 <text x="28" y="200" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Development</text>
 <text x="28" y="221" text-anchor="start" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#c3c0cf">Story editor, reference researcher,</text>

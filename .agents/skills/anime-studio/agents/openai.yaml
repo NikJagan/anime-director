@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anime Studio"
+  short_description: "Make an anime short, one decision at a time"
+  default_prompt: "Use $anime-studio. What shall we do?"

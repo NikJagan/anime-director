@@ -14,13 +14,13 @@ The Association of Japanese Animations describes 制作進行 as coordination ac
 
 Bandai Namco Pictures describes 絵コンテ, the storyboard, as the place for seconds, framing, speech and movement. レイアウト then designs an individual shot. Toei explains how the board communicates direction to the crew and key drawings identify the essential acting and action. [Bandai Namco Pictures, steps 3–6](https://www.bn-pictures.co.jp/business/making.html) · [Toei Animation, production and roles](https://recruit.toei-anim.co.jp/recruit_grad/production/)
 
-**Studio procedure.** The shot director marks the action, what the listener understands, and how long that change remains visible. The layout director draws the spatial solution. The motion director uses the [numbered reference board](../skills/anime-director/references/prompts/numbered-boards.md) to distinguish poses within one movement from actual camera cuts. Play temporary audio over the boards. If the audience must read, listen and catch a new expression in the same instant, test a simpler version before requesting motion.
+**Studio procedure.** The shot director marks the action, what the listener understands, and how long that change remains visible. The layout director draws the spatial solution. The motion director uses the [numbered reference board](../skills/anime-studio/references/prompts/numbered-boards.md) to distinguish poses within one movement from actual camera cuts. Play temporary audio over the boards. If the audience must read, listen and catch a new expression in the same instant, test a simpler version before requesting motion.
 
 ## 3. Check camera geography and light together
 
 On one Production I.G project, the 3D layout artist tested camera positions, eye level and connections between cuts in a virtual set. He also describes scenes where sparse perspective cues or complex natural scenery made that work less useful. A companion interview describes lighting boards recording where light comes from. [3D layout interview](https://www.production-ig.co.jp/works/ghost-in-the-shell-sac-sss/features/interview09.html) · [Production interview](https://www.production-ig.co.jp/works/ghost-in-the-shell-sac-sss/features/interview01.html)
 
-**Studio procedure.** The creator picks the environment. The space director tests a map or [3D blockout](../skills/anime-director/references/blocking.md) when camera side, distances or travel are uncertain. Mark the light source on the same plan. Reverse the camera and check which cheek should be lit, where the door lands and which hand can reach it. A quiet single angle may need only a sketch.
+**Studio procedure.** The creator picks the environment. The space director tests a map or [3D blockout](../skills/anime-studio/references/blocking.md) when camera side, distances or travel are uncertain. Mark the light source on the same plan. Reverse the camera and check which cheek should be lit, where the door lands and which hand can reach it. A quiet single angle may need only a sketch.
 
 ## 4. Review movement and compositing separately
 
@@ -32,7 +32,7 @@ A CloverWorks in-between checker describes trying to preserve the movement the a
 
 The editor of *Mobile Suit Gundam The Origin* describes working with boards or key art while additions and cuts are still possible, then finishing at original quality. The *Fire Force* editor describes deciding lengths with directors, replacing unfinished pictures and deliberately varying the rhythm between everyday scenes and action. [Editor interview, 吉武将人](https://www.gundam-the-origin.net/special/interview38.html) · [Editor interview, 廣瀬清志](https://fireforce-anime.jp/season2/special/relay_interview08.php)
 
-**Studio procedure.** Keep the approved animatic alongside the take. Check how much room the reaction actually has after replacing the picture. Our [pacing checks](../skills/anime-director/references/pacing.md) flag clusters of cuts for review. Fast action can be intentional. Watch the sequence with its lead-in and tail before deciding.
+**Studio procedure.** Keep the approved animatic alongside the take. Check how much room the reaction actually has after replacing the picture. Our [pacing checks](../skills/anime-studio/references/pacing.md) flag clusters of cuts for review. Fast action can be intentional. Watch the sequence with its lead-in and tail before deciding.
 
 ### When a take lands late
 
@@ -50,6 +50,6 @@ Both shots run three seconds. The look has lost one second. If a clean moving ta
 
 The Japanese audio producers’ association describes music planning from scripts and boards for a one-off production, a broader music menu for a series, voice recording against unfinished pictures, pre-recording as another route, and checking music again against the current edit. Toei describes a director handling audio direction as well. The ownership varies. [音声連, animation sound production](https://onseiren.com/onseiseisaku/douga) · [Toei, episode direction](https://recruit.toei-anim.co.jp/recruit_grad/production/)
 
-**Studio procedure.** Mark whose ears we share, the foreground sound, the musical phrase and what survives the cut. At replacement, check the actual words, breaths, effects and room tone against picture. If the voice is unexpectedly noisy, compare raw audio, the earlier mix and the export at the same moment and level. Keep the chosen comparison with its original sound. Verify permitted sources, listen through the final file and log any unverified playback. [Sound and editing procedure](../skills/anime-director/references/post.md) · [Delivery](../skills/anime-director/references/finishing.md)
+**Studio procedure.** Mark whose ears we share, the foreground sound, the musical phrase and what survives the cut. At replacement, check the actual words, breaths, effects and room tone against picture. If the voice is unexpectedly noisy, compare raw audio, the earlier mix and the export at the same moment and level. Keep the chosen comparison with its original sound. Verify permitted sources, listen through the final file and log any unverified playback. [Sound and editing procedure](../skills/anime-studio/references/post.md) · [Delivery](../skills/anime-studio/references/finishing.md)
 
-Continue with [the team design studies](studio.md), [scene-specific research](scene-research.md) or [the creator’s review loop](../skills/anime-director/references/director-loop.md).
+Continue with [the team design studies](studio.md), [scene-specific research](scene-research.md) or [the creator’s review loop](../skills/anime-studio/references/director-loop.md).

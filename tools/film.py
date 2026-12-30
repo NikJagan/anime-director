@@ -66,7 +66,7 @@ def new(folder, title):
 
 
 def starter():
-    spec = importlib.util.spec_from_file_location("start_film", ROOT / "skills/anime-director/scripts/start_film.py")
+    spec = importlib.util.spec_from_file_location("start_film", ROOT / "skills/anime-studio/scripts/start_film.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -236,7 +236,7 @@ def setup():
     except ValueError:
         browser = False
     yield "Python 3.11 or newer", sys.version_info >= (3, 11), "every tool here"
-    yield "Commands and checks of both apps", all((ROOT / path).exists() for path in studio.HIDDEN), "typing /anime-director, and a question before a paid call. Missing after a ZIP? Unpack it again with its hidden folders"
+    yield "Commands and checks of both apps", all((ROOT / path).exists() for path in studio.HIDDEN), "typing /anime-studio, and a question before a paid call. Missing after a ZIP? Unpack it again with its hidden folders"
     yield "Git", have("git"), "getting updates" + (". Claude Code on Windows can't run any command here without it. To get it: winget install Git.Git" if sys.platform == "win32" else "")
     yield "FFmpeg", have("ffmpeg") and have("ffprobe"), f"the rough reel, and measuring video and sound. To get it: {beats.GET_FFMPEG}"
     if have("ffmpeg"):
@@ -268,7 +268,7 @@ def demo():
             raise ValueError(f"Sample timing needs review: {issues}")
         print(f"Made a practice film with {len(story.scenes(folder))} scene and checked the timing of {len(rows)} moments in it.")
     print("Everything works. The practice film is gone again, your own film is unchanged, and nothing was sent or paid for.")
-    print("Next: open this folder in a new session and type /anime-director. In Codex type $anime-director.")
+    print("Next: open this folder in a new session and type /anime-studio. In Codex type $anime-studio.")
 
 
 def main():
@@ -304,7 +304,7 @@ def main():
         if first:
             print("Get this first, then open a new terminal and run this again:")
         else:
-            print("You can start now. Open this folder itself in a new session, not the one above it. Add your film folder and type /anime-director. In Codex type $anime-director.")
+            print("You can start now. Open this folder itself in a new session, not the one above it. Add your film folder and type /anime-studio. In Codex type $anime-studio.")
         for name, _, use_for in first:
             print(f"  {name}: {use_for}")
         print("\nHere already: " + ", ".join(name for name, fine, _ in parts if fine))

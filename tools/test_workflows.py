@@ -21,7 +21,7 @@ class Wiring(unittest.TestCase):
             claude, codex = (made[f"{host}/skills/{name}/SKILL.md"] for host in (".claude", ".agents"))
             for text in (claude, codex):
                 self.assertTrue(text.startswith(f"---\nname: {name}\ndescription: {job['description']}\n"))
-                self.assertIn("(../../../skills/anime-director/references/one-workflow.md)", text)
+                self.assertIn("(../../../skills/anime-studio/references/one-workflow.md)", text)
                 self.assertIn(f"skills/{name}/SKILL.md", text)  # Says which page to edit.
             self.assertEqual("disallowed-tools: Edit" in claude, name.endswith("-check"))
             self.assertNotIn("tools:", codex.split("---")[1])
@@ -31,7 +31,7 @@ class Wiring(unittest.TestCase):
 
     def test_front_door(self):
         for host in (".claude", ".agents"):
-            door = dict(studio.adapters())[f"{host}/skills/anime-director/SKILL.md"]
+            door = dict(studio.adapters())[f"{host}/skills/anime-studio/SKILL.md"]
             self.assertIn("Show this list and wait", door)
             for name in studio.workflows():
                 self.assertIn(f"(../{name}/SKILL.md)", door)

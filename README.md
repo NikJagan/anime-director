@@ -1,4 +1,4 @@
-# Anime Director
+# Anime Studio
 
 I made this studio while making Trishul, my 3½ minute anime, and it can help you make your own. You say what you want in plain words, and it calls in AI agents with one film job each, like a picture editor or a sound director.
 
@@ -19,14 +19,14 @@ You need a paid Claude plan or ChatGPT, Python 3.11 or newer, and Git. The setup
 1. Open Claude Code or Codex and paste this:
 
    ```text
-   Clone https://github.com/NikJagan/anime-director
+   Clone https://github.com/NikJagan/anime-studio
    Run its setup check.
    Make an empty folder beside it for my film.
    Then tell me how to open both.
    ```
 
-2. Open the **anime-director** folder in a new session and add your film folder.
-3. Say what you want to make, or type `/anime-director` for the menu. In Codex type `$` instead of `/`, in the ChatGPT app `@`.
+2. Open the **anime-studio** folder in a new session and add your film folder.
+3. Say what you want to make, or type `/anime-studio` for the menu. In Codex type `$` instead of `/`, in the ChatGPT app `@`.
 
 The first session costs nothing on top of your plan. You can also [set it up by hand](docs/first-run.md).
 
@@ -60,7 +60,7 @@ Your old version stays next to the new one. The studio asks before it spends mon
 
 | Command | What it is for |
 |---|---|
-| `/anime-director` | The menu, or a whole film step by step |
+| `/anime-studio` | The menu, or a whole film step by step |
 | `/anime-sound-check` | Sound that jumps, or a line you hear twice |
 | `/anime-pacing-check` | Lines that feel rushed, and people with no time to react |
 | `/anime-transitions-check` | Why a cut feels wrong, and what would fix it |
@@ -93,6 +93,6 @@ The rough cut uses still pictures, so you can fix the timing for free. Have a dr
 
 ## More
 
-[Words](docs/words.md) · [Every role](docs/production-map.md) · [Prompts and boards](skills/anime-director/references/prompts/README.md) · [Update](docs/first-run.md#get-a-newer-studio) · [Fix a problem](docs/first-run.md#when-something-is-off) · [Ask me something](https://github.com/NikJagan/anime-director/issues)
+[Words](docs/words.md) · [Every role](docs/production-map.md) · [Prompts and boards](skills/anime-studio/references/prompts/README.md) · [Update](docs/first-run.md#get-a-newer-studio) · [Fix a problem](docs/first-run.md#when-something-is-off) · [Ask me something](https://github.com/NikJagan/anime-studio/issues)
 
 Made by [Nik Jagan](https://www.youtube.com/@nikjagan). I haven't picked a license yet. [Humanizer by Siqi Chen](skills/humanizer/LICENSE) and [three.js](tools/blockout/vendor/three.LICENSE) keep their MIT licenses.

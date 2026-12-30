@@ -11,7 +11,7 @@ metadata:
 
 # Pacing check
 
-Follow [one workflow on its own](../anime-director/references/one-workflow.md).
+Follow [one workflow on its own](../anime-studio/references/one-workflow.md).
 
 **Needs** one video. **Better with** the lines and their times, as subtitles (.srt) or a [beats.csv](../../templates/beats.csv), and the voices alone.
 
@@ -48,7 +48,7 @@ The fourth gives the time after each line, and works without `--voice` too. **No
 10. Where could a first-time viewer get lost, or bored? In the quietest ten seconds, name what we see, what we hear and the feeling. If you can't, it is a hole.
 11. What should we feel by the end of the longest still shot? And what stands beside the loudest part? A calm moment makes both stronger.
 
-The lengths to start from are in [one table](../anime-director/references/pacing.md#starting-numbers). For slow scenes, jokes and fights, the [scene pages](../anime-director/references/scenes/README.md) say more.
+The lengths to start from are in [one table](../anime-studio/references/pacing.md#starting-numbers). For slow scenes, jokes and fights, the [scene pages](../anime-studio/references/scenes/README.md) say more.
 
 ## Fix in this order
 

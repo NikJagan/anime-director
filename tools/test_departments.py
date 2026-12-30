@@ -29,7 +29,7 @@ class Departments(unittest.TestCase):
             drawn = (studio.ROOT / "docs/assets" / picture).read_text(encoding="utf-8")
             self.assertEqual(re.findall(r'font-weight="600"[^>]*>([^<]+)<', drawn), studio.STEPS)
         self.assertIn(", ".join(studio.STEPS[:-1]).lower(), front)  # The words for people who can't see the picture.
-        for name in ("anime-director", *studio.workflows()):
+        for name in ("anime-studio", *studio.workflows()):
             self.assertIn(f"`/{name}`", front)
         detail = studio.charts()
         for job in studio.OWNERSHIP.values():
@@ -40,7 +40,7 @@ class Departments(unittest.TestCase):
         for stage in studio.PIPELINE:
             self.assertTrue(stage["director"].strip())
             self.assertIn(stage["director"], detail)
-        for path in ("AGENTS.md", "skills/anime-director/SKILL.md", "docs/first-run.md"):
+        for path in ("AGENTS.md", "skills/anime-studio/SKILL.md", "docs/first-run.md"):
             self.assertIn("director-loop.md", (studio.ROOT / path).read_text(encoding="utf-8"))
 
     def test_the_map_shows_the_whole_studio(self):
@@ -49,7 +49,7 @@ class Departments(unittest.TestCase):
         self.assertEqual([name for name, _, _ in rooms], list(studio.DEPARTMENTS.values()))
         self.assertEqual({person for _, people, _ in rooms for person in people} | set(checkers), {studio.label(slug) for slug in studio.ROLES})
         commands = [call for _, _, calls in rooms for call in calls] + [call for call, _ in studio.studio_map.SIZES]
-        self.assertEqual(sorted(commands), sorted("/" + name for name in ("anime-director", *studio.workflows())))
+        self.assertEqual(sorted(commands), sorted("/" + name for name in ("anime-studio", *studio.workflows())))
         front, page = studio.readme(), xml.etree.ElementTree
         for name, people, _ in rooms:
             self.assertEqual(people[0], studio.label(studio.OWNERSHIP[next(key for key, value in studio.DEPARTMENTS.items() if value == name)]["owner"]))
@@ -93,7 +93,7 @@ class Departments(unittest.TestCase):
 
     def test_the_first_pages_stay_short(self):
         """Every session loads some of these. They grow with each good idea, and nobody notices."""
-        for page, most in {"README.md": 5_000, "AGENTS.md": 11_400, "docs/first-run.md": 10_500, "skills/anime-director/SKILL.md": 13_000}.items():
+        for page, most in {"README.md": 5_000, "AGENTS.md": 11_400, "docs/first-run.md": 10_500, "skills/anime-studio/SKILL.md": 13_000}.items():
             text = (studio.ROOT / page).read_text(encoding="utf-8")
             size = len(re.sub(r"<!-- studio:.*?<!-- end studio -->", "", text, flags=re.S))  # The map says every name again for people who can't see it.
             self.assertLessEqual(size, most, f"{page} has {size} characters. Take something out, or move it to a page that is opened only when needed")
