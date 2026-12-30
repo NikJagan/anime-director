@@ -1,62 +1,142 @@
-# Direct your first film
+# Your first session
 
-This guide assumes you already use Codex or Claude Code. Start with a film idea, a drawing, a clip or a rough cut. The studio should do the filing, propose options and tell you which decision matters next. Your first session can end with an agreed brief and a plan for one reference sheet. It costs no generation credits.
+You need Claude Code or Codex, and an idea, a drawing or a clip. Claude Code needs a [paid Claude plan](https://code.claude.com/docs/en/setup), Codex comes with ChatGPT. The first session needs no other account, no key and no extra money. Plan about half an hour. You end with your main choices written down and a plan for the first pictures.
 
-## Open the studio once
+## 1. Get the studio
 
-1. Clone the [repository](https://github.com/NikJagan/anime-director) or extract the entire ZIP into a folder you control. Open the toolkit root, where README.md, AGENTS.md, .agents, .claude and .codex sit together. Keep a sibling folder for the film. Version control for your film is your choice.
-2. In a terminal in **anime-director**, use Python 3.11+ and Git. For an extracted ZIP only, run `git init -q` there so the Codex hooks can locate the toolkit. Skip this in a clone. No commit, remote or account is needed for Git here.
-3. Run the checks below. Use `python3` in place of `python` throughout if needed. Windows hook commands expect `python`. No pip install is needed for the rehearsal.
+In a terminal, in a folder you can find again:
 
 ```sh
+git clone https://github.com/NikJagan/anime-director
+cd anime-director
 python tools/film.py setup
-python tools/studio.py check
-python tools/film.py demo
 ```
 
-Expect a roster check, a temporary practice scene, six sample beats and “Practice complete”. The rehearsal leaves your selected film alone. FFmpeg and FFprobe are for media checks. Chrome or Edge helps with 3D studies. A missing second host is fine.
+It lists what your computer has and how to get the rest. On a Mac or Linux the word may be `python3`, on Windows `py`. You need Python 3.11 or newer now. FFmpeg can wait until the rough reel.
 
-4. Open a fresh session at this root. Review the local instructions and hooks before enabling them. Allow access only to this toolkit and your intended film folder as needed. [Codex and Claude share the director instructions](../AGENTS.md). Claude reads [CLAUDE.md](../CLAUDE.md). No global skill install is required.
-5. Ask the host to name the selected film, the role responsible for location continuity and the person who approves designs. Expect no film on a fresh copy, space director and you. If the wrong film appears, stop and check `ANIME_FILM` and `film.local.txt`. If a host misses the skill, ask it to read AGENTS.md and skills/anime-director/SKILL.md explicitly. Try a fresh session after restoring hidden folders. Hooks are extra checks. They cannot promise to stop every external submission.
+No Git? Use **Code > Download ZIP** on the repository page and unpack the whole folder. It will be called `anime-director-main`. On Windows with Claude Code install [Git for Windows](https://git-scm.com/downloads/win) in any case. Without it Claude Code blocks every command in this folder.
 
-## Paste this into your host
+## 2. Open that folder in your app
 
-> Guide me through my first film using Anime Director. Check the studio and ask one question at a time. I have [idea or files]. Help me choose the full running time, story, art, characters, set, camera and sound. Show what you would put on the first sheet. Keep this local and stop before making images.
-
-You can replace the last two sentences with “Resume my existing film at [path]. Tell me which cut or scene you found and what is still open.” Never initialize over an existing production.
-
-## What the studio should ask you
-
-**First settle scale.** How long is the whole anime including opening, pauses, credits and any end card? Is this a hard delivery limit or a target? Where will people watch it? If unsure, have the studio show what fits in two different lengths. Pick one before allocating shots.
-
-**Then find the story.** Who do we follow, what do they want, what changes and how should the final image feel? What material already exists? The writer offers a short outline and a time budget. An example minute could spend 6 seconds establishing the place, 14 on the want, 18 on the obstacle, 12 on the choice, 7 on its consequence and 3 on the title. Count overlapping sound once. Read it at acting speed. Cut a beat or propose more time if the reaction disappears.
-
-**Choose a look and a world.** Ask which drawings, colours, line weight, movement and mood fit. What must we avoid? Who appears, at what age, height, costume and relationship? What time and place, building materials, props and light sources are possible? Ask which angles the director wants to try in 3D. Offer a simple map for a quiet scene. Show two specific options for undecided choices. The director chooses. See [how to build the sheets](../skills/anime-director/references/design-sheets.md).
-
-**Agree how we hear it.** Which language, subtitling, voices and music? What sound should survive a scene change? Where should the film fall quiet? Confirm format, resolution, frame rate, accessibility, release destinations, deadline, storage, upload permission and budget when relevant. Never ask for a key in chat. Keep unknowns open.
-
-## When you want to animate
-
-Ask whether the creator wants [direct Kie generation](kie.md), a different provider or local editing only. For Kie the host runs the preview, requests one precise confirmation, submits, polls and saves the result. Never ask the creator to upload the same references again. Check [post-production](../skills/anime-director/references/post.md) before choosing music or effects.
-
-See [what you decide at each review](../skills/anime-director/references/director-loop.md) for a sample conversation, how the studio handles revisions and which checks run in software.
-
-## Behind the conversation
-
-Run these from the toolkit. The host can do this for you. Use a fresh sibling path and replace the example names.
+Give it a second folder for your film, next to the studio. Films never go inside it.
 
 ```sh
-python tools/film.py new "../My film" "Last train"
-python tools/film.py intake
-python tools/studio.py scene
-python tools/film.py scene "Platform" --type dialogue
-python tools/film.py status
+mkdir "../My film"
 ```
 
-For an existing film use `python tools/film.py use "../My film"` instead of new. On a new project the host fills PROJECT.md, STORY.md, STYLE.md and DIRECTION.md. Tick a choice only on the director's decision. Keep proposals separate. Run `intake` to see the next open item. On an existing production use equivalent records. If a folder is blocked, authorize the intended sibling folder or ask for a portable plan. Never move private footage into the toolkit to solve access.
+Then start your app with both folders. In a desktop app, open the **anime-director** folder and add the film folder.
 
-The director chooses the script after a timed reading, independent script doctor and Humanizer pass. Review a style frame and the lead sheet before expanding the cast. Choose a set and map, then approve numbered shots and a timed rough cut with temporary audio. For each step let the director change only one variable and carry approved decisions forward. [Check before generation](../skills/anime-director/references/department-checks.md), [prepare a take](../skills/anime-director/references/animation.md) and [finish](../skills/anime-director/references/finishing.md).
+| Claude Code | Codex |
+|---|---|
+| `claude --add-dir "../My film"` | `codex --add-dir "../My film"` |
 
-End a working session with a brief note, for example `python tools/film.py note "Platform plan" "Director chose the dusk setting. Runtime still open. Next compare two outlines." --by "Studio"`. On resume, check the latest note against actual files. Never infer purchase approval from a note.
+The app asks whether you trust the folder. The studio brings [a few small checks](tools.md#checks-that-run-by-themselves) that run by themselves. One of them asks you before a paid call. Read them first if you like. Codex asks you to approve each one under `/hooks`.
 
-[Practice exercise](pilot.md) · [Tool reference](tools.md) · [Department owners](departments.md)
+## 3. Say hello
+
+Type `/anime-director` in Claude Code, `$anime-director` in Codex, or `@anime-director` in the ChatGPT app. You get a short menu. To begin a film straight away, paste this:
+
+> Guide me through my first film. Ask one question at a time. I have [an idea, a drawing, a clip]. Upload nothing, and stop before making pictures.
+
+To go on with a film you already have:
+
+> Carry on with my film in [folder]. Tell me which cut you found and what is still open.
+
+Nothing in an existing film is overwritten. A second chat can do a small check meanwhile, but let only one of them change the film. The work stops when your computer sleeps.
+
+## 4. Answer seven questions
+
+| | The studio asks | Why it comes early |
+|---|---|---|
+| **Runtime** | How long is the whole film, titles and credits too? Where will people watch it, and is it wide or upright? | Everything else has to fit in it, and every picture is drawn in that shape |
+| **Story** | Who do we follow, what changes, what do we see first, and what does the last picture leave us feeling? | The ending decides what the first minute is for |
+| **Look** | How should it be drawn, and what should it never look like? | Two or three pictures you like say more than words |
+| **Cast** | Who matters, and what does each one want? | A want gives every line a reason |
+| **World** | Which places come back? | A place you return to needs a map |
+| **Sound** | Which language? Where should music lead, and where silence? | Music added at the end fights the voices |
+| **Tools and limits** | What is the most you will spend, and may anything leave this computer? | A limit is not a yes to spend it |
+
+"I don't know yet" is a good answer. The studio then shows you two options, goes on and comes back to it. Start with a character or a picture if that is what you have. You can put your drawings, clips and script straight into the new film folder.
+
+## 5. Go through the seven steps
+
+| Step | What you see | What you decide | Only this step |
+|---|---|---|---|
+| **Idea** | Two or three stories that cost the hero something different | Which one, and the moment each scene is for | `/anime-ask` three ideas about a lighthouse |
+| **Script** | The lines, read aloud with a clock | Which lines stay | `/anime-script-check` |
+| **Look** | One finished picture, then people, places and colours | The style, each person, each place | `/anime-ask` a sheet for my hero |
+| **Storyboard** | A rough reel with grey cards and your voice, then the boards | The timing first, the pictures second | `/anime-board` |
+| **Rough cut** | The boards with voices, music and silence | Whether you feel what you should feel | `/anime-pacing-check` |
+| **Animate** | The prompt, the pictures and the exact price | Each paid run, one at a time | `/anime-prompt` |
+| **Edit and sound** | The film beside the version you liked last | The cut, the mix and when it is done | `/anime-transitions-check`, `/anime-visuals-check`, `/anime-sound-check` |
+
+You can stop after any step and come back. [How such a talk goes](../skills/anime-director/references/director-loop.md)
+
+The last column works without a film folder and without the other steps. For anything it doesn't name, type `/anime-ask` and say what you need: a camera angle, a song, a poster, a real anime example. In Codex these names start with `$`.
+
+**The rough reel is worth the most.** The fault that comes back most often is a scene that leaves no time to react, and you can hear it on grey cards before you have paid for anything. The studio first writes the lengths into the scene's beat sheet with you. Then record yourself playing the scene. Read the lines, make the noises with your mouth, and be quiet where the film is quiet. Put the file in the film folder and run this. Leave out `--voice` if you have no recording, and `--ratio` if your film is wide.
+
+```sh
+python tools/frames.py reel "../My film/Scenes/Platform/beats.csv" "../My film/Scenes/Platform/Boards" "../My film/Scenes/Platform/reel 1.mp4" --ratio 9:16 --voice "../My film/my voice.m4a"
+```
+
+Turn the subtitles on and play it once to somebody who knows nothing about the story. Ask only: what happened? What they missed needs more time or a clearer picture.
+
+## What does it cost?
+
+Story, script, plans, rough reels and all checks use the plan you have with Claude or ChatGPT. Finished pictures come from ChatGPT or from a picture service. Moving clips come from a video service, which charges for each one. [Kling through Kie](kie.md) is built in and costs about $2 for ten seconds in full HD (30 December 2026). You will throw some clips away. Plan to buy two to four times the seconds you show, so about $25 to $55 for one finished minute. People who make films alone report 7 to 25 hours of work for that minute. You see the exact price first and say yes to that one clip.
+
+## What leaves my computer?
+
+The tools run on your computer. What you type, and the pictures and frames your app looks at, go to the maker of that app, Anthropic or OpenAI, as in any talk with it. The studio asks before anything goes to another service, and once before your film goes from Claude Code to Codex.
+
+**Only Claude?** Everything works except making pictures through Codex. The studio writes a sheet you can paste into any picture tool, and files what you bring back. **Only Codex?** For pictures made by Codex you are one of the two people who check them.
+
+## What the studio does behind the talk
+
+You can run these yourself, but you don't have to.
+
+```sh
+python tools/film.py demo                                  # practise, then throw it away
+python tools/film.py new "../My film" "Last train"         # an empty folder, or one with your drawings in it
+python tools/film.py intake                                # the next open question
+python tools/film.py answer Runtime "45 seconds, on phones"   # add --open when it isn't decided yet
+python tools/film.py scene "Platform" --type dialogue      # working pages for one scene
+python tools/film.py status                                # where we are and what comes next
+python tools/film.py note "Platform" "Dusk is chosen. Runtime open." --by "Studio"
+```
+
+## Get a newer studio
+
+Your film lives in its own folder, so an update can't touch it. Paste this:
+
+> Is there a newer studio? Tell me in three lines what changes for me, and wait for my yes.
+
+Or do it by hand, in the **anime-director** folder:
+
+```sh
+git pull --ff-only --autostash
+python tools/studio.py check
+```
+
+Then start a new session, because the old one still follows the old pages. Your chosen film stays chosen. Did you change a role or add a workflow of your own? [Keep your changes](departments.md#update-after-your-own-changes).
+
+No Git? Unpack the new ZIP beside the old folder and run `python tools/film.py use "../My film"` in the new one. Take `team/lessons.local.json` with you if it is there, and keep the old folder until the new one works.
+
+## When something is off
+
+| What happens | Try this |
+|---|---|
+| It can't download, open folders or run commands | You may be in the chat part of the Claude app. Open its **Code** tab and paste it there |
+| The app doesn't know `/anime-director` | Open the **anime-director** folder itself, not the folder above it, and start a new session. After unpacking a ZIP check that `.claude`, `.agents` and `.codex` came along. They can be hidden |
+| It answers like an ordinary assistant | "Read AGENTS.md and skills/anime-director/SKILL.md, then start again" |
+| It opens an old `anime-director` | A skill with the same name in your personal skills folder wins in Claude Code. Rename or move that one |
+| The wrong film comes up, you moved the film folder, or you want to work on another one | `python tools/film.py use "../My film"` |
+| It can't open your film folder | Add the folder with `--add-dir`, or allow it when the app asks. Never move a film into the studio |
+| Commands are on hold with a message about Python | Install Python 3.11 or newer and open a new terminal |
+| Every command is blocked, and the message names Git Bash | Install [Git for Windows](https://git-scm.com/downloads/win), then start a new session |
+| "can't open file ... film.py" | The terminal is in another folder. Go to **anime-director** first |
+| You installed Python or FFmpeg and it is still not found | Open a new terminal, and a new session in your app |
+| Anything else | `python tools/film.py setup` and `python tools/studio.py check`, then [more fixes](tools.md#resume-or-troubleshoot) or [ask](https://github.com/NikJagan/anime-director/issues) |
+
+[Help test it](pilot.md) · [Words](words.md) · [Tools](tools.md) · [Who does what](departments.md)

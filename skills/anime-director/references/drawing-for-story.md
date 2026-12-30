@@ -34,7 +34,7 @@ Choose one method for the whole film. Mixing them looks like different films.
 
 One readable shape, two or three flat values, one direction, only when the stakes change. Make them as separate stills and add them in the edit. A video model may blend them. Try one, two and three frames at 24 fps.
 
-**Flash safety:** never more than three flashes in any second, and be careful with strong red ([W3C guidance](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)). Broadcasters have their own rules.
+**Flash safety:** never more than three flashes in any second, and be careful with strong red, and with stripes, spirals or speed lines that fill the screen and flicker ([W3C guidance](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)). Broadcasters have their own rules.
 
 ## Asking an image model
 

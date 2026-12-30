@@ -21,6 +21,7 @@ For each action prompt study [the missed strike and sound cases](../field-notes.
 | Each shot starts from the result of the last | Read the fight as "because of that, then". Cut blows that change nothing |
 | One movement per shot. Two exchanges at most before position, plan or condition changes | Count verbs and blows |
 | The key pose reads as a black shape, and the person hit gets more time than the hit | Fill the pose with black. Look for a clear reaction after contact |
+| In the biggest swing or jump we see the whole body and weapon once, before the camera goes close | Find that one wide drawing |
 | Slow into the wind-up, stop, one big jump at release, then recover | The largest gap between poses is at the release. Nobody attacks again before recovering |
 | Flash, squash or a white frame only on contact, for one or two frames | Watch the contact once with effects off |
 | The camera follows something or reveals something. Otherwise it stays still | Finish "this move shows ___" for each move |
@@ -37,9 +38,9 @@ At most one in a short fight, between exchanges, when the danger is low or both 
 
 ## Sound and music
 
-Give the designer a frame list of every contact, miss, power change and recovery with side, material and distance. Reconcile the list after each recut. Apply the [action listening checks](../sound/depth.md) with `--action` before mix sign-off.
+Give the designer a frame list of every contact, miss, power change and recovery with side, material and distance. Mark where somebody needs a breath, and let the next line sound like it. Reconcile the list after each recut. Apply the [action listening checks](../sound/depth.md) with `--action` before mix sign-off. The list is for checking time. It is no order for a sound on every line. In one fight, two added sounds were better than seventeen.
 
-Music follows changes in the fight, not every strike. It can change character with whoever is leading. Try the biggest hit with the music gone just before it.
+Music follows changes in the fight, not every strike. It can change character with whoever is leading. Let the song play through first. Then try, as a second version, the biggest hit with the music gone just before it.
 
 ## For generated clips
 

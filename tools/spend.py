@@ -54,6 +54,31 @@ def use(files, service, cost, unit, expected=None):
                      "the cost, then record their yes with: python tools/spend.py approve")
 
 
+def total(film):
+    """What the approvals under a film add up to, and what the service reported where it told us."""
+    used, waiting, reported = {}, {}, {}
+    for path in sorted(Path(film).rglob("approvals.json")):
+        for item in records.read(path, []):
+            name = item["service"], item["unit"]
+            if item["used"]:
+                used.setdefault(name, []).append(item["used"]["expected_cost"])
+            else:
+                waiting.setdefault(name, []).append(item["top_cost"])
+    for path in sorted(Path(film).rglob("handoff.json")):
+        item = records.read(path, {})
+        if type(item.get("creditsConsumed")) in (int, float):
+            reported.setdefault((item["service"], "credits"), []).append(item["creditsConsumed"])
+    lines = []
+    for name in sorted({*used, *waiting}):
+        line = f"{name[0]}: {len(used.get(name, []))} runs, expected {sum(used.get(name, [])):g} {name[1]}"
+        if name in reported:
+            line += f", {sum(reported[name]):g} reported for {len(reported[name])} of them"
+        if name in waiting:
+            line += f". {len(waiting[name])} more approved and not used, up to {sum(waiting[name]):g}"
+        lines.append(line)
+    return "\n".join(lines + ["Only runs that went through this toolkit are counted. Your bill is with the service."]) if lines else "No paid runs on record."
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     command = parser.add_subparsers(dest="command", required=True)
@@ -64,9 +89,14 @@ def main():
     item.add_argument("--unit", required=True, help="For example USD or credits")
     item.add_argument("--words", required=True, help="The director's own words")
     command.add_parser("show", help="List approvals beside these files").add_argument("files", nargs="+")
+    command.add_parser("total", help="Add up everything on record for a film").add_argument("film", help="The film folder")
     args = parser.parse_args()
     if args.command == "approve":
         print("Approved once: " + approve(args.files, args.service, args.top_cost, args.unit, args.words)[:12])
+    elif args.command == "total":
+        if not Path(args.film).is_dir():
+            raise ValueError("There is no folder " + args.film)
+        print(total(args.film))
     else:
         digest = studio.stamp(args.files)
         for item in read(args.files):

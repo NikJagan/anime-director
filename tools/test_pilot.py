@@ -1,9 +1,12 @@
 """First-session and local handoff checks. No network, provider or real director data."""
+from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import io
 import json
 import os
 from pathlib import Path
+import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -20,6 +23,10 @@ import spend
 import story
 import verify_patch
 import studio
+
+
+def png(wide, high):
+    return b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + wide.to_bytes(4) + high.to_bytes(4) + b"fixture"
 
 
 class Pilot(unittest.TestCase):
@@ -44,6 +51,115 @@ class Pilot(unittest.TestCase):
         page.write_text(page.read_text(encoding="utf-8").replace("[ ] Runtime", "[x] Runtime", 1), encoding="utf-8")
         self.assertIn("Story |", film.intake(self.home))
         self.assertNotIn("Runtime |", film.intake(self.home))
+        self.assertIn("Ticked without an answer: Runtime", film.intake(self.home))
+
+    def test_answer_is_saved_and_the_next_question_follows(self):
+        self.assertIn("1 of 7", film.intake(self.home))
+        shown = film.answer(self.home, "runtime", "45 seconds,\n on a phone")
+        self.assertIn("2 of 7. Story |", shown)
+        self.assertNotIn("Ticked without", shown)
+        film.answer(self.home, "Runtime", "60 seconds")
+        line = next(item for item in (self.home / "DIRECTION.md").read_text(encoding="utf-8").splitlines() if "Runtime" in item and "[x]" in item)
+        self.assertIn("45 seconds, on a phone", line)
+        self.assertTrue(line.endswith("60 seconds"))
+        for name, words in (("Budget", "none"), ("Story", "  ")):
+            with self.assertRaises(ValueError):
+                film.answer(self.home, name, words)
+
+    def test_answers_saved_at_the_same_moment(self):
+        names = [item[3].partition("|")[0].strip() for item in film.choices(self.home / "DIRECTION.md")]
+        with ThreadPoolExecutor(len(names)) as pool:
+            list(pool.map(lambda name: film.answer(self.home, name, "answer for " + name), names))
+        text = (self.home / "DIRECTION.md").read_text(encoding="utf-8")
+        self.assertEqual([name for name in names if "answer for " + name not in text], [])
+
+    def test_an_open_answer_comes_back_after_the_others(self):
+        shown = film.answer(self.home, "Runtime", "I don't know yet, a minute or two", later=True)
+        self.assertIn("2 of 7. Story |", shown)
+        self.assertIn("--open", shown)
+        for name in ("Story", "Look", "Cast", "World", "Sound"):
+            film.answer(self.home, name, "decided")
+        shown = film.answer(self.home, "Tools and limits", "decided")
+        self.assertIn("1 of 7. Runtime |", shown)
+        self.assertIn("a minute or two", shown)
+        self.assertNotIn("Say back", shown)
+        shown = film.answer(self.home, "Runtime", "90 seconds")
+        self.assertIn("Idea |", shown)  # The first step of the film comes next,
+        self.assertIn("First conversation is complete. Say back what is settled", shown)  # after a look at what was agreed.
+        self.assertNotIn("Say back", film.answer(self.home, "Idea", "the second one"))
+
+    def test_an_empty_style_page_is_named_once_pictures_start(self):
+        page = film.scene(self.home, "Platform", "dialogue") / "scene.md"
+        text = page.read_text(encoding="utf-8")
+        for stage, wanted in (("script", False), ("look", False), ("pictures", True), ("cut", True)):
+            page.write_text(re.sub(r"^Stage:.*$", "Stage: " + stage, text, flags=re.M), encoding="utf-8")
+            self.assertEqual("STYLE.md is still empty" in film.status(self.home), wanted, stage)
+        (self.home / "STYLE.md").write_text("Ink like our frame 3.", encoding="utf-8")
+        self.assertNotIn("STYLE.md is still empty", film.status(self.home))
+
+    def test_setup_says_first_whether_you_can_start(self):
+        def shown(**missing):
+            parts = [(name, name not in missing, "its use") for name in ("Python", "Commands", "Git", "FFmpeg")]
+            with mock.patch.object(film, "setup", lambda: iter(parts)), mock.patch.object(sys, "argv", ["film.py", "setup"]), mock.patch("sys.stdout", io.StringIO()) as out:
+                film.main()
+                return out.getvalue()
+        self.assertTrue(shown().startswith("You can start now."))
+        text = shown(FFmpeg=True)
+        self.assertTrue(text.startswith("You can start now."))
+        self.assertLess(text.index("Later, when a step asks for it"), text.index("FFmpeg: its use"))
+        text = shown(Git=True)
+        self.assertTrue(text.startswith("Get this first"))
+        self.assertNotIn("You can start now", text)
+
+    def test_the_director_may_bring_a_drawing(self):
+        folder = self.root / "Second film"
+        folder.mkdir()
+        for name in ("sketch.png", "desktop.ini"):
+            (folder / name).write_bytes(b"x")
+        film.new(folder, "Second")
+        self.assertEqual((folder / "sketch.png").read_bytes(), b"x")
+        self.assertEqual([item.name for item in film.starter().brought(folder)], ["sketch.png"])
+        for name in ("notes.md", "Old scenes"):
+            taken = self.root / name.partition(".")[0]
+            taken.mkdir()
+            (taken / name).mkdir() if name == "Old scenes" else (taken / name).write_text("mine", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "film.py use"):
+                film.new(taken, "Third")
+            self.assertEqual([item.name for item in taken.iterdir()], [name])
+
+    def test_a_scene_is_never_made_twice(self):
+        folder = film.scene(self.home, "Platform", "dialogue")
+        self.assertTrue((folder / "Boards").is_dir())
+        with self.assertRaisesRegex(ValueError, "already a scene called Platform"):
+            film.scene(self.home, "Platform", "action")
+
+    def test_a_moved_film_is_not_a_new_start(self):
+        gone = self.root / "Moved film"
+        with self.assertRaisesRegex(ValueError, "moved or renamed"):
+            film.current(gone)
+        with mock.patch.object(hooks, "ROOT", self.root):
+            self.saved.write_text(str(gone), encoding="utf-8")
+            told = json.dumps(hooks.start({"source": "startup", "cwd": str(self.root)}, "claude"))
+            self.assertIn("Moved film", told)
+            self.assertIn("moved or renamed", told)
+
+    def test_a_slip_in_a_box_never_hides_a_question(self):
+        page = self.home / "DIRECTION.md"
+        original = page.read_text(encoding="utf-8")
+        for box in ("- [x ] Runtime", "- [ x] Runtime", "-[X]Runtime"):
+            page.write_text(original.replace("- [ ] Runtime", box, 1), encoding="utf-8")
+            self.assertIn("Ticked without an answer: Runtime", film.intake(self.home), box)
+        for box in ("- [] Runtime", "- [  ] Runtime", "* [ ] Runtime"):
+            page.write_text(original.replace("- [ ] Runtime", box, 1), encoding="utf-8")
+            self.assertIn("Runtime |", film.intake(self.home), box)
+        page.write_text(original.replace("- [ ] Runtime", "- [?] Runtime", 1), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "nobody can read"):
+            film.intake(self.home)
+
+    def test_every_choice_can_be_answered(self):
+        for _, _, _, text in film.choices(self.home / "DIRECTION.md"):
+            shown = film.answer(self.home, text.partition("|")[0], "decided")
+        self.assertIn("Check the approved versions", shown)
 
     def test_no_borrowed_decisions(self):
         self.assertTrue(story.holes(self.home))
@@ -85,6 +201,19 @@ class Pilot(unittest.TestCase):
         for cost in (float("inf"), float("nan"), -1, 0):
             with self.assertRaises(ValueError):
                 spend.approve([self.saved], "test", cost, "test", "mock")
+
+    def test_what_a_film_cost(self):
+        self.assertIn("No paid runs", spend.total(self.home))
+        folder = self.home / "Takes/one"
+        folder.mkdir(parents=True)
+        (folder / "prompt.txt").write_text("a", encoding="utf-8")
+        spend.approve([folder / "prompt.txt"], "kie", 70, "credits", "Test")
+        spend.use([folder / "prompt.txt"], "kie", 60, "credits")
+        spend.approve([folder / "prompt.txt"], "kie", 80, "credits", "Test")
+        (folder / "handoff.json").write_text(json.dumps({"service": "kie", "creditsConsumed": 58}), encoding="utf-8")
+        text = spend.total(self.home)
+        for part in ("kie: 1 runs, expected 60 credits", "58 reported for 1", "1 more approved and not used, up to 80"):
+            self.assertIn(part, text)
 
     def test_missing_prompt_evidence(self):
         for name in studio.prompt_notes():
@@ -174,7 +303,24 @@ class Pilot(unittest.TestCase):
         result = self.take / "test.mp4"
         result.write_bytes(b"fixture only")
         _, output = motion.review_key(self.take, key, result.name)
-        self.assertEqual(motion.missing(self.take, output), list(motion.ROLES))
+        self.assertEqual(motion.missing(self.take, output), [motion.TIME, *motion.ROLES])
+
+        def look(role, verdict, by):
+            self.call("review", role, verdict, "--by", by, "--note", "Fixture", "--take", result.name, "--version", output)
+        with self.assertRaisesRegex(ValueError, "Time first"):
+            look("style-reviewer", "PASS", "one")
+        with self.assertRaisesRegex(ValueError, "READY or REWORK"):
+            look(motion.TIME, "PASS", "two")
+        look(motion.TIME, "REWORK", "two")
+        self.assertIn(motion.TIME, motion.missing(self.take, output))
+        look(motion.TIME, "READY", "two")
+        look("style-reviewer", "PASS", "one")
+        look("production-supervisor", "PASS", "one")
+        self.assertEqual(motion.missing(self.take, output), ["a different reviewer for each check"])
+        look("production-supervisor", "PASS", "three")
+        self.assertEqual(motion.missing(self.take, output), [])
+        with self.assertRaisesRegex(ValueError, "returned take"):
+            self.call("review", motion.TIME, "READY", "--by", "two", "--note", "Fixture", "--version", key)
         result.write_bytes(b"changed")
         self.assertNotEqual(output, motion.review_key(self.take, key, result.name)[1])
 
@@ -193,7 +339,7 @@ class Pilot(unittest.TestCase):
         self.prepare()
         self.spec.update(service="kie", model=kie.PRO, resolution="1080p", aspect_ratio="16:9", audio="off")
         self.update()
-        (self.take / "ref.png").write_bytes(b"\x89PNG\r\n\x1a\nfixture")
+        (self.take / "ref.png").write_bytes(png(1920, 1080))
         _, files, version = motion.package(self.home, self.take)
         for role in motion.ROLES:
             self.call("review", role, "PASS", "--by", role, "--note", "Fixture", "--version", version)
@@ -255,6 +401,23 @@ class Pilot(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Already handed"):
             self.call("handoff", "--version", version)
 
+    def test_picture_limits_are_checked_before_money(self):
+        self.set_up_kie()
+        for name, wide, high, fine in (("small", 480, 270, False), ("strip", 1920, 736, False), ("edge", 750, 300, True), ("tall", 1080, 1920, True)):
+            folder = self.take.with_name(name)
+            shutil.copytree(self.take, folder)
+            (folder / "ref.png").write_bytes(png(wide, high))
+            spec = {**self.spec, "service": "kie", "unit": "credits", "resolution": "1080p", "model": kie.FRAME,
+                    "aspect_ratio": "source", "audio": "on", "quote": 7}
+            (folder / "motion.json").write_text(json.dumps(spec), encoding="utf-8")
+            if fine:
+                kie.prepare(self.home, folder)
+            else:
+                with self.assertRaisesRegex(ValueError, f"{wide} by {high}"):
+                    kie.prepare(self.home, folder)
+        with self.assertRaisesRegex(ValueError, "damaged"):
+            kie.picture_size(b"\xff\xd8\xff\xe0\0\x10JFIF")
+
     def test_full_mock_kie_roundtrip(self):
         files, version = self.set_up_kie()
         reqs = []
@@ -289,6 +452,53 @@ class Pilot(unittest.TestCase):
         (self.take / "result.mp4").write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "does not match"):
             self.call("status", "--take", "result.mp4")
+
+    def test_prompt_against_the_beat_sheet(self):
+        def row(start, end, kind, text="", shot="1"):
+            return dict(start=start, end=end, kind=kind, text=text, shot=shot)
+        rows = [row(0, 2, "line", "You came back."), row(2, 3.5, "reaction"), row(3.5, 5, "line", "I missed the last train!")]
+        good = """Two people on a platform. A 35-50 mm feel, 2 to 3 people behind them.
+0.00–2.00. Wide. She turns: “You came back.”
+Shot 2 (2.0-3.5s): his face. Nobody speaks.
+- 3.5 to 5 He says "I missed the last train!" """
+        self.assertEqual(motion.read_against(good, rows, 5), [])
+
+        def says(prompt, seconds=5):
+            return " / ".join(text for _, text in motion.read_against(prompt, rows, seconds))
+        self.assertIn("reaction to 3.50 has no time range", says(good.replace("Shot 2 (2.0-3.5s): his face", "Then his face")))
+        self.assertIn("nothing from here to 3.50", says(good.replace("Shot 2 (2.0-3.5s): his face", "Then his face")))
+        self.assertEqual(says(good.replace("Shot 2 (2.0-3.5s): his face. Nobody", "0:02-0:03.5 His face. Nobody")), "")
+        self.assertIn("overlap", says(good.replace("2.0-3.5s", "1.5-3.5s")))
+        self.assertIn("The order is for 6 seconds", says(good, 6))
+        self.assertIn("not in the prompt word for word: I missed the last train!", says(good.replace("the last", "my")))
+        self.assertIn("None of the lines", says("A silent clip. From 2 to 3.5 he looks at her."))
+        self.assertNotIn("reaction", says("A silent clip. From 2 to 3.5 he looks at her."))
+        for change in (("0.00–2.00. Wide", "1. 0-2 s: Wide"), ("0.00–2.00. Wide", "## 0-2 s\nWide"), ("A 35-50 mm feel", "\n35-50 mm lens")):
+            self.assertEqual(says(good.replace(*change)), "", change)  # Other ways to write the same thing.
+        self.assertIn("can't read any times", says("She turns. He looks at her."))
+        self.assertIn("nothing from here to 2.30", says(good.replace("2.0-3.5s", "2.3-3.5s")))
+        self.assertIn("reaction to 3.50 has no time range", says(good.replace("Shot 2 (2.0-3.5s): his face.", "2.0-2.5 His face.\n2.5-3.5 She leaves.")))
+        self.assertIn("word for word: Go.", " / ".join(text for _, text in motion.read_against(good + "\nHer hand looks good.", [*rows, row(4, 5, "line", "Go.")], 5)))
+
+    def test_shots_missing_in_a_take(self):
+        rows = [dict(start=start, end=start + 1, shot=shot) for start, shot in enumerate(("a", "", "b", "a"))]
+        self.assertIsNone(motion.lost_shots(rows, 3))
+        self.assertIn("asked for 3 shots and this file shows 2", motion.lost_shots(rows, 2))
+
+    def test_the_director_overrules_both(self):
+        def reviews(*names):
+            return [dict(role=role, by=name) for role, name in zip(motion.ROLES, names)]
+        self.assertEqual(studio.judges(reviews("The director ", "the director")), 2)
+        self.assertEqual(studio.judges(reviews("Claude", "claude")), 1)
+        self.assertEqual(studio.judges(reviews("Claude", "the director")), 2)
+
+    def test_the_examples_in_our_own_guide_pass(self):
+        """The timed examples on the prompt pages must not trip the check a newcomer runs on a copy of them."""
+        pages = studio.ROOT / "skills/anime-director/references/prompts"
+        for page, seconds in (("action.md", 5), ("numbered-boards.md", 6)):
+            text = pages.joinpath(page).read_text(encoding="utf-8")
+            found = motion.read_against("\n".join(line for line in text.splitlines() if re.match(r"(> |    )\d", line)), [], seconds)
+            self.assertEqual(found, [], page)
 
     def test_snap_cuts_and_intrusion(self):
         _, flags = motion.beats.check_cut([0.2, 0.52, 1.05], 3)

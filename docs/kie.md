@@ -21,7 +21,7 @@ Run `python tools/film.py setup` to check presence locally. Ask the host to run 
 3. Run `python tools/motion.py status FOLDER`. Record the independent input reviews for this ID. The full ID covers the prompt, settings, ordered images, beats.csv and local whole-film script review. Only prompt text, approved images and provider-specific settings leave the computer. Keep review notes and study materials local. A textual prompt must itself be safe to send.
 4. After the director asks to proceed, the host runs `python tools/kie.py submit FOLDER --version ID --ask`. This opens a local desktop confirmation after checking the current balance. The director checks the version and clicks Yes for this specific upload and expense. Declining leaves the take unsent. Agents must never click for the director. If the desktop blocks windows, use the terminal option below.
 5. Run `python tools/kie.py poll FOLDER --wait`. It checks the saved job every ten seconds for up to ten minutes. Repeat poll on the same folder if still processing. It never starts another generation. Confirm status and reported cost from handoff.json. Unknown charges stay unknown.
-6. Run `python tools/motion.py status FOLDER --take result.mp4`. Review the real output, detected cuts and both neighbours at speed. Record both output reviews with the returned output ID. Keep the downloaded original. Edit copies separately.
+6. Run `python tools/motion.py status FOLDER --take result.mp4`. Review the real output, detected cuts and both neighbours at speed. Record the pacing editor's READY first, then both output reviews, with the returned output ID. Keep the downloaded original. Edit copies separately.
 
 ## Supported direct routes
 
@@ -29,9 +29,9 @@ Run `python tools/film.py setup` to check presence locally. Ask the host to run 
 | --- | --- |
 | [kling-3.0/video](https://docs.kie.ai/market/kling/kling-3-0) | One start or start and end. Pro, single shot, 3–15 seconds. audio `on` or `off`. aspect_ratio `16:9`, `9:16` or `1:1`. Match frame shape. |
 | [kling-4.5-preview/image-to-video](https://docs.kie.ai/market/kling/v4-5-preview-image-to-video) | Start or start and end. 3–45 seconds, audio `on`, aspect_ratio `source`. Use matching frame shapes. |
-| [kling-4.5-preview/reference-to-video](https://docs.kie.ai/market/kling/v4-5-preview-reference-to-video) | 1–9 ordered stills, each named in the prompt as `@image_1` through the actual count. 3–45 seconds, audio `on`. Choose 16:9, 9:16, 1:1, 21:9, 4:3 or 3:4. |
+| [kling-4.5-preview/reference-to-video](https://docs.kie.ai/market/kling/v4-5-preview-reference-to-video) | 1–9 ordered stills, each named in the prompt as `@image_1` through the actual count. 3–45 seconds, audio `on`. Choose 16:9, 9:16, 1:1, 21:9, 4:3 or 3:4. The video may open on the reference pictures. Check the first two seconds frame by frame and trim. |
 
-Use permitted PNG or JPEG images. Check current dimension, file and prompt limits in the linked route. Both 4.5 routes request a final take. No draft or automatic fallback. Consult [upload](https://docs.kie.ai/file-upload-api/upload-file-stream), [credit](https://docs.kie.ai/common-api/quickstart) and [job status](https://docs.kie.ai/market/common/get-task-detail) if troubleshooting.
+Use permitted PNG or JPEG images. On 30 December 2026 both 4.5 routes took up to 30 MB, at least 300 pixels on each side and a shape between 2:5 and 5:2. The tool checks those before it asks for money. Check the linked page for changes and for prompt length. Both 4.5 routes here request a final take. Kie also offers a cheaper 480p draft that can become the final for a second charge. This tool doesn't use it. On paper a draft saves money from the second take of a shot (11.8 credits a second against 44.2, 30 December 2026). No automatic fallback. Consult [upload](https://docs.kie.ai/file-upload-api/upload-file-stream), [credit](https://docs.kie.ai/common-api/quickstart) and [job status](https://docs.kie.ai/market/common/get-task-detail) if troubleshooting.
 
 ## Terminal approval and recovery
 

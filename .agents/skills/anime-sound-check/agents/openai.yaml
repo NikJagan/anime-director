@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anime sound check"
+  short_description: "Finds lost words, jumping music and late effects"
+  default_prompt: "Use $anime-sound-check and ask me for what you need."

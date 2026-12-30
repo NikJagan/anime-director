@@ -66,6 +66,24 @@ def check_url(url):
     return url
 
 
+def picture_size(data):
+    """Width and height from the start of a PNG or JPEG."""
+    if data.startswith(b"\x89PNG\r\n\x1a\n") and data[12:16] == b"IHDR" and len(data) >= 24:
+        return int.from_bytes(data[16:20]), int.from_bytes(data[20:24])
+    place = 2
+    while data.startswith(b"\xff\xd8") and place + 9 <= len(data) and data[place] == 0xFF:
+        kind = data[place + 1]
+        if kind == 0xFF:
+            place += 1
+        elif kind == 1 or 0xD0 <= kind <= 0xD9:
+            place += 2
+        elif 0xC0 <= kind <= 0xCF and kind not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(data[place + 7:place + 9]), int.from_bytes(data[place + 5:place + 7])
+        else:
+            place += 2 + int.from_bytes(data[place + 2:place + 4])
+    raise ValueError("A reference is damaged. Export it again as PNG or JPEG.")
+
+
 def upload(data):
     name, boundary = uuid.uuid4().hex, uuid.uuid4().hex
     ext = "png" if data.startswith(b"\x89PNG") else "jpg"
@@ -129,6 +147,12 @@ def prepare(home, folder):
     images = snapshots[2:-2]
     if not all(data.startswith((b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")) for data in images):
         raise ValueError("A reference is not PNG or JPEG.")
+    if spec["model"] in (REFERENCE, FRAME):
+        for path, data in zip(refs, images):
+            wide, high = picture_size(data)
+            if min(wide, high) < 300 or not 2 / 5 <= wide / high <= 5 / 2:
+                raise ValueError(f"{path.name} is {wide} by {high} pixels. Kling 4.5 takes 300 or more on each side "
+                                 "and a shape between 2:5 and 5:2.")
     prompt = snapshots[0].decode("utf-8")
     preview = payload(spec, prompt, [str(path) for path in refs])
     print("Local preview", version, "\n", json.dumps(preview, indent=2, ensure_ascii=False))

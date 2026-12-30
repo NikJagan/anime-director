@@ -11,6 +11,13 @@ import learn
 import make_image
 
 
+class SharedTests(unittest.TestCase):
+    def test_your_own_lessons_stay_out_of_the_way_of_updates(self):
+        """Git ignores every *.local.* file, so an update can't collide with it and a public copy can't carry it along."""
+        self.assertIn(".local.", learn.SHARED.name)
+        self.assertIn("*.local.*", (learn.ROOT / ".gitignore").read_text(encoding="utf-8").split())
+
+
 class LoopTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

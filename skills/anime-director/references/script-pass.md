@@ -6,12 +6,12 @@ Read the bundled [Humanizer](../../humanizer/SKILL.md). After the pass give the 
 
 ## Order
 
-1. **Cut.** Read the scene once at speaking pace. Remove each line in turn and ask what the audience loses. If the picture, a prop or the next line already gives it, cut the line.
+1. **Cut.** Read the scene once at speaking pace. Remove each line in turn and ask what the audience loses. If the picture, a prop or the next line already gives it, cut the line. **Protect the setup.** Before a line goes, read on to the next turn or joke. If that now comes from nowhere, the line was its setup. Keep it, or add one more. A turn needs time to be believed.
 2. **Test what is left** with the questions below.
 3. **Rewrite** the lines that fail. Change as little as fixes the problem.
 4. **Run the humanizer** over the result, using the table below.
 5. **Read it aloud** in the performance language, then read the subtitles alone.
-6. Return READY or REWORK with the version, then the clean script, then the marked list.
+6. Return READY or REWORK with the version, then the clean script, then the marked list. A line you rewrote is a new line. The dialogue editor or the scene's lead reads it before it counts, never you alone.
 
 ## Questions for a line
 

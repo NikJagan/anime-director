@@ -11,9 +11,11 @@ import sys
 if sys.version_info < (3, 11):
     sys.exit("You need Python 3.11 or newer. This is " + sys.version.split()[0])
 
+import beats
 import blockout
 import hooks
 import learn
+import records
 import studio
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,10 +39,11 @@ def check_selection(folder):
 def current(folder=None):
     folder = folder or os.environ.get("ANIME_FILM") or (SAVED.read_text(encoding="utf-8").strip() if SAVED.is_file() else None)
     if not folder:
-        raise ValueError('No film chosen. Start one with "film.py new", or choose one with "film.py use".')
+        raise ValueError('No film chosen. Start one with: python tools/film.py new "../My film" "My film"\n'
+                         'Or choose one you have: python tools/film.py use "../My film"')
     folder = outside(folder)
     if not folder.is_dir():
-        raise ValueError("The film folder is missing: " + str(folder))
+        raise ValueError(f'The film folder is not here any more: {folder}\nIf you moved or renamed it, run: python tools/film.py use "../its new name"')
     return Path(folder).resolve()
 
 
@@ -58,13 +61,17 @@ def new(folder, title):
     return use(folder)
 
 
-def create(folder, title):
-    """Make an empty production without changing the user's selection."""
-    folder = outside(folder)
+def starter():
     spec = importlib.util.spec_from_file_location("start_film", ROOT / "skills/anime-director/scripts/start_film.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.start(folder, title)
+    return module
+
+
+def create(folder, title):
+    """Make an empty production without changing the user's selection."""
+    folder = outside(folder)
+    starter().start(folder, title)
     for name in ("Scenes", "Progress", "Learning"):
         (folder / name).mkdir()
     return folder
@@ -74,7 +81,9 @@ def scene(film, name, kind):
     if re.search(r'[<>:"/\\|?*]', name) or name.strip(" .") != name or not name:
         raise ValueError("Use a plain name for the scene, without / or :")
     folder = film / "Scenes" / name
-    folder.mkdir(parents=True)
+    if folder.exists():
+        raise ValueError(f"There is already a scene called {name}. Choose another name, or work in {folder}")
+    (folder / "Boards").mkdir(parents=True)
     for template in ("scene.md", "shots.md"):
         shutil.copyfile(ROOT / "templates" / template, folder / template)
     for template in ("beats.csv", "cues.csv", "sources.csv", "edits.csv"):
@@ -116,15 +125,65 @@ def note(film, author, title, text):
     return path
 
 
+def choices(page):
+    """Every box on the page as line number, heading, ticked or not, and its text."""
+    found, heading = [], ""
+    for number, line in enumerate(page.read_text(encoding="utf-8").splitlines()):
+        if line.startswith("#"):
+            heading = line.lstrip("# ").strip()
+        box = re.fullmatch(r"\s*[-*+]\s*\[([^\]]{0,3})\]\s*(?!\()(.+)", line)
+        if box:
+            mark = box[1].strip().casefold()
+            if mark not in ("", "x"):
+                raise ValueError(f"Line {number + 1} of {page} has a box nobody can read. Write [ ] for open or [x] for decided.")
+            found.append((number, heading, mark == "x", box[2].strip()))
+    return found
+
+
 def intake(film):
     page = film / "DIRECTION.md"
     if not page.is_file():
         return "Existing film. Read its project index, visual guide and latest decisions. Ask only for missing choices."
-    lines = page.read_text(encoding="utf-8").splitlines()
-    pending = [line[6:] for line in lines if line.startswith("- [ ] ")]
+    found = choices(page)
+    module = starter()
+    asked = (module.QUESTIONS + "\n" + module.REVIEWS).splitlines()
+    empty = [text for _, _, done, text in found if done and f"- [ ] {text}" in asked]
+    pending = [item for item in found if not item[2]]
+    lines = [f"Ticked without an answer: {text.partition('|')[0].strip()}. Ask again or write down what was decided." for text in empty]
     if not pending:
-        return "Check the approved versions in DIRECTION.md against the current scene. No spend implied."
-    return f"Next director choice ({len(pending)} open): {pending[0]}\nRead {page}. Reuse answers and ask one question at a time."
+        return "\n".join(lines + ["Check the approved versions in DIRECTION.md against the current scene. No spend implied."])
+    here = [item for item in pending if item[1] == pending[0][1]]  # Questions kept open come back after the untouched ones.
+    _, heading, _, text = next((item for item in here if f"- [ ] {item[3]}" in asked), here[0])
+    group = [item[3] for item in found if item[1] == heading]
+    name = text.partition("|")[0].strip()
+    if heading != found[0][1] and not any(done for _, where, done, _ in found if where == heading):
+        lines.append(f"{found[0][1]} is complete. Say back what is settled, one line for each answer. They can change any of it. "
+                     "Then offer one thing: two or three stories to choose from, now or another day.")
+    lines += [f"{heading}, {group.index(text) + 1} of {len(group)}. {text}",
+              f'Ask only this one, and reuse what the director already said. Save it: python tools/film.py answer "{name}" "their words"',
+              "No answer yet? Offer two options, save what they said with --open and go on. It comes back after the others."]
+    if sys.platform == "win32":
+        lines.append('Words with quotation marks go into a text file first: "@words.txt" in place of the words, itself in quotation marks.')
+    return "\n".join(lines)
+
+
+def answer(film, name, words, later=False):
+    """Write the director's answer behind its question and tick the box. An earlier answer stays on the line."""
+    page = film / "DIRECTION.md"
+    if not page.is_file():
+        raise ValueError("This film has no DIRECTION.md. Write the answer in its own project page.")
+    words = " ".join(words.split())
+    if not words:
+        raise ValueError("Give the answer in the director's own words.")
+    with records.locked(page):  # Two answers saved at the same moment would lose one.
+        found = choices(page)
+        hits = [item for item in found if item[3].partition("|")[0].strip().casefold() == name.strip().casefold()]
+        if len(hits) != 1:
+            raise ValueError("Choose one of: " + ", ".join(item[3].partition("|")[0].strip() for item in found))
+        lines = page.read_text(encoding="utf-8").splitlines()
+        lines[hits[0][0]] = f"- [{' ' if later else 'x'}] {hits[0][3]} **{datetime.date.today()}:** {words}"
+        page.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return intake(film)
 
 
 def status(film):
@@ -142,10 +201,14 @@ def status(film):
             lines.append(studio.describe(studio.stage(name), kind if kind in studio.SCENES else None))
         except ValueError:
             lines.append("  Set Stage in scene.md to one of: " + ", ".join(item["name"] for item in studio.PIPELINE))
+    drawn = [item["name"] for item in studio.PIPELINE][4:]  # After idea, plan, script and look.
+    style = film / "STYLE.md"
+    if any(name in drawn for _, name, _ in active) and style.is_file() and starter().NO_STYLE in style.read_text(encoding="utf-8", errors="replace"):
+        lines += ["", "STYLE.md is still empty, so every new picture guesses the look. Choose one picture with the director first and write it down there, with its file."]
     import benchmarks  # Here, because it needs this file first.
-    if active and benchmarks.gaps(film):
-        lines += ["", "Optional benchmarks missing for: " + ", ".join(benchmarks.gaps(film))]
     results = learn.results(film)
+    if results and benchmarks.gaps(film):
+        lines += ["", "No approved example clip yet for: " + ", ".join(benchmarks.gaps(film))]
     waiting = [item for item in results if not item["director"]]
     if waiting:
         lines += ["", f"{len(waiting)} results are waiting for the director's reaction. Newest: {waiting[-1]['shot']} ({waiting[-1]['id']})"]
@@ -163,18 +226,19 @@ def setup():
     except ValueError:
         browser = False
     yield "Python 3.11 or newer", sys.version_info >= (3, 11), "every tool here"
-    yield "Git", have("git"), "getting updates and the checks that run by themselves"
-    yield "FFmpeg", have("ffmpeg") and have("ffprobe"), "cutting and measuring video and sound"
+    yield "Commands and checks of both apps", all((ROOT / path).exists() for path in studio.HIDDEN), "typing /anime-director, and a question before a paid call. Missing after a ZIP? Unpack it again with its hidden folders"
+    yield "Git", have("git"), "getting updates" + (". Claude Code on Windows can't run any command here without it. To get it: winget install Git.Git" if sys.platform == "win32" else "")
+    yield "FFmpeg", have("ffmpeg") and have("ffprobe"), f"the rough reel, and measuring video and sound. To get it: {beats.GET_FFMPEG}"
     yield "Chrome or Edge", browser, "pictures from the 3D scene tool"
-    yield "Kie key in environment", bool(os.environ.get("KIE_API_KEY", "").strip()), "optional direct Kling video. See docs/kie.md. No network check."
-    yield "Claude Code", have("claude", "claude.cmd"), "optional host and agents"
-    yield "Codex CLI", have("codex", "codex.cmd"), "pictures through your ChatGPT plan, and a second opinion"
+    yield "Kie key in environment", bool(os.environ.get("KIE_API_KEY", "").strip()), "optional, for direct Kling video. See docs/kie.md"
+    yield "yt-dlp", have("yt-dlp"), "optional, for studying a public video"
+    yield "Claude Code in the terminal", have("claude", "claude.cmd"), "optional. The desktop app works without it"
+    yield "Codex in the terminal", have("codex", "codex.cmd"), "optional, for pictures through your ChatGPT plan and a second opinion"
 
 
 def demo():
     """Use a throwaway film and the shipped examples. Never touch film.local.txt."""
     import tempfile
-    import beats
     import story
     import json
     studio.verify()
@@ -188,11 +252,9 @@ def demo():
         issues = beats.check_sheet(rows)
         if issues:
             raise ValueError(f"Sample timing needs review: {issues}")
-        print(f"Practice only. Indexed {len(story.scenes(folder))} scene. Checked {len(rows)} beats in a separate timing exercise.")
-        print(studio.describe(studio.stage("script"), "comedy"))
-        print("Try asking: Show me where the listener reacts. Change only that pause.")
-        print("This rehearses the tools. No agent verdicts, generation or charges.")
-    print("Practice complete. Your selected film is unchanged.")
+        print(f"Made a practice film with {len(story.scenes(folder))} scene and checked the timing of {len(rows)} moments in it.")
+    print("Everything works. The practice film is gone again, your own film is unchanged, and nothing was sent or paid for.")
+    print("Next: open this folder in a new session and type /anime-director. In Codex type $anime-director.")
 
 
 def main():
@@ -204,7 +266,12 @@ def main():
     item.add_argument("folder")
     item.add_argument("title")
     command.add_parser("use", help="Choose a film you already have").add_argument("folder")
-    command.add_parser("intake", help="Show the next open director choice").add_argument("--film")
+    command.add_parser("intake", help="Show the next question for the director").add_argument("--film")
+    item = command.add_parser("answer", help="Save the director's answer and show the next question")
+    item.add_argument("name", help="The words before the bar in DIRECTION.md, such as Runtime")
+    item.add_argument("words", help="The answer in the director's own words, or @file.txt")
+    item.add_argument("--open", action="store_true", help="No decision yet. Keep the question open and come back to it after the others")
+    item.add_argument("--film")
     item = command.add_parser("status", help="Where the film stands and what comes next")
     item.add_argument("--film")
     item = command.add_parser("scene", help="Add a scene with its working pages")
@@ -218,16 +285,35 @@ def main():
     item.add_argument("--film")
     args = parser.parse_args()
     if args.command == "setup":
-        for name, fine, use_for in setup():
-            print(f"{'ok     ' if fine else 'missing'}  {name}: {use_for}")
-        print("Story and planning can start now. Check the tools for your next stage only.")
-        print("Next: python tools/film.py demo   (offline, no account or credits)")
+        parts = list(setup())
+        first = [part for part in parts[:3] if not part[1]]
+        if first:
+            print("Get this first, then open a new terminal and run this again:")
+        else:
+            print("You can start now. Open this folder and your film folder in a new session and type /anime-director. In Codex type $anime-director.")
+        for name, _, use_for in first:
+            print(f"  {name}: {use_for}")
+        print("\nHere already: " + ", ".join(name for name, fine, _ in parts if fine))
+        later = [part for part in parts[3:] if not part[1]]
+        if later:
+            print("\nLater, when a step asks for it:")
+        for name, _, use_for in later:
+            print(f"  {name}: {use_for}")
+        print("\nWant to see the tools work first? python tools/film.py demo   (offline and free)")
     elif args.command == "demo":
         demo()
     elif args.command == "intake":
         print(intake(current(args.film)))
+    elif args.command == "answer":
+        words = Path(args.words[1:]).read_text(encoding="utf-8-sig") if args.words.startswith("@") else args.words
+        print(answer(current(args.film), args.name, words, args.open))
     elif args.command == "new":
-        print(f"Started {new(args.folder, args.title)}\nNext: run python tools/film.py intake and let the studio guide the first conversation.")
+        folder = new(args.folder, args.title)
+        found = [item.name for item in starter().brought(folder)]
+        print(f"Started {folder}" + (f"\nThe director brought: {', '.join(found)}. Look at it before you ask." if found else ""))
+        print("Say first: seven short questions, one at a time, about half an hour. They can stop after any answer and go on another day. "
+              "Every answer is saved. Nothing is sent and nothing costs extra.")
+        print(intake(folder))
     elif args.command == "use":
         print("Using " + str(use(args.folder)))
     elif args.command == "scene":

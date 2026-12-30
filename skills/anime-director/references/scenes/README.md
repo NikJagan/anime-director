@@ -23,7 +23,7 @@ Ask for the team with `python tools/studio.py scene comedy`.
 3. The beats that lead there, and what each one prepares.
 4. What stays ordinary so the moment stands out: shot size, length, movement or sound.
 5. Where music enters, changes and stops, and the one place that needs silence.
-6. The riskiest shot to generate, and a simpler way to get the same feeling.
+6. The riskiest shot to generate, when we make it, and a simpler way to get the same feeling. Made first, it shows what the rest will cost.
 
 ## Rules every lead shares
 

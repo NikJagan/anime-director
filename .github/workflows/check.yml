@@ -1,0 +1,27 @@
+name: Check the toolkit
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: FFmpeg, for the video and sound tests
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: python tools/studio.py check
+      - run: python -m unittest discover -s tools
+      - name: No film material
+        shell: bash
+        run: "! git -c core.quotepath=off ls-files | grep -iE '\\.(png|jpe?g|webp|gif|avif|heic|tiff?|bmp|psd|kra|clip|blend|mp4|mov|m4v|avi|webm|mkv|wav|mp3|m4a|aac|flac|ogg|opus|aiff?|zip|pdf|docx?|prproj|drp)$'"

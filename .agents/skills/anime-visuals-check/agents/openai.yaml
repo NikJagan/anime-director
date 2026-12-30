@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anime visuals check"
+  short_description: "Finds faces, hands, clothes and places that drift"
+  default_prompt: "Use $anime-visuals-check and ask me for what you need."

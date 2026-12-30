@@ -81,7 +81,7 @@ def problem(film, shot):
 
 
 def shots(path):
-    """Shot names from a shot list (.md) or a 3D scene (.json)."""
+    """Shot names from every table of a shot list (.md), each name once, or from a 3D scene (.json)."""
     path = Path(path)
     if path.suffix == ".json":
         return [beat["name"] for beat in blockout.load(path)["beats"]]
@@ -94,6 +94,7 @@ def shots(path):
             inside = True
         elif inside and cells[0] and not re.fullmatch(r":?-+:?", cells[0]):
             rows.append(cells[0].strip("* "))
+    rows = list(dict.fromkeys(rows))
     if not rows:
         raise ValueError(f"No shots found in {path.name}. Add a named row under the Shot column before checking references.")
     return rows

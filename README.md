@@ -1,73 +1,99 @@
 # Anime Director
 
-Direct an original anime short in **Codex or Claude Code**. Bring an idea, a sketch or an existing cut. You choose what the audience should feel. The studio helps you write, storyboard, animate and finish the film.
+**A virtual anime studio inside [Claude Code](https://code.claude.com/docs/en/overview) and [Codex](https://learn.chatgpt.com/docs/codex/cli).** You direct in plain words. It helps you write, design, storyboard, animate, edit and mix your own short film. No drawing or code needed.
 
-**[First setup guide](docs/first-run.md)** · [What you decide](skills/anime-director/references/director-loop.md) · [All roles and stages](docs/production-map.md) · [Studio research](docs/studio-practice.md)
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=4qSFgOh6NvU"><img src="https://i.ytimg.com/vi/4qSFgOh6NvU/maxresdefault.jpg" width="720" alt="TRISHUL, an Indian fantasy anime"></a>
+  <br><br>
+  <a href="https://www.youtube.com/watch?v=4qSFgOh6NvU"><img src="docs/assets/watch-trishul.svg" width="296" alt="Watch TRISHUL on YouTube"></a>
+  <br>
+  3½ minutes, made while building this studio
+</p>
 
-## Try a scene locally
+## Start
 
-Use Git, Python 3.11+ and either host. This rehearsal needs no provider key, uploads or generation credits.
+1. Open Claude Code or Codex and paste this:
 
-```sh
-git clone https://github.com/NikJagan/anime-director.git
-cd anime-director
-python tools/film.py setup
-python tools/studio.py check
-python tools/film.py demo
-```
+   ```text
+   Clone https://github.com/NikJagan/anime-director
+   Run its setup check.
+   Make an empty folder beside it for my film.
+   Then tell me how to open both in a new session.
+   ```
 
-Open the cloned folder in your host. Keep your film in a separate folder. Add FFmpeg and FFprobe for media checks. Try this first prompt.
+2. Open both folders in a new session.
+3. Type `/anime-director`. In Codex commands start with `$`, in the ChatGPT app with `@`.
+4. Pick from the menu: a whole film, one check or one specialist.
 
-> Help me make a 45-second short about a potter who misses the last train. Ask one question at a time. Show me two possible endings and how long each needs. Stop before generating images.
+The first session takes about half an hour and costs nothing extra. [Set it up by hand](docs/first-run.md)
 
-## How you direct
+## Make a film, or call one part
 
-```mermaid
-flowchart LR
-  A[You set the goal] --> B[Studio shows options]
-  B --> C{Your call}
-  C -->|Revise| B
-  C -->|Choose| D[Save the decision]
-  D --> E[Review the next cut]
-```
+<!-- workflows: python tools/studio.py sync -->
 
-Choose the runtime, script, art style, cast, locations, 3D staging and sound. Watch a timed rough cut before buying motion. If three cuts crowd one second, the studio flags it and offers a simpler edit. You can keep a take, recut it, or request another. Approving a board leaves uploads, charges and publication undecided.
+| Type | What it does |
+|---|---|
+| `/anime-director` | Makes a film with you, from the idea to the finished cut |
+| `/anime-sound-check` | Finds lost words, jumping music and late effects |
+| `/anime-pacing-check` | Finds reactions with no time and lines that race |
+| `/anime-transitions-check` | Finds cuts that jump in place, pose, light or sound |
+| `/anime-visuals-check` | Finds faces, hands, clothes and places that drift |
+| `/anime-script-check` | Finds lines that explain too much or sound machine-made |
+| `/anime-board` | Puts your pictures on one numbered board and lists each one |
+| `/anime-prompt` | Writes one picture or video prompt and stops before sending |
+| `/anime-ask` | Brings in one specialist for an idea, a look, a shot or a song |
 
-## From script to screen
+<!-- end workflows -->
 
-```mermaid
-flowchart TD
-  A[Story and timed script] --> B[Design sheets and boards]
-  B --> C[Animatic with temporary sound]
-  C --> D{Room for the reaction?}
-  D -->|No| B
-  D -->|Yes| E[Review prompt and references]
-  E --> F[Approved take or existing footage]
-  F --> G[Edit, composite and mix]
-  G --> H[Watch the whole film and verify the export]
-```
+The other eight work on their own. Put a clip in your film folder and type `/anime-sound-check kitchen.mp4`. It answers: the background noise jumps at 0:12.
 
-<!-- chart: python tools/studio.py sync -->
-**6 departments · 21 specialist roles · 5 independent reviewers included**
+## How a film gets made
 
-| Department | Lead | Responsibility |
+<p align="center">
+  <picture>
+    <source media="(min-width: 1200px)" srcset="docs/assets/path-wide.svg">
+    <img src="docs/assets/path-tall.svg" alt="Seven steps: idea, script, look, storyboard, rough cut, animate, edit and sound. You approve each step before the next one starts.">
+  </picture>
+</p>
+
+A script, a drawing or a finished cut is a fine start. [What you decide at each step](docs/first-run.md#5-go-through-the-seven-steps)
+
+<details>
+<summary><b>Who does the work</b></summary>
+
+<!-- team: python tools/studio.py sync -->
+
+6 departments, 21 roles, and 5 of them only check.
+
+| Department | Led by | Delivers |
 |---|---|---|
-| Development | Story editor | Premises, evidence, dialogue and complete story map |
-| Direction and storyboarding | Shot director | Connected boards and the performance across cuts |
-| Art and design | Layout director | Character, prop, palette, location and blocking sheets |
-| Prompts and animation | Motion director | Still and motion packages with exact reference order |
-| Editing and finishing | Picture editor | Timeline, composites, subtitles and master playback |
-| Sound | Sound director | Voice plan, music, effects and final listening pass |
-<!-- end chart -->
+| Development | Story editor | Story ideas, real examples, dialogue, subtitles and a map of the whole story |
+| Direction and storyboarding | Shot director | Shots and boards that connect, and the acting across cuts |
+| Art and design | Layout director | Character, prop, colour and place sheets, poster and logo |
+| Prompts and animation | Motion director | Prompts for pictures and clips, with the right pictures attached |
+| Editing and finishing | Picture editor | Rough reel, timeline, titles and the finished film |
+| Sound | Sound director | Voices, music, effects and the last listen |
 
-One [scene lead](skills/anime-director/references/scenes/README.md) guides action, dialogue, comedy or slice of life. The [space director](skills/anime-director/references/blocking.md) checks the map and camera positions. [Independent reviewers](docs/departments.md) check script, pacing, style, production and mix.
+<!-- end team -->
 
-## Inside the workflow
+[Every role and stage](docs/production-map.md)
 
-- **Write and design.** [Anime Director](skills/anime-director/SKILL.md) routes each request. The [script pass](skills/anime-director/references/script-pass.md) uses [Humanizer](skills/humanizer/SKILL.md). [Design sheets](skills/anime-director/references/design-sheets.md) cover characters, sets and the Higgsfield and ITOKIRI studies.
-- **Prompt and animate.** [Six departments](skills/anime-director/references/department-checks.md) contribute to [one ordered prompt](skills/anime-director/references/prompts/README.md). Check [pacing](skills/anime-director/references/pacing.md) and both transitions. [Direct Kling via Kie](docs/kie.md) is optional and requires approval of the exact paid run.
-- **Finish and learn.** [Compare cuts](skills/anime-director/references/cut-trials.md), [audition Pixabay and YouTube Audio Library cues](skills/anime-director/references/post.md), then [check the mix and master](skills/anime-director/references/finishing.md). Keep approved [examples](skills/anime-director/references/field-notes.md) and [test lessons](skills/anime-director/references/learning.md) on future scenes.
+</details>
 
-[Resume or troubleshoot](docs/tools.md) · [Practice prompts](docs/pilot.md) · [Scene research](docs/scene-research.md) · [Change the team](docs/departments.md#change-the-team)
+## What you need
 
-The toolkit has no general license yet. [Humanizer by Siqi Chen](skills/humanizer/LICENSE) and [three.js](tools/blockout/vendor/three.LICENSE) have their own MIT licenses.
+| You need | Good to know |
+|---|---|
+| Claude Code or Codex | Claude Code needs a paid Claude plan. Codex comes with ChatGPT |
+| Python 3.11 or newer, and Git | Enough for story, script and planning |
+| FFmpeg | For the rough reel, and checking video and sound |
+| Pictures | Your ChatGPT plan, or any tool you like |
+| Moving clips | A paid video service. [Kling through Kie](docs/kie.md) is built in, about $2 for 10 seconds (December 2026) |
+
+The studio shows the price and asks before every paid run and upload. Set a limit at the service too.
+
+## More
+
+[Glossary](docs/words.md) · [Prompts and boards](skills/anime-director/references/prompts/README.md) · [Update](docs/first-run.md#get-a-newer-studio) · [Fix a problem](docs/first-run.md#when-something-is-off) · [Why it works this way](docs/studio.md) · [Ask a question](https://github.com/NikJagan/anime-director/issues)
+
+Made by [Nik Jagan](https://www.youtube.com/@nikjagan). No general license yet. [Humanizer by Siqi Chen](skills/humanizer/LICENSE) and [three.js](tools/blockout/vendor/three.LICENSE) keep their MIT licenses.

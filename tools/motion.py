@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+import re
 import sys
 
 import beats
@@ -14,6 +15,7 @@ import story
 import studio
 
 ROLES = ("style-reviewer", "production-supervisor")
+TIME = "pacing-editor"
 TEMPLATE = {
     "service": "", "model": "", "duration_seconds": None, "resolution": "", "aspect_ratio": "",
     "audio": "", "script_version": "", "shots": [], "references": [],
@@ -21,6 +23,11 @@ TEMPLATE = {
     "design_versions": "", "location_check": "", "sound_plan": "", "director_board": "",
     "timing_exception": None, "studio": studio.prompt_notes(),
 }
+
+
+TIMES = r"(\d+(?::\d\d)?(?:[.,]\d+)?)\s*s?\s*(?:[–—-]|to)\s*(\d+(?::\d\d)?(?:[.,]\d+)?)\s*s?\b"
+OPENS = re.compile(r"^[\s>*•#|\[(-]*(?:\d+[.)]\s+)?(?:(?:shot|cut|beat|panel)\s*\d+\s*[:.,\[(-]*\s*)?" + TIMES, re.I | re.M)  # A line of the prompt that begins with its times.
+WITHIN = re.compile(r"\bfrom\s+" + TIMES, re.I)
 
 
 def local(home, path):
@@ -66,6 +73,44 @@ def timing(folder, spec):
     print("Sound plan:", spec["sound_plan"])
     print("Joins:", spec["entry"], "->", spec["exit"])
     return path
+
+
+def read_against(prompt, rows, seconds):
+    """What the beat sheet asks for and the prompt doesn't say. In our clips a pause without its own seconds came back as about half a second."""
+    ranges = [tuple(map(beats.clock, found)) for found in OPENS.findall(prompt)]
+    ranges = [(start, end) for start, end in ranges if start < min(end, seconds)]  # A 35-50 mm lens is no time.
+    if not ranges and not WITHIN.search(prompt):
+        return [(0, "I can't read any times in the prompt. Start a new line for every beat with its times, such as 0.00-2.00")]
+    found, reached = [], 0
+    for start, end in ranges:
+        if start > reached + (.06 if reached else .5):  # A board may fill the first quarter of a second.
+            found.append((reached, f"The prompt says nothing from here to {start:.2f}"))
+        elif start < reached - .06 and end > reached + .06:
+            found.append((start, "Two time ranges in the prompt overlap here"))
+        reached = max(reached, end)
+    if ranges and abs(reached - seconds) > .06:
+        found.append((reached, f"The times in the prompt stop here. The order is for {seconds:g} seconds"))
+    ranges += [tuple(map(beats.clock, pair)) for pair in WITHIN.findall(prompt)]
+    for row in rows:
+        if row["kind"] in ("hold", "reaction") and not any(
+                abs(start - row["start"]) <= .3 and end >= row["start"] + .7 * (row["end"] - row["start"]) for start, end in ranges):
+            found.append((row["start"], f"The {row['kind']} to {row['end']:.2f} has no time range of its own in the prompt, so it may come back as half a second"))
+
+    def plain(text):
+        return " ".join(re.findall(r"\w+", text.casefold()))
+    said, lines = f" {plain(prompt)} ", [row for row in rows if row["kind"] == "line" and plain(row["text"])]
+    missing = [row for row in lines if f" {plain(row['text'])} " not in said]
+    if missing and len(missing) == len(lines):
+        found.append((lines[0]["start"], "None of the lines are in the prompt. Right if the voices come later or speak another language. Otherwise the model makes up its own words"))
+    else:
+        found.extend((row["start"], f"This line is not in the prompt word for word: {row['text']}") for row in missing)
+    return sorted(found)
+
+
+def lost_shots(rows, shown):
+    asked = len(beats.shots_of(rows))  # A shot we return to counts again.
+    if shown < asked:
+        return f"You asked for {asked} shots and this file shows {shown}. One may be missing, or two became one."
 
 
 def package(home, folder):
@@ -120,12 +165,18 @@ def review_key(folder, version, take):
     return "output", version + "/" + studio.stamp([video])
 
 
+def gate(key):
+    """What this version needs. A returned take, whose key has a slash, is looked at for time before anything else."""
+    both = dict.fromkeys(ROLES, "PASS")
+    return {TIME: "READY", **both} if "/" in key else both
+
+
 def missing(folder, key):
-    rows = records.read(folder / "motion-reviews.json", [])
+    rows, wanted = records.read(folder / "motion-reviews.json", []), gate(key)
     latest = {row["role"]: row for row in rows if row["key"] == key}
-    todo = [role for role in ROLES if role not in latest or latest[role]["verdict"] != "PASS"]
-    if not todo and len({row["by"].strip().casefold() for row in latest.values()}) != 2:
-        return ["two different reviewer identities"]
+    todo = [role for role, verdict in wanted.items() if role not in latest or latest[role]["verdict"] != verdict]
+    if not todo and studio.judges(latest[role] for role in wanted) != len(wanted):
+        return ["a different reviewer for each check"]
     return todo
 
 
@@ -141,8 +192,8 @@ def main():
         if action in ("review", "handoff"):
             cmd.add_argument("--version", required=True, help="Complete ID shown by status")
         if action == "review":
-            cmd.add_argument("role", choices=ROLES)
-            cmd.add_argument("verdict", choices=("PASS", "HOLD"))
+            cmd.add_argument("role", choices=(TIME, *ROLES))
+            cmd.add_argument("verdict", choices=("PASS", "HOLD", "READY", "REWORK"), help="READY or REWORK from the pacing editor, PASS or HOLD from the others")
             cmd.add_argument("--by", required=True)
             cmd.add_argument("--note", required=True)
     args = parser.parse_args()
@@ -159,11 +210,19 @@ def main():
             raise ValueError("Kie result does not match its submission. Preserve the original take and version.")
     stage, key = review_key(folder, version, getattr(args, "take", None))
     if args.command == "status":
-        if args.take:
+        rows = beats.load(folder / "beats.csv")
+        if not args.take:
+            found = read_against((folder / "prompt.txt").read_text(encoding="utf-8"), rows, spec["duration_seconds"])
+            print("Prompt against the beat sheet:" if found else "The prompt gives every pause and line of the beat sheet its place.")
+            print("".join(f"- {when:.2f}s {text}\n" for when, text in found), end="")
+        else:
             try:
                 cuts, length = beats.find_cuts(folder / args.take)
                 print(f"Returned duration {length:.2f}s. Check the actual reaction and both joins.")
-                beats.report(beats.check_cut(cuts, length)[1])
+                if lost_shots(rows, len(cuts) + 1):
+                    print(lost_shots(rows, len(cuts) + 1))
+                beats.warn_cuts(cuts, length)
+                beats.report(sorted(beats.check_cut(cuts, length)[1] + beats.check_stills(beats.scan(folder / args.take))))
             except (OSError, ValueError) as error:
                 print("Automatic pacing scan unavailable. Check at speed and record timing manually.", error)
         print(stage, key)
@@ -179,6 +238,12 @@ def main():
     if args.command == "review":
         if not args.by.strip() or not args.note.strip():
             raise ValueError("Record the reviewer and their own evidence.")
+        if args.verdict not in (("READY", "REWORK") if args.role == TIME else ("PASS", "HOLD")):
+            raise ValueError("The pacing editor says READY or REWORK. The other two say PASS or HOLD.")
+        if args.role == TIME and stage == "input":
+            raise ValueError("The pacing editor looks at the returned take. Add --take with its filename. Before that, the beat sheet holds the time.")
+        if args.role != TIME and TIME in missing(folder, key) and stage == "output":
+            raise ValueError("Time first. A take that rushes the reaction isn't worth a drawing check. Ask the pacing editor.")
         with records.change(folder / "motion-reviews.json", []) as rows:
             rows.append(dict(key=key, role=args.role, verdict=args.verdict, by=args.by, note=args.note, at=spend.now()))
         print("Recorded", stage, args.verdict)

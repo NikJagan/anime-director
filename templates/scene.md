@@ -11,6 +11,7 @@ Scene type:
 
 ## Director choices
 
+What the director asked for, said back as a short shot order, and their yes
 Whole film target and allowance for this scene, including recovery and joins
 Script read time, script doctor changes, director decision and version
 Chosen character, location, map and camera IDs or intentional omissions
@@ -46,7 +47,7 @@ Before each still or motion prompt collect the six department notes and referenc
 
 **Music: where it enters, changes and stops. The one place that needs silence**
 
-**Riskiest shot, and a simpler way to get the same feeling**
+**Riskiest shot, when we make it, and a simpler way to get the same feeling**
 
 ## Whole-film review by the orchestrator
 
@@ -93,14 +94,21 @@ What can be removed if played silently? What changes the next action? Which fact
 |---|---|---|---|---|---|
 | Input | | Style | | Pending | |
 | Input | | Production | | Pending | |
+| Output, first | | Time | | Pending | |
 | Output | | Style | | Pending | |
 | Output | | Production | | Pending | |
+
+**What has to be done again**
+
+| Shot and take | Time | Fault | Was it in the order, in numbers? | Owner | Smallest fix | Asked and returned | Checked by |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
 
 Record provider, settings, scope, maximum cost, user decision and remaining authorization separately. Note the source of each sound and any restrictions. Log observed changes to future shot state.
 
 ## Sound plan and final listen
 
 - Reference and range, heard before / during / after, technique to test, earlier version and matched level
-- Event frames, contact or clearance, material, listener distance and travel, lead, bed, score yield, recovery and protected silence
+- Event frames, contact or clearance, material, listener distance and travel, lead, bed, where the score changes and why, and protected silence
 - Strongest exclusive detail and its small-speaker cue, smallest gesture and mute comparison
 - Changed frames, orphan check, exact export, cue sheet, measurement findings, listening record, independent verdict and open fixes

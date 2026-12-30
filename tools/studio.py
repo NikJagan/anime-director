@@ -3,8 +3,13 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import posixpath
 import re
 import sys
+
+if sys.version_info < (3, 11):
+    sys.exit("You need Python 3.11 or newer. This is " + sys.version.split()[0])
+
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,18 +20,42 @@ DEPARTMENTS, KINDS = TEAM["departments"], TEAM["kinds"]
 SCENES = json.loads((ROOT / "team/scenes.json").read_text(encoding="utf-8"))["scenes"]
 PAGES = "skills/anime-director/references/"
 LEAD = "scene-director"  # Stands for the lead of whatever kind of scene this is.
-START, END = "<!-- chart: python tools/studio.py sync -->", "<!-- end chart -->"
 PIPELINE = json.loads((ROOT / "team/pipeline.json").read_text(encoding="utf-8"))["stages"]
+STEPS = list(dict.fromkeys(item["step"] for item in PIPELINE if item["step"]))
+MENU = """Look at what the director typed with this command.
+
+**Nothing, "help" or "menu".** Show this list and wait. Open nothing else first.
+
+> What shall we do?
+>
+> 1. Start a film
+> 2. Carry on with our film
+> 3. Check something you already have: sound, pacing, joins or pictures
+> 4. Get one thing right: a script, a board or a prompt
+> 5. Ask one specialist: for an idea, a character, a camera angle, music, a poster
+> 6. Set up this computer
+>
+> Nothing is sent, made or paid for without your yes.
+
+**One part of the studio**, such as "sound cut.mp4" or "a poster". Follow only that page, and leave the rest closed:
+
+{jobs}
+
+**Setup.** Follow docs/first-run.md from the toolkit root.
+
+**A film.** From the toolkit root read AGENTS.md and skills/anime-director/SKILL.md, then begin. Keep film files out of this toolkit."""
 SKILLS = {
-    "anime-director": ("Start or resume an original anime. Guide runtime, design sheets, scripts, boards, motion, sound and edits with the director.",
-        "From the toolkit root, read AGENTS.md and skills/anime-director/SKILL.md. "
-        "Read docs/departments.md, team/pipeline.json for the order of work and team/roles.json for assignments. "
-        "Follow references/requests.md in that skill. For setup use docs/first-run.md and python tools/film.py intake. Read the selected film decisions. "
-        "Apply the relevant stage to the requested work. Keep film files out of this checkout."),
-    "humanizer": ("Rewrite AI-sounding text so it reads like a person wrote it. Use on scripts, dialogue, subtitles and prose.",
+    "anime-director": ("Make or resume an original anime short with the director, one decision at a time, from the idea to the finished cut. "
+                       "Called alone it shows a short menu. For one check, one board or one prompt use the smaller anime skills.", MENU),
+    "humanizer": ("Rewrite AI-sounding text so it reads like a person wrote it. Use on scripts, dialogue, subtitles and prose. "
+                  "To find weak lines without changing them use anime-script-check.",
         "From the toolkit root, read skills/humanizer/SKILL.md. For scripts, dialogue and subtitles also read "
         "skills/anime-director/references/script-pass.md, which says which rules change in speech."),
 }
+HIDDEN = (".claude/settings.json", ".codex/hooks.json", ".agents/skills/anime-director/SKILL.md")  # A ZIP tool can lose these folders.
+FROM_ROLES = "is made from team/roles.json by python tools/studio.py sync. Edit that file."
+MEASURING = {"beats", "compare", "frames", "sound"}  # The only tools a separate workflow may run. They never send, pay or overwrite.
+ANY = "any"  # Stands for every role, on the page that can bring in each of them.
 GATES = {"script-doctor": "READY", "pacing-editor": "READY", "style-reviewer": "PASS", "production-supervisor": "PASS", "mix-checker": "PASS"}
 
 
@@ -47,6 +76,12 @@ def check_prompt(spec):
         raise ValueError("Missing prompt evidence: " + ", ".join(missing) + ". See references/department-checks.md.")
 
 
+def judges(reviews):
+    """How many different people stand behind these reviews. The director may overrule both, which counts as two."""
+    names = [(item["by"].strip().casefold(), item["role"]) for item in reviews]
+    return len({name if name != "the director" else (name, role) for name, role in names})
+
+
 def plan(tags):
     if any(tag not in ROUTES for tag in tags):
         raise ValueError("Unknown stage. Choose from " + ", ".join(ROUTES))
@@ -54,6 +89,72 @@ def plan(tags):
         raise ValueError("Check inputs and actual results separately.")
     order = dict.fromkeys(role for tag in tags for role in ROUTES[tag])
     return [role for role in ROLES if role in order]
+
+
+def workflows():
+    """Jobs that work without the studio. Each is one page, skills/anime-<job>/SKILL.md. Adding a folder adds a workflow."""
+    found = {}
+    for page in (ROOT / "skills").glob("anime-*/SKILL.md"):
+        name, text = page.parent.name, page.read_text(encoding="utf-8")
+        if name not in SKILLS:
+            head = re.match(r"---\n(.*?)\n---\n\s*", text, re.S)
+            fields = dict(re.findall(r"^ *([a-z]+): +(.+)$", head.group(1), re.M)) if head else {}
+            found[name] = check_workflow(name, {**fields, "body": text[head.end():] if head else ""})
+    writes = {}
+    for name, job in found.items():  # The measuring tools never write over a file, so two pages with one name would stop each other.
+        for path in set(re.findall(r'"\.\./My film/(Checks/[^"]+)"', job["body"])):
+            if writes.setdefault(path, name) != name:
+                raise ValueError(f"{name} and {writes[path]} both write to {path}. Give each page a name of its own there")
+    return dict(sorted(found.items(), key=lambda item: int(item[1]["order"])))
+
+
+def check_workflow(name, job):
+    """Both apps ignore a broken skill page without a word, so catch it here."""
+    about, body = job.get("description", ""), job["body"]
+    if job.get("name") != name or not re.fullmatch(r"[a-z]+(-[a-z]+)*", name) or len(name) > 64:
+        raise ValueError(f"{name}: the name in SKILL.md must be the name of its folder")
+    if not about or len(about) > 1024 or re.search(r": | #|[<>]", about):
+        raise ValueError(f"{name}: write a description under 1,024 characters, without a colon, # or angle brackets")
+    if any(not job.get(key, "").strip() for key in ("short", "give", "first", "second")) or not job.get("order", "").isdigit():
+        raise ValueError(f"{name}: metadata needs order, short, give, first and second")
+    if not 25 <= len(job["short"]) <= 64:
+        raise ValueError(f"{name}: Codex shows short only when it has 25 to 64 characters. This one has {len(job['short'])}")
+    named = set(re.findall(r"`anime-([a-z-]+)`", body))
+    if job["first"] == job["second"] == ANY:
+        if named != set(ROLES):
+            raise ValueError(f"{name}: this page has to name every role. Look at " + ", ".join(sorted(named ^ set(ROLES))))
+    elif job["first"] not in ROLES or job["second"] not in GATES or job["first"] == job["second"]:
+        raise ValueError(f"{name}: name the role that looks first, and a different independent reviewer who looks second")
+    elif not {job["first"], job["second"]} <= named or not named <= set(ROLES):
+        raise ValueError(f"{name}: the page and its metadata name different roles")
+    if "references/one-workflow.md" not in body or not set(re.findall(r"tools/(\w+)\.py", body)) <= MEASURING:
+        raise ValueError(f"{name}: link the shared rules, and run only tools that measure")
+    return job
+
+
+def workflow_pages():
+    for name, job in workflows().items():
+        # The copies sit one folder deeper than the page, so their links start again from the toolkit root.
+        body = re.sub(r"\]\((?![a-z]+:|#)([^)\s]+)\)",
+                      lambda link: "](../../../" + posixpath.normpath(f"skills/{name}/{link.group(1)}") + ")", job["body"])
+        body += f"\n<!-- Copied from skills/{name}/SKILL.md by python tools/studio.py sync. Edit that page. -->\n"
+        top = f"---\nname: {name}\ndescription: {job['description']}\n"
+        extra = f'argument-hint: "[{job["give"]}]"\n'
+        runs = sorted(set(re.findall(r"^python tools/(\w+)\.py", body, re.M)))
+        if runs:
+            extra += "allowed-tools: " + " ".join(f"{shell}({python} tools/{tool}.py *)" for tool in runs for shell, python in (
+                ("Bash", "python"), ("Bash", "python3"), ("PowerShell", "python"))) + "\n"
+        if name.endswith("-check"):  # Claude Code then refuses file edits for that turn. Codex has only the words.
+            extra += "disallowed-tools: Edit Write NotebookEdit\n"
+        yield f".claude/skills/{name}/SKILL.md", top + extra + "---\n\n" + body
+        yield f".agents/skills/{name}/SKILL.md", top + "---\n\n" + body
+        yield f".agents/skills/{name}/agents/openai.yaml", display(name, job["short"], f"Use ${name} and ask me for what you need.")
+
+
+def display(name, short, prompt):
+    """What the Codex apps show in their list of skills."""
+    lines = {"display_name": label(name), "short_description": short, "default_prompt": prompt}
+    return "interface:\n" + "".join(f"  {key}: {json.dumps(value, ensure_ascii=False)}\n" for key, value in lines.items())
 
 
 def instruct(slug):
@@ -78,24 +179,34 @@ def adapters():
         description, instructions = role["description"], instruct(slug)
         quote = lambda s: json.dumps(s, ensure_ascii=False)
         yield f".codex/agents/{name}.toml", (
-            f'name = "{name}"\ndescription = {quote(description)}\n'
-            f'sandbox_mode = "read-only"\ndeveloper_instructions = {quote(instructions)}\n'
+            f'# {name} {FROM_ROLES}\nname = "{name}"\ndescription = {quote(description)}\n'
+            f'developer_instructions = {quote(instructions)}\n'
         )
         yield f".claude/agents/{name}.md", (
-            f"---\nname: {name}\ndescription: {quote(description)}\ntools: {tools}\n---\n\n"
-            f"{instructions}\n"
+            f"---\nname: {name}\ndescription: {quote(description)}\ntools: {tools}\nomitClaudeMd: true\n---\n\n"
+            f"{instructions}\n\n<!-- {name} {FROM_ROLES} -->\n"
         )
+    jobs = "\n".join(f"- [{label(name)}](../{name}/SKILL.md). {job['short']}." for name, job in workflows().items())
     for host in (".agents", ".claude"):
         for name, (description, body) in SKILLS.items():
+            hint = 'argument-hint: "[nothing for the menu, or what you want]"\n' if body is MENU and host == ".claude" else ""
             yield f"{host}/skills/{name}/SKILL.md", (
-                f"---\nname: {name}\ndescription: {description}\n---\n\n{body}\n"
+                f"---\nname: {name}\ndescription: {description}\n{hint}---\n\n{body.replace('{jobs}', jobs)}\n"
             )
+    yield ".agents/skills/anime-director/agents/openai.yaml", (ROOT / "skills/anime-director/agents/openai.yaml").read_text(encoding="utf-8")
+    yield from workflow_pages()
 
 
 def leftovers():
-    wanted = {path for path, _ in adapters()}
-    return [path for folder in (".codex/agents", ".claude/agents") for path in (ROOT / folder).glob("anime-*")
-            if path.relative_to(ROOT).as_posix() not in wanted]
+    """Files of a role or workflow that is gone. Only what this toolkit made itself, so a skill or agent of your own stays."""
+    wanted, found = {path for path, _ in adapters()}, []
+    for path in [path for folder in (".codex/agents", ".claude/agents") for path in (ROOT / folder).glob("anime-*.*")]:
+        if f"{path.stem} {FROM_ROLES}" in path.read_text(encoding="utf-8", errors="replace"):
+            found.append(path)
+    for page in [page for folder in (".agents/skills", ".claude/skills") for page in (ROOT / folder).glob("anime-*/SKILL.md")]:
+        if f"Copied from skills/{page.parent.name}/SKILL.md by " in page.read_text(encoding="utf-8", errors="replace"):
+            found += [path for path in (page, page.parent / "agents/openai.yaml") if path.is_file()]
+    return [path for path in found if path.relative_to(ROOT).as_posix() not in wanted]
 
 
 def stage(name):
@@ -115,8 +226,12 @@ def who(item, scene=None):
     return waves
 
 
+def step(item):
+    return f"Step {STEPS.index(item['step']) + 1} of {len(STEPS)}, {item['step']}" if item["step"] else "After the film"
+
+
 def describe(item, scene=None):
-    lines = [f"{item['name'].upper()}: {item['goal']}"]
+    lines = [f"{item['title'].upper()} ({item['name']}). {step(item)}. {item['goal']}"]
     lines.append("  Responsible for delivery: " + label(item["owner"]))
     if item.get("whole_film"):
         lines.append("  Whole-film review by the orchestrator: " + item["whole_film"])
@@ -140,6 +255,11 @@ def department_team(key):
             if role["department"] == key and role["kind"] != "reviewer"]
 
 
+def jobs_table():
+    rows = [("anime-director", "Makes a film with you, from the idea to the finished cut"), *((name, job["short"]) for name, job in workflows().items())]
+    return "\n".join(["| Type | What it does |", "|---|---|", *(f"| `/{name}` | {short} |" for name, short in rows)])
+
+
 def organization():
     lines = ["Director decides. Orchestrator coordinates film direction and the production desk."]
     for key, name in DEPARTMENTS.items():
@@ -151,26 +271,17 @@ def organization():
 
 
 def organization_chart():
-    lines = ["## The studio", "", "One orchestrator handles film direction and the production desk. "
-             "The six owners carry decisions between shots. Reviewers report independently to the director.",
-             "", "```mermaid", "flowchart TD", '  director(["Director"]) --> parent["Orchestrator"]',
-             '  parent --> film["Film direction"] & desk["Production desk"]']
-    for idx, (key, name) in enumerate(DEPARTMENTS.items()):
-        owner = label(OWNERSHIP[key]["owner"])
-        branch = "film" if key in {"development", "direction", "art"} else "desk"
-        heading = name.replace(" and ", "<br/>and ")
-        lines.append(f'  {branch} --> d{idx}["{heading}<br/>· {owner} ·"]')
-    lines.extend(["  classDef head fill:#f6d58a,stroke:#8a5a00,color:#2b1c00",
-                  "  classDef job fill:#cfe3d4,stroke:#2f6b45,color:#10281a",
-                  "  class director head", "  class film,desk job", "```", "",
-                  "| Department | Owner | Other contributors | Delivers |", "|---|---|---|---|"])
+    lines = ["## Who does what", "", "You direct. One orchestrator, the agent you talk to, hands out the work and keeps the records. "
+             "Six departments make the film. Five reviewers check it and never make what they check.",
+             "", "| Department | Owner | Other contributors | Delivers |", "|---|---|---|---|"]
     for key, name in DEPARTMENTS.items():
         owner = OWNERSHIP[key]["owner"]
         other = ", ".join(label(slug) for slug in department_team(key) if slug != owner)
         lines.append(f"| {name} | {label(owner)} | {other or '—'} | {OWNERSHIP[key]['delivery']} |")
     lines.extend(["", "**Independent checks** · " + " · ".join(label(slug) for slug in GATES),
-                  "", "Call the specialists needed for the decision. Each scene has one performance lead. "
-                  "The shot director owns continuity across the sequence. See [handoffs](departments.md)."])
+                  "", "Only the specialists a decision needs are called. Each scene has one performance lead: "
+                  + ", ".join(label(scene["lead"]).lower() for scene in SCENES.values()) + ". "
+                  "The shot director keeps the sequence together. See [handoffs](departments.md)."])
     return "\n".join(lines)
 
 
@@ -188,12 +299,17 @@ def verify_ownership():
             raise ValueError("Bad stage owner for " + item["name"])
     for name, roles in {
         "script": ("script-doctor", "pacing-editor"), "shots": ("pacing-editor",),
-        "animatic": ("pacing-editor",), "takes": ("style-reviewer", "production-supervisor"),
-        "cut": ("pacing-editor", "mix-checker"),
+        "look": ("style-reviewer", "production-supervisor"), "animatic": ("pacing-editor",),
+        "takes": ("pacing-editor", "style-reviewer", "production-supervisor"), "cut": ("pacing-editor", "production-supervisor", "mix-checker"),
     }.items():
         item = stage(name)
         if item["gate"] != {role: GATES[role] for role in roles} or not set(roles) <= set(sum(item["waves"], [])):
             raise ValueError("Missing required review in " + name)
+    for name in ("takes", "cut"):
+        waves = stage(name)["waves"]
+        settled = next(number for number, wave in enumerate(waves) if "pacing-editor" in wave)
+        if any(set(wave) & set(GATES) for wave in waves[:settled]) or set(waves[settled]) & (set(GATES) - {"pacing-editor"}):
+            raise ValueError("Settle the time before the other checks in " + name)
     for name in ("pictures", "motion"):
         item = stage(name)
         required = {"style-reviewer": "PASS", "production-supervisor": "PASS"}
@@ -205,51 +321,56 @@ def verify_ownership():
 
 
 def charts():
-    """Draw the detailed production map from the same team files as both hosts."""
-    node = {item["name"]: "s_" + item["name"] for item in PIPELINE}
-    flow = ["flowchart TD", '  you(["You, the director"]) <-->|"choices and approvals"| boss["Orchestrator"]',
-            f'  boss --> {node["idea"]}["Idea"]', f'  {node["idea"]} --> pick{{"What should the<br/>viewer feel change?"}}']
-    for name, scene in SCENES.items():
-        lead = name.replace("-", "_")
-        flow += [f'  pick -->|"{scene["changes"]}"| {lead}(["{label(scene["lead"])}"])', f'  {lead} --> {node["plan"]}']
-    for last, item in zip(PIPELINE[1:], PIPELINE[2:]):
-        gate = "|" + " + ".join(sorted(set(last["gate"].values()))) + "|" if last["gate"] else ""
-        flow.append(f'  {node[last["name"]]}["{last["name"].capitalize()}"] -->{gate} {node[item["name"]]}["{item["name"].capitalize()}"]')
-    lead = next(slug for slug, role in ROLES.items() if role["department"] == "sound" and role["kind"] == "lead")
-    team = [slug for slug, role in ROLES.items() if role["department"] == "sound"]
-    used = [node[item["name"]] for item in PIPELINE if set(sum(item["waves"], [])) & set(team)]
-    flow += [f'  sound(["{DEPARTMENTS["sound"]} department<br/>led by the {lead.replace("-", " ")}"]) -.-> ' + " & ".join(used),
-             f'  log[("Learning log:<br/>every result and<br/>what you said")] --> {node["lessons"]}', f'  {node["cut"]} -.-> log', f'  {node["takes"]} -.-> log', f'  {node["pictures"]} -.-> log',
-             f'  {node["lessons"]} -->|"wins on fresh shots, and you say yes"| rules["Better prompts, agents<br/>and order of work"]', "  rules -.->|next shot| boss",
-             f'  shelf[("Clips you approved,<br/>and a real example<br/>for every shot")] -.-> {node["shots"]} & {node["motion"]}', f'  {node["takes"]} -.->|"you call it a benchmark"| shelf',
-             "  classDef person fill:#f6d58a,stroke:#8a5a00,color:#2b1c00", "  classDef lead fill:#cfe3d4,stroke:#2f6b45,color:#10281a",
-             "  classDef learn fill:#d9dcf5,stroke:#4a51a8,color:#171a45", "  class you person",
-             "  class sound," + ",".join(name.replace("-", "_") for name in SCENES) + " lead", f'  class log,{node["lessons"]},rules,shelf learn']
-    table = ["| Stage | Owner | Who works, in order | Must pass | You |", "|---|---|---|---|---|"]
+    """docs/production-map.md, written from the same team files as both hosts."""
+    flow = ["```mermaid", '%%{init: {"flowchart": {"diagramPadding": 8}}}%%', "flowchart TD",
+            *(f"  s{number}[{one}] --> s{number + 1}[{two}]" for number, (one, two) in enumerate(zip(STEPS, STEPS[1:]), 1)), "```"]
+    table = ["| Step | Stage | Owner | Who works, in order | Must pass | You |", "|---|---|---|---|---|---|"]
+    last = None
     for item in PIPELINE:
         work = "<br/>Then ".join(", ".join("scene's lead" if role == LEAD else role.replace("-", " ") for role in wave) for wave in item["waves"])
         gate = ", ".join(f"{role.replace('-', ' ')} ({verdict})" for role, verdict in item["gate"].items())
-        table.append(f"| **{item['name'].capitalize()}** | {label(item['owner'])} | {work[0].upper() + work[1:]} | {gate or 'Your choice'} | {item['director']} |")
+        shown = "" if item["step"] == last else f"{STEPS.index(item['step']) + 1}. {item['step']}" if item["step"] else "After"
+        table.append(f"| {shown} | **{item['title']}**<br/>`{item['name']}` | {label(item['owner'])} | {work[0].upper() + work[1:]} | {gate or 'Your choice'} | {item['director']} |")
+        last = item["step"]
+    jobs = ["| Workflow | Looks first | Checks alone | What you get |", "|---|---|---|---|",
+            *(f"| [{label(name)}](../skills/{name}/SKILL.md) | " + ("The one you need | A reviewer who fits" if job["first"] == ANY else
+              f"{label(job['first'])} | {label(job['second'])}") + f" | {job['short']} |" for name, job in workflows().items())]
     return "\n".join(("# Production map", "", "Generated by `python tools/studio.py sync`. "
-                      "[First session](first-run.md) · [Creator decisions](../skills/anime-director/references/director-loop.md) · "
-                      "[Department handoffs](departments.md)", "", organization_chart(), "", "## How a scene moves", "",
-                      "```mermaid", *flow, "```", "", *table, ""))
+                      "[First session](first-run.md) · [What you decide](../skills/anime-director/references/director-loop.md) · "
+                      "[Department handoffs](departments.md)", "", "## How a film gets made", "", *flow, "",
+                      "You approve each step before the next one starts. A change goes back only as far as the step it touches.", "",
+                      *table, "", organization_chart(), "", "## One job on its own", "",
+                      "These skip the studio and take one file. They give findings, never a PASS.", "", *jobs, "",
+                      "## How the studio learns", "",
+                      "Every result, and what you said about it, goes into the film's learning log. A lesson becomes a rule only after it wins a blind "
+                      "comparison on new shots and you say yes. See [learning](../skills/anime-director/references/learning.md).", ""))
+
+
+def roster():
+    lines = [f"{len(DEPARTMENTS)} departments, {len(ROLES)} roles, and {len(GATES)} of them only check.", "",
+             "| Department | Led by | Delivers |", "|---|---|---|"]
+    for key, name in DEPARTMENTS.items():
+        lines.append(f"| {name} | {label(OWNERSHIP[key]['owner'])} | {OWNERSHIP[key]['delivery']} |")
+    return "\n".join(lines)
 
 
 def readme():
+    """README.md with its two tables written again from the team files and the workflow folders."""
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    if text.count(START) != 1 or text.count(END) != 1:
-        raise ValueError("README.md has lost its chart markers")
-    head, rest = text.split(START)
-    lines = [f"**{len(DEPARTMENTS)} departments · {len(ROLES)} specialist roles · {len(GATES)} independent reviewers included**",
-             "", "| Department | Lead | Responsibility |", "|---|---|---|"]
-    for key, name in DEPARTMENTS.items():
-        job = OWNERSHIP[key]
-        lines.append(f"| {name} | {label(job['owner'])} | {job['delivery']} |")
-    return head + START + "\n" + "\n".join(lines) + "\n" + END + rest.split(END)[1]
+    for name, body in {"workflows": jobs_table(), "team": roster()}.items():
+        start, end = f"<!-- {name}: python tools/studio.py sync -->", f"<!-- end {name} -->"
+        if text.count(start) != 1 or text.count(end) != 1:
+            raise ValueError(f"README.md has lost its {name} markers")
+        head, rest = text.split(start)
+        text = head + start + "\n\n" + body + "\n\n" + end + rest.split(end)[1]
+    return text
 
 
 def verify():
+    lost = [path for path in HIDDEN if not (ROOT / path).is_file()]
+    if lost:
+        raise ValueError(f"Missing: {', '.join(lost)}. Without them the commands don't work and nothing stops an unapproved payment by itself. "
+                         "After a ZIP unpack it again with its hidden folders. With Git run: git checkout -- .claude .codex .agents")
     verify_ownership()
     for slug, role in ROLES.items():
         if role["kind"] not in KINDS or role["department"] not in DEPARTMENTS or not role["description"] or len(role["brief"].split()) > 170:
@@ -285,20 +406,20 @@ def verify():
         if not (ROOT / PAGES / page).is_file():
             raise ValueError("A role points to a missing page: " + page)
     if leftovers():
-        raise ValueError("Adapter drift: a removed role still has " + leftovers()[0].name)
+        raise ValueError("Adapter drift: a removed role or workflow still has " + leftovers()[0].relative_to(ROOT).as_posix())
     if readme() != (ROOT / "README.md").read_text(encoding="utf-8"):
-        raise ValueError("The roster in README.md is out of date. Run python tools/studio.py sync")
+        raise ValueError("The tables in README.md are out of date. Run python tools/studio.py sync")
     overview = ROOT / "docs/production-map.md"
     if not overview.is_file() or overview.read_text(encoding="utf-8") != charts():
         raise ValueError("Production map drift. Run python tools/studio.py sync")
     for path, body in adapters():
-        if (ROOT / path).read_text(encoding="utf-8") != body:
-            raise ValueError("Adapter drift in " + path)
+        if not (ROOT / path).is_file() or (ROOT / path).read_text(encoding="utf-8") != body:
+            raise ValueError(f"Adapter drift in {path}. Run python tools/studio.py sync")
         if path.endswith(".toml"):
-            item = tomllib.loads(body)
-            if item["sandbox_mode"] != "read-only" or item["name"] != Path(path).stem:
-                raise ValueError("Bad reviewer " + path)
-    print(f"Checked {len(DEPARTMENTS)} departments, {len(ROLES)} roles, {len(ROUTES)} routes, {len(PIPELINE)} stages, both adapter sets and skill entry points.")
+            if tomllib.loads(body)["name"] != Path(path).stem:
+                raise ValueError("Bad role file " + path)
+    return (f"Checked {len(DEPARTMENTS)} departments, {len(ROLES)} roles, {len(ROUTES)} routes, {len(PIPELINE)} stages, "
+            f"{len(workflows())} separate workflows and the files for both apps.")
 
 
 def stamp(paths):
@@ -321,6 +442,7 @@ def main():
     item.add_argument("name", nargs="?", choices=[item["name"] for item in PIPELINE])
     item.add_argument("--scene", choices=list(SCENES), help="Fill in the lead for this kind of scene")
     command.add_parser("scene", help="Show who leads a kind of scene").add_argument("type", nargs="?", choices=list(SCENES))
+    command.add_parser("workflow", help="Show the jobs that work without the studio").add_argument("name", nargs="?", choices=list(workflows()))
     command.add_parser("stamp").add_argument("files", nargs="+")
     args = parser.parse_args()
     if args.command == "sync":
@@ -330,10 +452,11 @@ def main():
             target.write_text(body, encoding="utf-8", newline="\n")
         for path in leftovers():
             path.unlink()
+            print(f"Removed {path.relative_to(ROOT).as_posix()}. Its role or workflow is gone.")
         (ROOT / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
         (ROOT / "docs/production-map.md").write_text(charts(), encoding="utf-8", newline="\n")
     elif args.command == "check":
-        verify()
+        print(verify())
     elif args.command == "team":
         print(organization())
     elif args.command == "stage":
@@ -344,6 +467,12 @@ def main():
             print(f"{name}: {scene['changes']}\n  Lead: anime-{scene['lead']}, {PAGES}scenes/{scene['page']}")
             if scene["add"]:
                 print("  Bring in early: " + ", ".join("anime-" + role for role in scene["add"]))
+    elif args.command == "workflow":
+        for name, job in workflows().items():
+            if args.name in (None, name):
+                roles = ("Any of the " + str(len(ROLES)) + " roles answers, and a reviewer who fits checks alone." if job["first"] == ANY else
+                         f"anime-{job['first']} looks first, anime-{job['second']} checks alone.")
+                print(f"{name}\n  {job['short']}\n  Give it {job['give']}. {roles}")
     elif args.command == "stamp":
         print(stamp(args.files))
     else:

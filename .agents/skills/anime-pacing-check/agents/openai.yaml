@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anime pacing check"
+  short_description: "Finds reactions with no time and lines that race"
+  default_prompt: "Use $anime-pacing-check and ask me for what you need."

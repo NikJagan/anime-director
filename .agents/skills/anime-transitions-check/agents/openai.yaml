@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anime transitions check"
+  short_description: "Finds cuts that jump in place, pose, light or sound"
+  default_prompt: "Use $anime-transitions-check and ask me for what you need."

@@ -11,6 +11,8 @@ Ask what the shot has to do: "a small person measured by a tall one", "a blade t
 3. Key animation books, storyboards and interviews by the people who made the scene
 4. A clip on an official channel, for timing and choreography
 
+Three good examples are enough. After about ten pages stop, and say what you didn't find.
+
 ## Open the actual picture
 
 Lists, wikis and AI answers often give the wrong episode, chapter or page. Open the still, clip or page yourself. Say what is in it and whether the number matches. Until someone has, the reference doesn't count.

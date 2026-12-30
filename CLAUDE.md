@@ -2,8 +2,8 @@
 
 @AGENTS.md
 
-You are the orchestrator. Start the relevant .claude/agents specialists yourself, because a specialist cannot start another one. Read the canonical skill in skills/anime-director/SKILL.md, including linked material as needed. The portable fallback is team/roles.json. Use docs/first-run.md when starting out. Resolve film identity from context first. Ask only if still ambiguous. Check authorized directory access before reading a sibling film. If a tool cannot inspect pixels or sound, state that limitation.
+In Claude Code you start the specialists from `.claude/agents` yourself, because a specialist can't start another one. The full skill is [skills/anime-director/SKILL.md](skills/anime-director/SKILL.md). Read the pages it links to when you need them. If an agent is missing, use its text from `team/roles.json`.
 
-The optional Windows helper tools/ask-codex.ps1 sends a single question to a signed-in Codex CLI only when deliberately invoked. Never pass credentials or unreleased film material without authorization. Do not call it recursively or treat its answer as two independent reviews.
+Find out which film is meant from the conversation first, and ask only when it is still unclear. Check that you may read a film folder beside this one before you open it. If a tool can't see pictures or hear sound, say so.
 
-tools/codex_cli.py runs any role through a signed-in Codex CLI and tools/make_image.py makes pictures. The same rules apply to both.
+`tools/codex_cli.py` runs any role through a signed-in Codex, and `tools/make_image.py` makes pictures. The same rules apply to both. Never send keys, or unreleased film material without the director's yes, and don't count one Codex answer as two reviews.

@@ -6,7 +6,7 @@ These are worked examples from a completed short and the director's comparisons.
 
 **Problem.** A colourful burning village felt like a different film. Two characters were too large, a startled reaction gave away the reveal, and moving just a head read as a puppet. Stretching a still did little for the emotion.
 
-**What worked in the edit.** Give the listener time to touch the cut and look at her thumb. Bring in the sound of a child before cutting away. In the memory, a tiny girl clutches a sleeping infant under a high window. Her body contracts through a sob. The wide, monochrome room makes the empty space legible. Keep the child asleep. Return to the adult's closed eyes, carrying the end of the cry into the pulse. The line can recede as the listener turns inward. Compare a short version at the peak against one with more recovery.
+**What worked in the edit.** Give the listener time to touch the cut and look at her thumb. Bring in the sound of a child before cutting away, or a short hush first. The finished film chose the hush. In the memory, a tiny girl clutches a sleeping infant under a high window. Her body contracts through a sob. The wide, monochrome room makes the empty space legible. Keep the child asleep. Return to the adult's closed eyes, carrying the end of the cry into the pulse. The line can recede as the listener turns inward. Compare a short version at the peak against one with more recovery.
 
 **Study prompts.** Two user-supplied One Piece crying references, Chopper crying and Luffy grieving Ace, raised different questions. Where does the breath break? What changes in cheeks, jaw, shoulders and grip? Which moment would still read without the build-up? They are study leads. No source clip or measured timing is bundled. If available, inspect the original at speed and step through it before claiming a frame count. Extract acting principles only.
 
@@ -14,7 +14,7 @@ These are worked examples from a completed short and the director's comparisons.
 
 ## A missed strike into dialogue
 
-Two characters exchanged sides, then a second slash and a held pose made the conversation feel disconnected. Preserve the path under the hand, a single sweep and the fighter rising through the next line. Compare the cut during head movement against one after he stops. Show the listener before the next question. Check the weapon hand, free arm, eye direction, clearance and costume in adjacent frames. Use the [action prompt](prompts/action.md) for the method.
+Two characters exchanged sides, then a second slash and a held pose made the conversation feel disconnected. The finished version has no second slash at all. One cut during the turn, at real speed, then the fighter rises and the line starts once he has settled. Keep the path under the hand. Compare a cut during the head movement with one after he stops. Show the listener before the next question. Check the weapon hand, free arm, eye direction, clearance and costume in adjacent frames. Use the [action prompt](prompts/action.md) for the method.
 
 ## Weight, jokes and dialogue
 

@@ -10,15 +10,61 @@ For setup trouble run `python tools/film.py setup` and `python tools/studio.py c
 
 ## Write and time a scene
 
-Copy [beats.csv](../templates/beats.csv), [shots.md](../templates/shots.md) and [scene.md](../templates/scene.md) into the film folder. Mark the beats that matter most with `y` in the `key` column, then:
+`python tools/film.py scene "Platform" --type dialogue` makes a folder for a scene, with the [beat sheet](../templates/beats.csv), the [shot list](../templates/shots.md) and the [scene page](../templates/scene.md) in it. Mark the beats that matter most with `y` in the `key` column, then:
 
 ```sh
 python tools/beats.py sheet path/to/beats.csv
 python tools/beats.py cut path/to/film.mp4
 python tools/beats.py holds path/to/film.mp4 path/to/beats.csv --voice path/to/voices.wav
+python tools/beats.py holds path/to/film.mp4 --line "0:08.5-0:09.3 KEY You look tired." --line "0:10-0:11 Do I?"
 ```
 
-The first finds key lines with no reaction after them, subtitles that are too fast to read and runs of equal shots. The second measures a finished video, and `--split 0:26 1:01` reports each scene on its own. The third shows how long we stay after each spoken line. It reads a beats.csv or an .srt, and `--voice` finds where the voice really stops when you have a clean voice track. All three point to places to look. The pacing editor decides.
+The first reads the plan. It finds key lines with no reaction after them, subtitles that are too fast to read, shots squeezed into too little time and runs of equal shots. The second measures a finished video. It also names black pictures and drawings that stand completely still, and `--split 0:26 1:01` reports each scene on its own. The third shows how long we stay after each spoken line. It reads a beats.csv, an .srt or lines you type, and `--voice` finds where the voice really stops when you have a clean voice track. All of them point to places to look. The pacing editor decides.
+
+**The list of cuts can be wrong.** Fast movement in a drawn film can look like a cut, and a soft or dark cut can be missed. `--threshold 0.15` finds softer ones. Better, give the real times, as `--cuts 0:02.1,0:05.4` or as a text file with one time on each line. This works in `beats.py`, `frames.py` and `sound.py`.
+
+A sheet saved in Excel may use semicolons and commas in its numbers. That is fine. Save it as "CSV UTF-8" so names with accents survive.
+
+## See and hear it before you draw
+
+```sh
+python tools/frames.py reel path/to/beats.csv path/to/Boards "path/to/reel 1.mp4" --voice "path/to/my voice.m4a"
+```
+
+This plays every shot at its planned length. Put a picture in the folder and give it the name of the shot, such as `Platform-01.png`. A shot without one is a grey card with its number. Lines and notes from the beat sheet become subtitles you can switch on. `--music` adds a song, quietly. `--ratio 9:16` makes it tall. Earlier reels are never overwritten.
+
+## Look at pictures, shots and joins
+
+```sh
+python tools/frames.py board "path/to/board 1.png" one.png two.png three.png four.png
+python tools/frames.py still "path/to/take.mp4@3.25" "path/to/Checks/face 1.png"
+python tools/frames.py shots path/to/cut.mp4 "path/to/Checks/shots 1"
+python tools/frames.py shots path/to/take.mp4 "path/to/Checks/every frame 1" --from 0 --to 2 --all
+python tools/frames.py joins path/to/cut.mp4 "path/to/Checks/joins 1" --at 0:12
+```
+
+`board` puts clean pictures on one [numbered board](../skills/anime-director/references/prompts/numbered-boards.md) and writes a key beside it. `take.mp4@3.25` is one moment of a video, and `still` saves it as a clean picture at full size. `shots` shows one frame from each shot, `--every 0.5` one each half second, and `--all` every single frame between two times. Use that for fast movement, where a fault can last two frames. `joins` shows the last and first frames around each cut, which is where a jump comes from. `--at` shows one place, `--large` makes it bigger.
+
+## See what a new version lost
+
+```sh
+python tools/compare.py "path/to/the cut you liked.mp4" "path/to/the new cut.mp4"
+```
+
+It names every part of the older cut that is gone or shorter, every part that is new, longer or shown again, and what moved. It also says where the same picture became louder or quieter. Three minutes of film take about half a minute. A new colour, a subtitle, a small repair or another word at the same level doesn't show.
+
+## Listen with a ruler
+
+```sh
+python tools/sound.py path/to/cut.mp4 --picture "path/to/Checks/sound 1.png"
+python tools/sound.py path/to/cut.mp4 --map "path/to/Checks/music 1.png" --cues path/to/cues.csv --music path/to/music.wav
+```
+
+The first line measures loudness, peaks, holes, clicks, jumps at the cuts and the moment a phone speaker loses most. It draws every sound as a picture and tells you how to read it: a voice where nobody should speak shows up there. The second draws your film with the music under it: what you planned in cues.csv, what is there now, or both. With both it also lists where the two differ. It works on a silent cut too, so you can choose where music goes before you choose a song.
+
+**Is a hit late?** `python tools/sound.py path/to/cut.mp4 --hits 0:12.3,0:15.6` finds where the sharpest sound near each time starts, and names the command that shows the frames around it. That sound can be a word or a drum, so check that it is the one you mean.
+
+With `--voice voices.wav --rest "music and effects.wav"` it also finds words that are covered. From one finished file it can't, and says so. No tool can hear whether a word is clear or the music is right. That takes your ears.
 
 ## Start from good examples
 
@@ -113,22 +159,27 @@ python tools/spend.py approve "../My film/pictures/girl-looks-up/prompt.txt" "..
 python tools/spend.py show "../My film/pictures/girl-looks-up/prompt.txt" "../My film/pictures/girl-looks-up/settings.json" "../My film/pictures/girl-looks-up/refs/1-face.png" "../My film/pictures/girl-looks-up/refs/2-costume.png"
 ```
 
+`python tools/spend.py total "../My film"` adds up the paid runs on record. Your real bill is with the service.
+
 If a file changes, the approval no longer counts. A script that sends paid work, for example to a video model, should call `spend.use(files, service, cost, unit)` just before the request.
 
-This prevents accidents. It is not a lock, because an agent with a shell could go around it. Set a spending cap at the provider too, and keep keys out of the film and this toolkit.
+This prevents accidents. It is not a lock. The studio asks before the paid calls it knows, and it can't see all of them, for example inside a script an agent wrote. So set a spending cap at the service too, and keep keys out of the film and this toolkit.
 
 ## Checks that run by themselves
 
 | When | What happens |
 |---|---|
-| Before a command or connector call | Recording your approval of a paid run, rule or benchmark asks you first. A connector that generates pictures, video or sound asks too. A direct call to a known paid service is stopped |
+| Before a command or connector call | Recording your approval of a paid run, a rule, a benchmark or a shot without an example asks you first. So does a connector that makes pictures, video or sound, and a command that sends data with a key to a service we don't know. A direct call to a paid service we know is stopped, because paid work goes through the studio's own tools |
+| When you send a message | If the newest result has no reaction from you yet, or a newer video was never logged, the agent sees the commands that save it with your exact words. Nothing is saved by itself |
 | When the agent finishes | If the team files are broken, it is sent back once to fix them |
-| Before Claude Code shortens its memory | The summary is told what it must keep. Codex has no way to do this |
-| When a session starts or resumes, or its memory was shortened | The newest progress note is shown. After a resume or shortening, the agent's [saved page](../skills/anime-director/references/memory.md) comes back too |
+| Before Claude Code shortens its memory | The summary is told what it must keep. Codex has no check for this |
+| When a session starts or resumes, or its memory was shortened | The newest progress note is shown. After a resume or shortening, the agent's [saved page](../skills/anime-director/references/memory.md) comes back too. Without a film, the agent is told to offer the short menu |
+
+They need Python. If it doesn't start, the spending check holds commands and tells you so. The others stay quiet.
 
 They only load when you open this toolkit folder itself, so add your film as a second folder with `--add-dir "../My film"`.
 
-- **Claude Code** asks you to trust the folder, then loads `.claude/settings.json`. Blocking when a check breaks needs version 2.1.295 or newer.
+- **Claude Code** asks you to trust the folder, then loads `.claude/settings.json`. Blocking when a check breaks needs version 2.1.295 or newer. On Windows it runs them through Git for Windows, so install that first.
 - **Codex** loads `.codex/hooks.json` after you approve the checks in `/hooks`, and again after any change. Codex can't pause to ask, so you run approvals in your own terminal.
 
 ## Before making a take

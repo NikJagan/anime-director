@@ -2,16 +2,25 @@
 
 Read the latest director message against the current decision and the actual files. A question can be answered without changing a cut. A new instruction supersedes only what it changes. A quoted conversation is context. The orchestrator owns the file changes, running time, dependencies, versions and record of decisions.
 
+One part on its own, such as a sound check, a prompt or a question for the music director, has a small skill and skips this page. [One workflow on its own](one-workflow.md) lists the rules.
+
 | Request | First move | Who returns what |
 | --- | --- | --- |
 | Start, resume or switch | [First run](../../../docs/first-run.md), status and intake. Confirm identity if ambiguous. | Orchestrator summarizes the brief, remaining runtime and next director choice. |
 | “What if?” or “Why?” | Explain the trade-off and what the current version does. | Researcher checks disputed evidence. Story editor checks consequence. No automatic replacement. |
-| Script, joke, pause or translation | Listen to the read, mark the listener and preserve intended meaning. | Writer drafts. Script doctor uses [script pass](script-pass.md) and [Humanizer](../../humanizer/SKILL.md). Scene lead, dialogue and pacing check the result. Return changed lines with times to the director. |
+| “Turn this phone video into anime” | Use it for timing and poses, and take still frames as references. Ask before you use the face of a real person. | Story editor finds the scene in it. Layout designs the people new. Then the usual steps. |
+| Script, joke, pause or translation | Listen to the read, mark the listener and preserve intended meaning. | Writer drafts. Script doctor uses [script pass](script-pass.md) and [Humanizer](../../humanizer/SKILL.md). Scene lead, dialogue and pacing check the result. Return changed lines with times to the director. A single changed line needs only the script doctor and pacing editor again. |
 | Art, cast, location, prop, 3D | Inspect [sheet versions](design-sheets.md) and what changes. | Layout owns designs. Space owns maps. Shot director selects coverage. Director picks each look. |
 | “Show a board” or “Fix panel 3” | Match incoming and outgoing action. Use the ordered [panel guide](prompts/numbered-boards.md). | Motion director drafts still prompts. Independent style and production checks before and after. Keep captions and dialogue in the sidecar. |
 | “Generate” or “One more take” | Run [department checks](department-checks.md). Show pace, sound, exact input and costs. | Motion director drafts. Reviewers check [the package](animation.md). Director approves the specific expense separately. |
 | “This cut drags” or “It feels off” | Inspect both joins at speed with and without sound. Test an edit before a retake. | Picture editor isolates the cause, pacing reviews affected beats. Preserve a named benchmark. |
-| Music, hiss or sync | Compare raw source, stems and export at the same time and volume. | Sound director chooses perspective, music director protects phrasing, designer checks contacts, dialogue editor checks speech, mix checker listens independently. |
+| “Just fix the subtitle at 0:14” | Make a new version beside the old one and check that spot. | Dialogue editor for subtitles, picture editor for titles, sound designer for one sound. Nothing else changes. |
+| Music, hiss or sync | Compare raw source, stems and export at the same time and volume. For music draw [the map](sound/music.md#start-here) first. | Sound director chooses perspective, music director protects phrasing, designer checks contacts, dialogue editor checks speech, mix checker listens independently. |
+| “Does this still look like her?” | Same size, side by side with the approved sheet. | Style reviewer judges. Layout owns the sheet. Director decides what counts as the same person. |
+| A long note with several wishes | Say it back as a short shot order. | Director agrees, then the affected owners start. |
+| “Make it shorter” | List what each scene does for the story. Take out a whole moment. | Story editor names the cost, picture editor cuts, pacing checks that nothing races. |
+| Title, credits, poster, thumbnail, logo, teaser | [Endings, posters and titles](posters-and-titles.md) | Picture editor for titles, credits and teasers. Layout for poster, thumbnail and logo. |
+| “I want to record my own voice” | Script lines with times, a quiet room, two takes of each line. | Dialogue editor picks and fits them. Director chooses the reading. |
 | Final, export or upload | Verify the precise cut and [deliverables](finishing.md). | Picture editor checks the return file. Separate approval to publish. |
 | Pause, recap or correction | Record decisions, open items and next path. | Orchestrator updates the film. Only confirmed transferable lessons enter shared memory. |
 

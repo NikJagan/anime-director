@@ -32,9 +32,9 @@ Rules in the scene pages come from working directors, animators, editors and man
 | One movement, two exchanges | [Onigunsou](https://www.clipstudio.net/oekaki/archives/151574) |
 | Silhouette, and time on the person hit | [Yutaka Nakamura](https://wavemotioncannon.com/2016/11/02/interview-yutaka-nakamura-web-anime-style-7192003-part-2/) |
 | Skill shown by framing, few distorted frames | [Arifumi Imai](https://exp-d.com/interview/18653/) |
-| First person | [Animation Mentor](https://www.animationmentor.com/blog/tutorial-animate-first-person-pov-shots/) for hands and eye height. Comics use it for about 3 to 5% of panels ([study](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10259188/fullTextXML)). Where to place it is our advice |
+| First person | [Animation Mentor](https://www.animationmentor.com/blog/tutorial-animate-first-person-pov-shots/) for hands and eye height. Comics use it for about 1 to 5% of panels, 2.6% on average ([study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10259188/)). Where to place it is our advice |
 | 3D for space, drawing for pose | [Reze Arc at CGWORLD](https://cgworld.jp/article/cgw330-chainsaw-reze02.html), about a fifth of layouts. [Nakamura](https://wavemotioncannon.com/2018/07/16/interview-yutaka-nakamura-web-anime-style-7-19-2003-part-3/) on how stiff an exact camera feels |
-| Hidden events need a longer result | [Cohn 2021](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7884514/fullTextXML) |
+| Hidden events need a longer result | [Cohn 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7884514/) |
 | Bursts with a set number of blows, then a breath. One hit from three angles | [Hayato Date](https://www.youtube.com/watch?v=BHFQMAttkSQ) at 43:43 and 41:34, crediting Jackie Chan. "Once in a film" is our limit |
 | Tiredness in one long wide shot | Date at 37:23, on Naruto and Sasuke |
 | A colour for each side | [Fuga Yamashiro](https://www.youtube.com/watch?v=aVdCb9Tlv9E) at 1:30 and 2:11. Keeping the strongest turn for the finish is our advice |
@@ -140,7 +140,7 @@ The order for repairing joins is our own and still untested.
 | Sound over scene joins | [Yoshikazu Iwanami](https://jojowiki.com/Interview:Yoshikazu_Iwanami_(December_2022)), fan-hosted translation |
 | Silence as what is left | [Masafumi Mima](https://en.jff.jpf.go.jp/article/masafumimima/) |
 | Order of work in a sound team | [Onseiren](https://onseiren.com/onseiseisaku/douga) |
-| 4 dB between voice and the rest | [Study of speech loudness](https://arxiv.org/pdf/2405.17364) |
+| At least 4 dB between voice and the rest | [Study of speech loudness](https://arxiv.org/pdf/2405.17364) |
 
 We found nobody from the Bleach or Naruto effects teams explaining their work, so we have no rule for how the three shows differ in effects.
 
@@ -156,7 +156,7 @@ We found nobody from the Bleach or Naruto effects teams explaining their work, s
 | Fight cue on a decision, in layers | [Fan essay on One Piece](https://jaimedavidmusic.blogspot.com/2025/09/when-walk-becomes-legendary-why.html), opinion |
 | Silence as a rare hit | [Art of Composing](https://artofcomposing.com/how-to-spot-a-film) |
 | Music follows who is leading | [Fuga Yamashiro](https://www.youtube.com/watch?v=aVdCb9Tlv9E) at 0:40 |
-| A local instrument beside a modern band | [Hayato Date](https://www.youtube.com/watch?v=BHFQMAttkSQ) at 1:20:02, on Naruto's music |
+| A local instrument beside a modern band | [Hayato Date](https://www.youtube.com/watch?v=BHFQMAttkSQ) at 1:21:40, on Naruto's music |
 | Temple occasions and hours | [S. Palaniappan, Tiruvarur](https://www.sahapedia.org/oral-histories-bari-nadaswaram-player-s-palaniappan-tyagarajaswamy-temple-tiruvarur), [Tallotte](https://oldaawmjournal.iftawm.org/articles/2015a/Tallotte_AAWM_Vol_4_1.pdf) |
 
 We read about this music and timed none of it by ear. The joke-to-heartbreak order, the limit of one full stop and the "good for" column are our own conclusions.

@@ -1,6 +1,6 @@
 # Blocking a scene in 3D
 
-Use it when distance, height, a weapon, a crowd or a camera move decides whether the scene works. Skip it for two people talking at a table.
+Use it when distance, height, a weapon, a crowd or a camera move decides whether the scene works. Skip it for two people alone at a table. With others in the room use it, or draw who sits where, because generated clips move the people at the back at every cut.
 
 ```sh
 python tools/blockout.py check scene.json

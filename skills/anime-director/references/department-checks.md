@@ -29,9 +29,9 @@ Before offering a run, state the total runtime and remaining scene allowance. Sh
 
 Example response to the director
 
-> The line finishes at 4.6 seconds in a five-second shot. That leaves 0.4 seconds to see her hand stop. I'd keep that beat, move the reply into the next shot and let the room tone carry the cut. We can also extend the shot and recheck the cost.
+> The line finishes at 4.6 seconds in a five-second shot. That leaves 0.4 seconds to see her hand stop. I'd keep that beat, move the reply into the next shot and let the clip's own sound carry the cut. We can also extend the shot and recheck the cost.
 
-These are prompts for judgment. The timing checker uses 0.75 seconds as an early warning. If the director intentionally wants a hard interruption, preserve the exception and reason. A cut that exceeds the requested duration needs a revised plan.
+These are prompts for judgment. The timing checker marks anything under 0.75 seconds. That is a warning light. The lengths to aim for are in [one table](pacing.md#starting-numbers). If the director intentionally wants a hard interruption, preserve the exception and reason. A cut that exceeds the requested duration needs a revised plan.
 
 ## Record the evidence
 

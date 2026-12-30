@@ -19,3 +19,13 @@ The following is an illustrative draft. Adapt the timings to the read and animat
 > 3.15–5.00. He rises into the first question. Keep her listening. Leave motion in his head turn for the next cut. Silent take with speech and impact sound added in the edit.
 
 Check the arc in body space and screen space, especially at the camera change. No contact means no clang. Reserve an air pass, traction and the first consonant in the cue sheet. If timing fails, protect the response and split at recovery. Watch both joins before proposing another paid take.
+
+## Words that backfire
+
+Other makers met these with Kling 4.5, each in one test.
+
+| Word | What came back | Better |
+|---|---|---|
+| Snap zoom | A cut | "The camera moves in without a break" |
+| Dolly zoom | Houses that bend behind the person | Only in front of sky or a plain wall |
+| Flash | A flash on every hit | Name the one hit that gets it, and say the others get none |

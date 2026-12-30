@@ -24,6 +24,12 @@ Use the active scene records for the review. Mark written but unboarded scenes a
 - **Music and time.** Choose score, tempo, picture or silence to lead. Name the phrase, space for the listener, visual accent and sound across each join. Put the cue in cues.csv and the corresponding turn in the shot list. Let a look, walk or reveal play for a phrase only when the audience has something to discover. Preserve speech intelligibility and the musical tail.
 - **Decision.** Protect the working beat. Identify the weakest link, the smallest test and the observable result that would justify keeping it. Distinguish a change to timing, caption, mix or performance from new animation. Record KEEP or REWORK. An unresolved problem stays visible.
 
+## Before a cut is called final
+
+Scenes and sound often get approved in separate sessions, so the newest full film can miss them. List every scene, shot, song and mix approved since the last full cut, from the notes and the progress log. Find each one in the new cut by its time. `python tools/compare.py LIKED CUT` lists the pictures that are gone. If something approved is missing, say so in the first lines of the handoff, with the reason. Never leave it for the director to notice.
+
+Keep one current cut and name it in PROJECT.md. Only that one may be called final. Every version the director liked stays playable, with its own sound, so one good moment can be carried back later.
+
 ## Different kinds of payoff
 
 | Mode | What to build | What to check |

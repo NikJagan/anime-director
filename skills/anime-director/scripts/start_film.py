@@ -2,14 +2,50 @@
 import argparse
 from pathlib import Path
 
+# One question at a time. The words before the bar are the name used by python tools/film.py answer.
+# What follows "Then" can wait until the first part is answered.
+QUESTIONS = """\
+- [ ] Runtime | How long is the whole film, titles and credits included, and where will people watch it? Then: wide or upright, and is that length a hard limit or a wish?
+- [ ] Story | Who do we follow, and what changes for them? Then: what should the last picture leave us feeling?
+- [ ] Look | How should it be drawn? Two or three pictures you like help most. Then: colour, light, camera, anything to avoid.
+- [ ] Cast | Who matters, and what does each of them want? Then: names, ages, and which designs exist already.
+- [ ] World | Which places do we come back to? Then: when it happens, and whether you want to walk through a place in 3D.
+- [ ] Sound | Which language do they speak? Then: subtitles, and where music leads and where silence does.
+- [ ] Tools and limits | What is the most you will spend, and may anything leave this computer? Then: your tools for pictures and video, and a date."""
+REVIEWS = """\
+- [ ] Idea | Which of the two or three stories, and the one moment the first scene is for.
+- [ ] Script | Version, read-through duration, changes after the writer and the independent script pass, director's choice.
+- [ ] Style frame | One finished picture at delivery size. State which parts carry forward.
+- [ ] Characters | Lead sheet, expressions, supporting cast and shared height lineup. Link approved versions in STYLE.md.
+- [ ] Set and map | Chosen environment, props, location map and views, or the reason for skipping 3D. Name the returning landmarks.
+- [ ] Timing and sound | Scene durations plus titles and credits against the total. Link the approved animatic, the listener, music changes and quiet.
+- [ ] Board | Scene and panel range approved, numbered order, incoming and outgoing frame, timing risks resolved."""
+
+NO_STYLE = "No style chosen yet."
+HIDDEN = {".ds_store", "desktop.ini", "thumbs.db"}
+BROUGHT = {".png", ".jpg", ".jpeg", ".webp", ".heic", ".gif", ".psd", ".clip", ".mp4", ".mov", ".mkv", ".webm",
+           ".wav", ".mp3", ".m4a", ".flac", ".ogg", ".srt", ".txt", ".rtf", ".docx", ".pdf", ".fdx", ".fountain"}
+
+
+def brought(root: Path):
+    """Pictures, clips, sounds and scripts that lie loose in the folder."""
+    return [item for item in sorted(root.iterdir()) if item.is_file() and item.suffix.lower() in BROUGHT]
+
+
+def free(root: Path):
+    """A new folder, or one with nothing in it but what the director brought."""
+    return not root.exists() or root.is_dir() and all(item.name.lower() in HIDDEN or item in brought(root) for item in root.iterdir())
+
+
 def start(root: Path, title: str):
     title = " ".join(title.split())
     if not title:
         raise ValueError("Use a title or working title.")
     if root.is_symlink() or (hasattr(root, "is_junction") and root.is_junction()):
         raise ValueError("Use a real, empty project directory.")
-    if root.exists() and (not root.is_dir() or any(root.iterdir())):
-        raise ValueError("Existing work found. Resume it or use a new sibling folder.")
+    if not free(root):
+        raise ValueError(f"There is already work in {root}. Nothing was changed. If that is a film you started, run: python tools/film.py use \"{root}\"\n"
+                         "For a new film give a new folder beside it. Only loose pictures, clips, sounds and scripts may be in it already.")
     root.mkdir(parents=True, exist_ok=True)
     records = {
         "PROJECT.md": f"""# {title}
@@ -23,15 +59,21 @@ We are shaping the first idea. No creative choices or spending have been approve
 Record the premise, goals, references and constraints as they arrive.
 
 ## Delivery and limits
-Audience and viewing platform · aspect ratio · runtime · frame rate · spoken and subtitle languages · accessibility · deadline
+Audience and viewing platform, with its limits looked up today · wide or upright · runtime · frame rate · spoken and subtitle languages · accessibility · deadline
 Local storage and export folder · available tools · permitted uploads · spend ceiling and unit
 Leave unknowns open. A ceiling never authorizes a charge.
 
 ## Next decision
-What should the audience feel at the end? Replace this with the next unanswered question.
+The first open question in DIRECTION.md. Replace this line with whatever is open next.
 
 ## Scene index and handoffs
 Link the active scene, chosen take and next cut when they exist.
+
+## Approved, must stay in
+Every shot, line, song, sound and mix the director liked. Look for each row in every new cut.
+
+| What | File and time | Their words | Date | In the current cut at |
+| --- | --- | --- | --- | --- |
 
 ## Reviews
 Record the version, decision, scope, what it replaces and what stays open.
@@ -41,26 +83,15 @@ Track estimates, explicitly authorised runs and actual charges separately. No cr
 """,
         "DIRECTION.md": f"""# {title} | Director choices
 
-The studio fills this in during conversation. Keep open choices unchecked. Tick only the director's choices and intentional omissions. Append the version, evidence and what stays flexible on the same line. Reopen dependent decisions when something changes. No tick authorizes a charge.
+The studio fills this in during conversation. Save an answer with `python tools/film.py answer Runtime "their words"`. Tick only what the director chose or chose to leave out. Add the version, the evidence and what stays flexible on the same line. When something changes, reopen what depends on it. No tick authorizes a charge.
 
 ## First conversation
 
-- [ ] Runtime | How long is the whole film including titles and credits? Hard limit or target range? Where will it play?
-- [ ] Story | Who do we follow, what changes, and what should the last image make us feel?
-- [ ] Art direction | What should the drawing, light and movement feel like? Anything to avoid?
-- [ ] Cast | Who matters, how old are they, how do they relate and which designs exist?
-- [ ] World | Where and when? What kinds of buildings, objects and spaces belong? Should we explore the set in 3D?
-- [ ] Sound and delivery | Spoken language, subtitles, voice, music, silence, aspect, frame rate, resolution and destinations?
-- [ ] Limits | What exists, where can work live, what may leave the computer, deadline and spend ceiling? Default to local planning.
+{QUESTIONS}
 
 ## Director reviews before motion
 
-- [ ] Script | Version, read-through duration, changes after the writer and independent script pass, director's choice.
-- [ ] Look | Chosen style frame at delivery size. State which parts carry forward.
-- [ ] Characters | Lead sheet, expressions, supporting cast and shared height lineup. Link approved versions in STYLE.md.
-- [ ] Set and map | Chosen environment, props, location map and views or reason for skipping 3D. Identify the returning landmarks.
-- [ ] Timing and sound | Scene durations plus titles and credits against total. Link approved animatic, listener, music changes and quiet.
-- [ ] Board | Scene and panel range approved, numbered order, incoming and outgoing frame, timing risks resolved.
+{REVIEWS}
 
 For later scenes link a separate dated decision per scene in scene.md. Never reuse a tick for a new version.
 """,
@@ -84,7 +115,7 @@ For later scenes link a separate dated decision per scene in scene.md. Never reu
 
 [Project](PROJECT.md)
 
-No style chosen yet. Link this film's images here as they are approved.
+{NO_STYLE} Link this film's images here as they are approved.
 
 ## Current decisions
 

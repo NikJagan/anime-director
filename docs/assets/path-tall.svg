@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 434" width="340" height="434" role="img" aria-label="Seven steps: Idea, what it is about, Script, what they say, Look, how it is drawn, Storyboard, what we see, Rough cut, how long it lasts, Animate, how it moves, Edit and sound, what we feel. You approve each step before the next one starts.">
+<rect width="340" height="434" rx="14" fill="#0a0f24"/>
+<line x1="44" y1="42" x2="44" y2="354" stroke="#e9b54e" stroke-width="2" opacity=".5"/>
+<circle cx="44" cy="42" r="16" fill="#e9b54e" stroke="#e9b54e" stroke-width="2"/><text x="44" y="47" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0a0f24">1</text>
+<text x="76" y="41" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Idea</text>
+<text x="76" y="59" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#b9b6c6">what it is about</text>
+<circle cx="44" cy="94" r="16" fill="#0a0f24" stroke="#e9b54e" stroke-width="2"/><text x="44" y="99" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e9b54e">2</text>
+<text x="76" y="93" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Script</text>
+<text x="76" y="111" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#b9b6c6">what they say</text>
+<circle cx="44" cy="146" r="16" fill="#0a0f24" stroke="#e9b54e" stroke-width="2"/><text x="44" y="151" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e9b54e">3</text>
+<text x="76" y="145" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Look</text>
+<text x="76" y="163" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#b9b6c6">how it is drawn</text>
+<circle cx="44" cy="198" r="16" fill="#0a0f24" stroke="#e9b54e" stroke-width="2"/><text x="44" y="203" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e9b54e">4</text>
+<text x="76" y="197" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Storyboard</text>
+<text x="76" y="215" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#b9b6c6">what we see</text>
+<circle cx="44" cy="250" r="16" fill="#0a0f24" stroke="#e9b54e" stroke-width="2"/><text x="44" y="255" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e9b54e">5</text>
+<text x="76" y="249" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Rough cut</text>
+<text x="76" y="267" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#b9b6c6">how long it lasts</text>
+<circle cx="44" cy="302" r="16" fill="#0a0f24" stroke="#e9b54e" stroke-width="2"/><text x="44" y="307" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e9b54e">6</text>
+<text x="76" y="301" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Animate</text>
+<text x="76" y="319" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#b9b6c6">how it moves</text>
+<circle cx="44" cy="354" r="16" fill="#0a0f24" stroke="#e9b54e" stroke-width="2"/><text x="44" y="359" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e9b54e">7</text>
+<text x="76" y="353" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#faeccc">Edit and sound</text>
+<text x="76" y="371" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#b9b6c6">what we feel</text>
+<text x="170" y="400" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#e9b54e">You approve each step</text>
+<text x="170" y="419" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#e9b54e">before the next one starts</text>
+</svg>

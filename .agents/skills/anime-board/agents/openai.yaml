@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anime board"
+  short_description: "Puts your pictures on one numbered board and lists each one"
+  default_prompt: "Use $anime-board and ask me for what you need."

@@ -29,6 +29,10 @@ python tools/cut_trial.py score FILM
 
 Replace the examples, including A and B, with real choices. Either may choose same. Give only the Watch folder to each viewer. Keep the key, notes, timing measurements and other votes away from them. This is local label blinding, not access control. Each vote is write-once. The report waits for both. If the director has not replied, leave that slot empty. The report cannot approve a take, create a lesson, change a live skill or authorize spending.
 
+## When several people have an idea
+
+For a cut that nobody likes yet, ask each affected department head for one version made from the same footage: pacing, picture, story, sound. Each writes one line about what the viewer should feel. Show them under neutral names. On our first film a comparison like this gave the cut the director chose. It costs time, so keep it for the scenes that matter most. A small fix can run in a separate chat while the main one carries on.
+
 ## Teach the reviewer from real choices
 
 A description of somebody's taste is a weak guide. Their actual picks, with their reasons, are a better one. Before a new trial, run `score` and give its list to the reviewer as past choices. Never include the open trial. Where the reviewer missed, ask what they looked at and what the director saw instead. Keep the answer as a guess.

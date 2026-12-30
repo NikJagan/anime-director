@@ -1,4 +1,4 @@
 interface:
   display_name: "Anime Director"
-  short_description: "Co-direct an anime one creative decision at a time"
-  default_prompt: "Use $anime-director to develop my anime with me, show one creative step at a time, and wait for my feedback before moving on."
+  short_description: "Make an anime short, one decision at a time"
+  default_prompt: "Use $anime-director. What shall we do?"

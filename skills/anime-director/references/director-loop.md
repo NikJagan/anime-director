@@ -16,23 +16,23 @@ These are proposed timings. The studio reads the lines and tests the boards befo
 
 ## Where you have a say
 
-| When | What the studio brings | Your decision |
+| Step | What the studio brings | Your decision |
 | --- | --- | --- |
-| Brief | A premise, ending, full runtime including credits, existing material and any limits | Audience, story, length, delivery format, language, budget and what stays fixed |
-| Script | Performed reading, listener reactions, revised lines after the [script pass](script-pass.md) | Pick the version, keep a particular line or ask for a rewrite |
-| Look and place | [Style frame and sheet plan](design-sheets.md), lead character, costume, props, set, map and optional 3D camera tests | Choose art, character and set designs, lighting, camera side and angles |
-| Shots and sound | Numbered boards plus an animatic, a timed rough cut with scratch dialogue, music or silence | Choose the performance, references, pauses and music direction. Watch the scene at speed |
-| Generation | Local options, [reviewed prompt](department-checks.md), ordered inputs, settings, cost and usable seconds | Choose local work or provider. Authorize any upload and exact charge explicitly. A changed package or retry needs a new decision |
-| Returned footage | Style and production verdicts, both transitions, action and recovery at playback speed | Keep, trim, combine or retake. Name any reference cut to preserve with its audio |
-| Final cut | [Picture and sound comparisons](post.md), whole film, captions, credits and verified deliverables | Select picture and mix, listen to the export and approve the master. Decide separately about publishing |
-| Future work | [Repeated issues and blind comparisons](learning.md) | Decide whether a tested lesson should become a rule |
+| **Idea** | Two or three stories that cost the hero something different, the running time with credits, and what you already have | Story, audience, length, format, languages, limits and what stays fixed |
+| **Script** | The lines read aloud with a clock, the listener's reactions, what changed in the [script pass](script-pass.md) | Which version, which line stays, what to rewrite |
+| **Look** | [One finished picture and a sheet plan](design-sheets.md), then the lead, clothes, props, places, a map and 3D camera tests if you want them | Art, characters, places, light, camera side and angles |
+| **Storyboard** | A rough reel with grey cards or sketches and your own voice, then the numbered boards | Where it drags or rushes and which reaction needs longer, then acting and references. Changes are free here |
+| **Rough cut** | The same timeline with finished boards, first voices, music and silence | Whether you feel what you should, and where the music leads. Watch it at speed |
+| **Animate** | The [reviewed prompt](department-checks.md), the pictures in order, settings, price and usable seconds. Once a clip is back, a verdict on time and movement first, then on drawing, with both joins at normal speed | Each upload and each charge, one at a time. A changed package or a retry needs a new yes. Then keep, trim, combine or retake |
+| **Edit and sound** | [Picture and sound comparisons](post.md), the whole film, captions, credits and the final file | Which picture and which mix, and when it is done. Publishing is a separate yes |
+| After | [Repeated issues and blind comparisons](learning.md) | Whether a tested lesson becomes a rule |
 
-The [ten-stage map](../../../docs/production-map.md) lists the responsible roles and required verdicts. A review can send work back. The creator still decides which successful version to use.
+The [production map](../../../docs/production-map.md) shows the seven steps, who works in each stage and which verdicts it needs. A review can send work back. The creator still decides which successful version to use.
 
-## Procedure for the host
+## For the studio: how to bring a decision
 
-1. Read the [request](requests.md) and the last confirmed version. Carry forward all settled choices. When a choice is missing, ask the smallest question that will change the work. If the director delegates a creative choice, state the default and where they can revise it. A creative delegation grants no paid, upload or release permission.
-2. For a meaningful fork, bring an example in context. Explain the consequence in seconds, frames, cost or audience understanding. Keep an unchanged comparison. When a question only asks why, answer it and leave the selection alone.
+1. Read the [request](requests.md) and the last confirmed version. Carry forward all settled choices. A long note with several wishes comes back to the director as a short shot order first. Build it after they agree. When a choice is missing, ask the smallest question that will change the work. If the director delegates a creative choice, state the default and where they can revise it. A creative delegation grants no paid, upload or release permission.
+2. For a meaningful fork, bring an example in context. Explain the consequence in seconds, frames, cost or audience understanding. Keep an unchanged comparison. For music, show a map of where it starts, stops and stays out before you ask which song. When a question only asks why, answer it and leave the selection alone.
 3. Before generation, report the time after the key event, what is still moving and what competes with it. For example, “Three cuts fall inside one second. She never gets to register the departing train. We can lose the shoe insert or take half a second from the run.” A deliberate fast passage can stay with a recorded reason.
 4. When replacing rough boards with a take, compare the **actual** time of the key event, reaction and sound against the plan. Check entry, exit and the next cut. If a final movement lands late, recut or return to the director with the smallest trade-off. Use the [worked example](../../../docs/studio-practice.md#when-a-take-lands-late).
 5. After a decision, update the film’s existing record or [scene sheet](../../../templates/scene.md). Record the version, choice, protected material, affected checks and next open question. Resume from that decision. Keep “show me B” separate from “replace A with B.”

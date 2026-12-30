@@ -17,7 +17,7 @@
 | Somebody holds the ordinary world | In the widest shot, point to the level person. If everybody is loud, calm one down |
 | A gag gets its own framing. Small background jokes vanish on a screen | Watch at phone size |
 | Keep the camera still across the setup and the payoff | The only thing that changed is the joke |
-| Cut the talk tight, then put one catch back | Try no pause, 6 frames and 12 frames. Keep the shortest that lands |
+| Cut the talk tight, then put one catch back | Try no pause, 6 frames, 12 frames, and a version where the face finishes changing. Keep the one that gets the laugh. If two do, keep the longer |
 | The laugh often sits in a silent reaction | Remove the reply. Is it still funny? |
 | Test the rhythm by ear. A breath too long or too short kills a gag | Say it aloud with the pauses, tap along, and record that as the guide for the voices |
 | Coming back from a real feeling, snap. A close, blank face, then pull out to the joke | No extra pause between the two |
@@ -55,11 +55,19 @@ Reference findings from one comic, for the joke where someone does something kin
 | Cut to the result. Nobody explains | The next picture proves the gain |
 | Later uses change one thing | Reason first, a backfire, or another person does it |
 
-In four of the six examples the selfish line is a thought that nobody hears. That saves the kind face, and there are no lips to match. The louder the build-up, the clearer the line has to be. A comic can't show timing, so nothing here says how long to hold.
+In four of the six examples the selfish line is a thought that nobody hears. That saves the kind face, and there are no lips to match. The louder the build-up, the clearer the line has to be. A comic can't show timing, so nothing here says how long to hold. The next part does.
+
+## How much time a joke needs
+
+From the notes of one finished short. Test it on yours.
+
+- **The setup.** The selfish face after four lines came too early. With 20 to 30 seconds of sincere behaviour first, people believed it.
+- **The face.** The joke landed when the face had finished changing before the cut. A hard cut was fine after that.
+- **Making a pause longer.** Slowing the shot looked like a fault in the file. Freezing it looked frozen. Playing it forwards and back made it twitch. What worked was making only the part longer where the head is already still.
 
 ## Sound and music
 
-Play it with voices only first. If it needs a sting to be funny, fix the picture or the timing. A sudden stop in background noise is often the best cue.
+Play it with voices only first. If it needs a sting to be funny, fix the picture or the timing. Then keep the music running low under the line and bring it back on the next movement. Try a sudden stop as the second version. A stop that people notice announces the joke.
 
 ## For generated clips
 

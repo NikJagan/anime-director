@@ -37,7 +37,7 @@ Point to files instead of repeating them. Your earlier pages are kept. Never sav
 
 | Moment | Claude Code | Codex |
 |---|---|---|
-| Just before | A hook tells the summary what to keep | Nothing can be added here, so the saved page matters more |
+| Just before | A hook tells the summary what to keep | Codex has no check for this, so the saved page matters more |
 | Just after, and when you resume | Your page and the newest progress note come back | The same |
 
 ## Then, before you work on

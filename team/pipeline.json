@@ -1,9 +1,12 @@
 {
- "about": "Order of work for one scene. Each inner list runs together. The next list starts after the parent has settled the notes. A gate must be met before the next stage. 'scene-director' means the lead chosen in scenes.json.",
+ "about": "Order of work. 'step' is the word the director hears, 'title' is the name of the stage and 'name' is what commands use. Each inner list runs together. The next list starts after the orchestrator has settled the notes. A gate must be met before the next stage. 'scene-director' means the lead chosen in scenes.json.",
  "stages": [
   {
    "name": "idea",
-   "goal": "Define the central choice, consequence and final image. Distinguish new premises from new ways to tell one story. Confirm overall runtime, audience, art references, cast, world and available material with the director.",
+   "title": "Idea",
+   "step": "Idea",
+   "owner": "story-editor",
+   "goal": "Define the central choice, its consequence and the final image. Keep new ideas apart from new ways to tell the same story. Settle the whole running time, where people will watch it, the look the director likes, the people, the world and what already exists.",
    "waves": [
     [
      "reference-researcher"
@@ -17,12 +20,14 @@
    ],
    "deliverable": "templates/scene.md, Decision and scope",
    "gate": {},
-   "director": "Choose the idea.",
-   "owner": "story-editor"
+   "director": "Choose the idea."
   },
   {
    "name": "plan",
-   "goal": "One moment the scene exists for, and where sound helps it. Allocate the full running time including pauses, opening and credits. Name the protected reaction and the sound bridge. Start sources.csv for soundtrack rights and edits.csv for versioned cut decisions.",
+   "title": "Scene plan",
+   "step": "Idea",
+   "owner": "shot-director",
+   "goal": "One moment the scene exists for, and where sound helps it. Share out the full running time, including pauses, opening and credits. Name the protected reaction and the sound that crosses into the next scene. Start sources.csv for soundtrack rights and edits.csv for versioned cut decisions.",
    "waves": [
     [
      "scene-director"
@@ -35,14 +40,17 @@
      "sound-director"
     ]
    ],
-   "deliverable": "templates/scene.md, Plan, and a first templates/cues.csv, and a scene record from templates/scene-record.json. Record the listening reference range, listener, foreground, bed, quiet and strongest detail per scene in the sound plan.",
+   "deliverable": "templates/scene.md, Plan, and a first templates/cues.csv, and a scene record from templates/scene-record.json. Record the listening reference range, whose ears we have, the leading sound, what continues under it, the quiet and the strongest detail per scene in the sound plan.",
    "gate": {},
-   "director": "Choose the moment, the angles to try and the feeling of the music.",
-   "owner": "shot-director"
+   "director": "Choose the moment, the angles to try and the feeling of the music."
   },
   {
    "name": "script",
-   "goal": "A scene that works silently, then with the fewest lines. Return the read-through, humanizer changes and alternative to the director before boarding.",
+   "title": "Script",
+   "step": "Script",
+   "owner": "story-editor",
+   "goal": "A scene that works silently, then with the fewest lines. Read it aloud with a clock, pauses included. Return the read-through, the humanizer changes and an alternative to the director before anything is drawn.",
+   "whole_film": "Trace each setup, escalation and payoff, voice and viewer feeling. Check every scene with story.py review --stage script --version ID before approval.",
    "waves": [
     [
      "screenwriter"
@@ -64,13 +72,45 @@
     "script-doctor": "READY",
     "pacing-editor": "READY"
    },
-   "director": "Approve the script.",
-   "whole_film": "Trace each setup, escalation and payoff, voice and viewer feeling. Check every scene with story.py review --stage script --version ID before approval.",
-   "owner": "story-editor"
+   "director": "Approve the script."
+  },
+  {
+   "name": "look",
+   "title": "Look",
+   "step": "Look",
+   "owner": "layout-director",
+   "goal": "How the film is drawn, before anyone plans a shot. One style picture, a sheet for each person, the map of each place, and one row of colours for each scene. Follow references/design-sheets.md. A film does this once. A new scene adds only the new person, costume or place.",
+   "waves": [
+    [
+     "reference-researcher"
+    ],
+    [
+     "layout-director",
+     "space-director",
+     "scene-director"
+    ],
+    [
+     "motion-director"
+    ],
+    [
+     "style-reviewer",
+     "production-supervisor"
+    ]
+   ],
+   "deliverable": "STYLE.md with its approved pictures, cast and place sheets with versions, a map of each place and a colour row for each scene",
+   "gate": {
+    "style-reviewer": "PASS",
+    "production-supervisor": "PASS"
+   },
+   "director": "Choose the drawing style, each person, each place and the colours."
   },
   {
    "name": "shots",
-   "goal": "The fewest shots that carry the beats. Check the director-approved character and set sheets and the location map, including the preceding and following shots.",
+   "title": "Shot list and rough reel",
+   "step": "Storyboard",
+   "owner": "shot-director",
+   "goal": "The fewest shots that carry the beats. Check them against the approved people, places and map, and against the shots before and after. Then play a rough reel of grey boards or 3D views with your own voice and a temporary song. Fix the time here, before anyone draws.",
+   "whole_film": "Protect the listener, cue and gesture that change what the audience knows. Flag missing setup across scenes.",
    "waves": [
     [
      "reference-researcher"
@@ -83,22 +123,26 @@
      "music-director"
     ],
     [
+     "picture-editor"
+    ],
+    [
      "layout-director",
      "scene-director",
      "pacing-editor"
     ]
    ],
-   "deliverable": "A checked reference for every shot, a 3D scene when space matters, templates/shots.md and an updated beats.csv",
+   "deliverable": "A checked reference for every shot, a 3D scene when space matters, templates/shots.md, an updated beats.csv and a rough reel from python tools/frames.py reel",
    "gate": {
     "pacing-editor": "READY"
    },
-   "director": "Pick references and camera angles, and approve the shot list.",
-   "whole_film": "Protect the listener, cue and gesture that change what the audience knows. Flag missing setup across scenes.",
-   "owner": "shot-director"
+   "director": "Pick references and camera angles, watch the rough reel and approve the shot list."
   },
   {
    "name": "pictures",
-   "goal": "Approved boards in the film's own drawing style. Use the sheet structure and reference roles in design-sheets.md. The director chooses the look and designs.",
+   "title": "Board pictures",
+   "step": "Storyboard",
+   "owner": "motion-director",
+   "goal": "Finished pictures for the boards that need them, in the film's own drawing style. Use the approved sheets, the board structure in references/prompts/numbered-boards.md and the picture roles in references/design-sheets.md. A missing design goes back to the look.",
    "waves": [
     [
      "story-editor",
@@ -122,12 +166,15 @@
     "style-reviewer": "PASS",
     "production-supervisor": "PASS"
    },
-   "director": "Choose the pictures. Approve any paid API use.",
-   "owner": "motion-director"
+   "director": "Choose the pictures. Approve any paid API use."
   },
   {
    "name": "animatic",
+   "title": "Rough cut",
+   "step": "Rough cut",
+   "owner": "picture-editor",
    "goal": "The boards timed with voices, music and key effects before any motion is bought.",
+   "whole_film": "Play the joins with sound. Check the audience can notice the clue, feel the turn and read its aftermath.",
    "waves": [
     [
      "picture-editor",
@@ -144,12 +191,13 @@
    "gate": {
     "pacing-editor": "READY"
    },
-   "director": "Approve the timing and the music idea.",
-   "whole_film": "Play the joins with sound. Check the audience can notice the clue, feel the turn and read its aftermath.",
-   "owner": "picture-editor"
+   "director": "Approve the timing and the music idea."
   },
   {
    "name": "motion",
+   "title": "Motion prompt",
+   "step": "Animate",
+   "owner": "motion-director",
    "goal": "One feasible prompt per take. Run the pre-generation checks in department-checks.md. Show squeezed beats, missing sound decisions and fixes before quoting. Show pacing risks first, including bursts of cuts, before quoting. Use docs/kie.md for direct Kling.",
    "whole_film": "Before animation require an opening-to-ending script review and concept plan, including all fights, transitions and payoffs. Resolve any affected REWORK first.",
    "waves": [
@@ -175,13 +223,19 @@
     "style-reviewer": "PASS",
     "production-supervisor": "PASS"
    },
-   "director": "Approve the exact paid run.",
-   "owner": "motion-director"
+   "director": "Approve the exact paid run."
   },
   {
    "name": "takes",
-   "goal": "Know what each take gives you before buying another. Check actual time on the reaction, motion through both joins and audio sync. Run the pacing scan on the returned take and verify each flag by eye.",
+   "title": "Takes",
+   "step": "Animate",
+   "owner": "picture-editor",
+   "goal": "Look at time first, and at nothing else: did the reaction get its seconds, and does it keep moving through both joins? If the prompt never gave it that time, fix the prompt before paying again. Then check the drawing, the sound and the sync. Run the pacing scan on every returned take and check each mark by eye.",
    "waves": [
+    [
+     "scene-director",
+     "pacing-editor"
+    ],
     [
      "style-reviewer",
      "production-supervisor"
@@ -192,19 +246,30 @@
    ],
    "deliverable": "Usable ranges with frame numbers, and a suggested benchmark card when a take is that good",
    "gate": {
+    "pacing-editor": "READY",
     "style-reviewer": "PASS",
     "production-supervisor": "PASS"
    },
-   "director": "Keep, recut or redo. Say when one is a benchmark.",
-   "owner": "picture-editor"
+   "director": "Keep, recut or redo. Say when one is a benchmark."
   },
   {
    "name": "cut",
-   "goal": "The scene at full speed, with voices, effects, music and silence. Compare one change against the intact benchmark. Play the full cut after local fixes. Follow references/post.md. Compare to the pinned control with original audio. Check the full dialogue pause and verify patch boundaries.",
+   "title": "Edit and sound",
+   "step": "Edit and sound",
+   "owner": "picture-editor",
+   "goal": "Lock the picture, then finish the sound on it. Before the lock run python tools/frames.py joins CUT FOLDER and give the sheet to the production supervisor, with the questions of skills/anime-transitions-check. Compare one change against the intact benchmark with its own sound, and play the full cut after local fixes. Run python tools/compare.py LIKED CUT with the last version the director liked, and give a reason for every part that is gone. Follow references/post.md. Check the full pause after each line and the edges of every repair. If a length changes after the lock, the pacing editor and the sound of that part go again.",
+   "whole_film": "Watch the assembly from the opening. Recheck the distant consequences. Run story.py review --stage cut --version ID before sign-off.",
    "waves": [
     [
      "picture-editor",
      "dialogue-editor"
+    ],
+    [
+     "scene-director",
+     "pacing-editor"
+    ],
+    [
+     "production-supervisor"
     ],
     [
      "music-director",
@@ -214,22 +279,22 @@
      "sound-director"
     ],
     [
-     "scene-director",
-     "pacing-editor",
      "mix-checker"
     ]
    ],
    "deliverable": "Playback-checked master, sound and subtitle versions, change list and current story map. Run tools/sound.py and python tools/sound_review.py check CUT CUES REVIEW with --action for fights and transformations. Require current evidence and independent listening before mix-checker PASS.",
    "gate": {
     "pacing-editor": "READY",
+    "production-supervisor": "PASS",
     "mix-checker": "PASS"
    },
-   "director": "Approve the scene, with your own ears.",
-   "whole_film": "Watch the assembly from the opening. Recheck the distant consequences. Run story.py review --stage cut --version ID before sign-off.",
-   "owner": "picture-editor"
+   "director": "Approve the scene, with your own ears."
   },
   {
    "name": "lessons",
+   "title": "Lessons",
+   "step": null,
+   "owner": "orchestrator",
    "goal": "What this scene taught us, tested before it becomes a rule.",
    "waves": [
     [
@@ -238,8 +303,7 @@
    ],
    "deliverable": "At most three proposed changes from tools/learn.py review",
    "gate": {},
-   "director": "Pick between blind pairs. Only you make a rule.",
-   "owner": "orchestrator"
+   "director": "Pick between blind pairs. Only you make a rule."
   }
  ]
 }

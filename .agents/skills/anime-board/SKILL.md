@@ -1,0 +1,45 @@
+---
+name: anime-board
+description: Make or check one numbered reference board from finished pictures or film frames, without starting the whole studio. Two panels across, a small number in each corner, nothing else on the picture, and a key that says what each number is for. Use to build, order or check a storyboard or reference sheet. Never makes new pictures.
+---
+
+# Numbered board
+
+Follow [one workflow on its own](../../../skills/anime-director/references/one-workflow.md). [Numbered boards](../../../skills/anime-director/references/prompts/numbered-boards.md) has the exact structure and a sample.
+
+**Needs** four to nine pictures, or a film and the times of the frames. **Better with** one sentence about what happens.
+
+## Who
+
+1. `anime-shot-director` puts the pictures in order and gives each number one job.
+2. `anime-layout-director` checks sides, sizes, hands and light from panel to panel.
+3. `anime-style-reviewer` checks the finished board alone.
+
+## Build
+
+```sh
+python tools/frames.py board "../My film/Checks/board 1.png" "../My film/one.png" "../My film/two.png" "../My film/three.png" "../My film/four.png"
+python tools/frames.py board "../My film/Checks/board 2.png" "../My film/take.mp4@3.25" "../My film/take.mp4@5" "../My film/three.png" "../My film/four.png"
+```
+
+`take.mp4@3.25` is one moment of a video. Add `--fit 16:9` when the board will be the first picture of a video. The tool never overwrites, and it says when a picture was cut or enlarged.
+
+## Check
+
+1. Can somebody new tell the story from the pictures alone?
+2. Where everyone is, the start of the action, the closest moment, what it led to, the recovery, and a pose the next shot can leave from. Which one is missing?
+3. Do size, height and pose change from panel to panel? Do people, sides, clothes, working hand, sky and place stay?
+4. Is there a face, hand or blade under a number?
+5. Do two panels show the same thing?
+6. Is there a subtitle, a blur or a damaged hand on a film frame? Move a few frames.
+
+## What to hand back
+
+The board, then the key:
+
+| No. | Job | Time | Who and which side | Hands | Line or sound | Shot, or detail only |
+|---|---|---|---|---|---|---|
+
+If a picture is missing, say exactly what it must show. Making one is a separate step with its own checks, and with a cost if it uses a paid service.
+
+<!-- Copied from skills/anime-board/SKILL.md by python tools/studio.py sync. Edit that page. -->

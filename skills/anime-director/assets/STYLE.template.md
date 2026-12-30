@@ -22,6 +22,14 @@ Use project-relative links with descriptive captions. Keep a durable copy of sup
 
 [Describe the silhouette, facial construction, line weight, paint, colour under neutral light, light-dependent changes, texture, background depth and any intentional exceptions that matter to this film. Add relevant acting, costume sides, movement and scene geography where needed. Link detailed sheets instead of copying entire documents.]
 
+## What must stay, person by person
+
+Fill one row for each person and state. Reviewers read a new picture against this table before they judge anything else.
+
+| Person and state | Face and eyes | Line and paint | Hair | Clothes, jewellery, marks and which side | Hands and what they hold | First sign that it drifts |
+|---|---|---|---|---|---|---|
+| [Name, age, costume or injury] | [Eye shape and size, brow, nose, mouth] | [How thin, where it thickens, shadow shapes] | [Parting, length, loose strands] | [Left and right, what is bare] | [Working hand, grip, length of the prop against the body] | [For example: outline gets heavier, eyes grow, a bracelet moves] |
+
 ## Corrections to remember
 
 | Review | Kept | Changed and why | Scope and next check |

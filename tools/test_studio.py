@@ -1,7 +1,10 @@
+import contextlib
+import io
 import json
 from pathlib import Path
 import subprocess
 import sys
+import shutil
 import tempfile
 import time
 import unittest
@@ -76,13 +79,55 @@ class BeatTests(unittest.TestCase):
         rows = beats.measure_holds(lines, [2.5, 4.2, 7.0], 12)
         self.assertEqual([round(row["cut"], 2) for row in rows], [0.5, 0.2, 3.0])
         self.assertEqual([round(row["room"], 2) for row in rows], [0.5, 2.8, 3.0])
-        messages = [message for _, message in beats.check_holds(rows)]
-        self.assertEqual(len(messages), 2)
-        self.assertTrue(messages[0].startswith("KEY") and "5 frames" in messages[1])
-        # A clean voice track shows that the voice stopped before the caption did.
-        self.assertEqual(beats.measure_holds(lines, [2.5], 12, [0.05, 1.2])[0]["stop"], 1.2)
+        [message] = [message for _, message in beats.check_holds(rows)]  # The quick cut after "Again?" is fine. That shot lasts almost three seconds.
+        self.assertTrue(message.startswith("KEY"))
+        # A clean voice track shows that the voice stopped before the caption did. A breath inside the line isn't the end of it.
+        self.assertEqual(beats.measure_holds(lines, [2.5], 12, [(0.05, 0.1), (1.2, 3)])[0]["stop"], 1.2)
+        self.assertEqual(beats.measure_holds(lines, [2.5], 12, [(1.2, 1.5)])[0]["stop"], 2)
         # A cut on the listener is fine when that shot gets time.
         self.assertEqual(beats.check_holds(beats.measure_holds([[0, 2, "Go home.", True]], [2.0], 6)), [])
+
+    def test_talk_that_races(self):
+        lines = [[0, 2, "How many?", False], [2.2, 4, "Did she tell you?", False], [4.7, 6, "Did he?", False], [9, 10, "We'll see.", False]]
+        said = [message for _, message in beats.check_holds(beats.measure_holds(lines, [4.4], 10.3))]
+        for message, part in zip(said, ("the next line comes 5 frames", "no shot lasts half a second", "the film ends 0.30 s after it"), strict=True):
+            self.assertIn(part, message)
+
+    def test_lines_typed_into_the_command(self):
+        self.assertEqual(beats.spoken(None, ["0:04-0:05.5 KEY Go home.", "1-2,5 Again?"], 10), [[1, 2.5, "Again?", False], [4, 5.5, "Go home.", True]])
+        for typed, says in ((["0:04 Go home."], "Not this: 0:04 Go home."), (["5-4 Go home."], "Not this"), (None, "Which words are said"),
+                            (["1-2 Again?", "0:12-0:13 Late."], "1 of 2 lines start after this film ends")):
+            with self.assertRaisesRegex(ValueError, says):
+                beats.spoken(None, typed, 10)
+
+    def test_a_list_that_cannot_belong_to_the_film(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(beats, "find_cuts", return_value=([9.0], 10.0)):
+            file = Path(folder) / "cuts.txt"
+            for text, says in (("36\n84\n", "2 of 2 times"), ("00:00:01:12\n", "takes times such as"), ("", "no times in")):
+                file.write_text(text, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, says):
+                    beats.cuts_of("film.mp4", listed=file)
+            (Path(folder) / "empty.srt").write_text("Go home.\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "no spoken line"):
+                beats.spoken(Path(folder) / "empty.srt", None, 10)
+
+    def test_more_cuts_than_anybody_makes(self):
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            beats.warn_cuts([1, 2, 3], 4)
+            self.assertEqual(said.getvalue(), "")
+            beats.warn_cuts([1, 1.2, 2, 3, 3.5], 4)
+        self.assertIn("may be new drawings", said.getvalue())
+
+    def test_sheets_as_excel_saves_them(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "beats.csv"
+            file.write_bytes("\ufeffstart;end;shot;kind;key;who;text;note\r\n0;1,5;1;line;y;Mina;Go, now.;\r\n".encode("utf-8"))
+            [found] = beats.load(file)
+            self.assertEqual((found["end"], found["key"], found["text"]), (1.5, True, "Go, now."))
+            file.write_bytes("start,end,shot,kind,key,who,text,note\n0,1,1,line,,Zo\xe9,Go.,\n".encode("latin-1"))
+            with self.assertRaisesRegex(ValueError, "CSV UTF-8"):
+                beats.load(file)
 
     def test_captions_and_parts(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -94,6 +139,67 @@ class BeatTests(unittest.TestCase):
             with mock.patch.object(beats, "find_cuts", return_value=([9.0], 80.0)):
                 self.assertEqual(beats.cuts_of("film.mp4", listed=Path(folder) / "cuts.txt"), ([4.0, 62.5], 80.0))
         self.assertEqual(beats.by_part([(0, 2), (2, 4), (6, 1)], [6], 7), [(0.0, 6, 2, 3.0, 3.0, 4), (6, 7, 1, 1.0, 1, 1)])
+
+    def test_cut_times_written_in_the_command(self):
+        self.assertEqual(beats.checked_times("0:05.4, 0:02.1"), [2.1, 5.4])
+        with self.assertRaisesRegex(ValueError, "Not this: soon"):
+            beats.checked_times("soon")
+        self.assertEqual(beats.checked_times("0:02.1 0:05.4,"), [2.1, 5.4])
+        self.assertEqual([beats.clock(text) for text in ("12.3", "12,3", "0:12.3", "1:02:03", ".5")], [12.3, 12.3, 12.3, 3723, .5])
+        for text in ("abc", "inf", "-3", "1.2.3", "00:00:01:12", ""):
+            with self.assertRaisesRegex(ValueError, "as seconds or m:ss", msg=text):
+                beats.clock(text)
+
+    def test_three_shots_nobody_can_read(self):
+        def flags(*lengths):
+            edges = [sum(lengths[:number]) for number in range(len(lengths) + 1)]
+            return [text for _, text in beats.packed([[str(number), start, end] for number, (start, end) in enumerate(zip(edges, edges[1:]))])]
+        self.assertIn("3 shots in 2.4 s", flags(3, .8, .8, .8, 3)[0])
+        self.assertEqual(len(flags(3, .5, .5, .5, .5, .5, 3)), 1)  # One burst is one place to look at.
+        self.assertEqual(flags(3, 1, 1, 1, 3), [])
+
+    def test_black_and_frozen_pictures(self):
+        seen = beats.Film([], [], 9.0, [(2.0, 3.0), (8.5, 9.0)], [(5.0, 5.25), (8.5, 9.0)])
+        flags = beats.check_stills(seen)
+        self.assertEqual([when for when, _ in flags], [2.0, 5.0, 8.5])  # Black at the end isn't also called frozen.
+        for (_, text), part in zip(flags, ("Nothing at all moves for 1.0 s", "Black for 0.25 s", "Is that the ending you chose?")):
+            self.assertIn(part, text)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "needs FFmpeg")
+    def test_a_film_that_ends_on_black(self):
+        with tempfile.TemporaryDirectory() as folder:
+            film = Path(folder) / "film.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=320x180:r=24:d=2", "-f", "lavfi", "-i", "color=white:s=320x180:r=24:d=1",
+                            "-f", "lavfi", "-i", "color=black:s=320x180:r=24:d=0.5", "-f", "lavfi", "-i", "sine=d=6",
+                            "-filter_complex", "[0][1][2]concat=n=3[v]", "-map", "[v]", "-map", "3:a", str(film)], check=True)
+            seen = beats.scan(film)
+        self.assertAlmostEqual(seen.end, 3.5, delta=.05)  # The picture, although the sound lasts longer.
+        (_, still), (when, black) = beats.check_stills(seen)
+        self.assertIn("Nothing at all moves for 1.0 s", still)
+        self.assertIn("Black for the last 0.50 s", black)
+        self.assertAlmostEqual(when, 3, delta=.05)
+
+    def test_cuts_between_dark_pictures(self):
+        still = [(number / 24, .01) for number in range(48)]
+        dark = [(when, .12 if number in (12, 16, 30) else size) for number, (when, size) in enumerate(still)]
+        self.assertEqual(beats.pick_cuts(dark), [12 / 24, 16 / 24, 30 / 24])
+        busy = [(when, .15 if number == 12 else .1) for number, (when, _) in enumerate(still)]
+        self.assertEqual(beats.pick_cuts(busy), [])  # Everything moves, so a little more isn't a cut.
+        odd = [(when, {20: .5, 21: .45}.get(number, size)) for number, (when, size) in enumerate(still)]
+        self.assertEqual(beats.pick_cuts(odd), [20 / 24])  # One strange frame, not two cuts.
+        self.assertEqual(beats.pick_cuts(still), [])
+
+    def test_answer_that_comes_too_soon(self):
+        rows = beats.measure_holds([[0, 2, "Who are you?", False], [2.2, 4, "Nobody.", False], [5, 6, "Then leave.", False]], [], 9)
+        self.assertEqual(["5 frames" in message for _, message in beats.check_holds(rows)], [True])
+        rows = beats.measure_holds([[0, 2, "Who are you?", True], [2.2, 4, "Nobody.", False]], [2.1], 9)
+        self.assertTrue(any("the next line comes 5 frames after it" in message for _, message in beats.check_holds(rows)))  # Another warning never hides it.
+
+    def test_line_straight_after_a_burst_of_cuts(self):
+        lines = [[0, 1, "Run!", False], [4, 5, "I saw them burn.", False]]
+        self.assertEqual(len(beats.check_starts(lines, [3.0, 3.3, 3.6])), 1)
+        self.assertEqual(beats.check_starts(lines, [1.5, 1.8, 2.1]), [])
+        self.assertEqual(beats.check_starts(lines, [3.0, 3.6]), [])
 
     def test_next_line_cuts_in(self):
         rows = [row(0, 2, "1", "line", key=True, text="I lied"), row(1.6, 3, "1", "line", text="What?"), row(3, 4, "1", "reaction")]

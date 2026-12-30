@@ -69,7 +69,7 @@ def cleared(folder, digest, stage, maker=None):
     missing = [role for role in REVIEWERS if role not in latest or latest[role]["verdict"] != "PASS"]
     if not missing and maker == "codex" and all("codex" in item["by"].lower() for item in latest.values()):
         missing = ["one reviewer outside Codex (without Codex in --by)"]
-    if not missing and len({item["by"].strip().casefold() for item in latest.values()}) != 2:
+    if not missing and studio.judges(latest.values()) != 2:
         missing = ["two different reviewer identities"]
     return missing
 

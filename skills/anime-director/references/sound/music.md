@@ -1,12 +1,13 @@
 # Music
 
-Music is planned with the script, because it needs room in the picture. Write each cue in [cues.csv](../../../../templates/cues.csv).
+Music is planned with the script, because it needs room in the picture. Write each cue in [cues.csv](../../../../templates/cues.csv). Begin its `job` with the shot and the moment, such as "Platform-04, when she smiles". After a change in the cut the times are old, but the shot still says where the music belongs.
 
 ## Start here
 
 1. **Where does the main theme land in full?** Once, at the turn. Mark every other use. Early on, play only a piece of it.
 2. **Who goes first in this scene?** Music first, tempo first or picture first. Write it down before the boards.
 3. **Where must there be no music?** Agree this before choosing any.
+4. **Can the director see it?** Nobody can pick a song without knowing where it goes. Put the starts and stops in cues.csv and draw them under the film: `python tools/sound.py CUT --map NEW.png --cues cues.csv`. Once there is a music track, add `--music music.wav`. Then it lists where the track differs from the plan, and where the music falls away.
 
 A short film can cut the picture first and score to it. A song or dance scene needs its music first.
 
@@ -30,6 +31,9 @@ At animatic, the music director listens with the picture editor and sound direct
 | When a person changes, their theme's arrangement does too | Name both changes |
 | Grief stays simple | One lead line, few players, nothing new under the key words |
 | A fight cue enters on a decision and builds in layers. It leaves when control is settled | Name the decision and the settled question |
+| Bring a big song in early and quietly. A version without words can start under the last lines, so the full drum lands on the first attack | Nobody says the song came late, or stepped on the line |
+| Never stop one song dead to start the next | Play ten seconds across the change with your eyes closed |
+| Hold one level under a talk. One step down when a long talk starts, one step up when it ends | You never hear the music move for a single line |
 | A full stop is a rare hit | One in a short film, with its length in frames |
 | One maker lands the joke: voice, effect or music | The other two hold steady or stay out |
 | A song that will hurt later is heard whole and happy first | Someone in the scene has a reason to sing |
@@ -39,6 +43,7 @@ At animatic, the music director listens with the picture editor and sound direct
 - Frames in one beat = 1440 ÷ BPM at 24 frames a second. At 72 BPM a beat is 20 frames.
 - Put the biggest change within a frame of a beat, and three hits at most in a cue. If everything lands on the beat, nothing stands out.
 - When a phrase needs room, ask the scene's lead for a flat stretch or a longer hold.
+- To take time out of a finished song, remove whole beats and put a short crossfade, about 14 to 20 frames, under a spoken word. To add time, repeat a phrase where the tune repeats, with about half a second of crossfade.
 - Leave the lead instrument out under speech.
 - Play the scene without music first. Then try the thinnest version.
 
@@ -69,6 +74,8 @@ For South Indian settings:
 Procession music for a deity, sacred words, the conch and the parai all have meanings that can hurt people when used as decoration. Have a musician from the tradition hear any ritual cue before release.
 
 ## Ask a musician or a tool for
+
+For a person who writes music, two lines are enough: where it plays and what we should feel. Leave the instruments to them.
 
 - 48 kHz, 24-bit WAV. The full mix plus separate tracks for lead, harmony, drums, low end and voices, all starting at the same point.
 - A real ending, a middle that can loop, and two spare seconds at each end.

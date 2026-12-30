@@ -54,7 +54,7 @@ class ReferenceTests(Film):
 
     def test_reads_a_shot_list(self):
         page = self.film / "shots.md"
-        page.write_text("| Other |\n|---|\n| no |\n\n| Shot | Job |\n|---|---|\n| **The leap** | x |\n| Landing | y |\n", encoding="utf-8")
+        page.write_text("| Other |\n|---|\n| no |\n\n| Shot | Job |\n|---|---|\n| **The leap** | x |\n| Landing | y |\n\nLater.\n\n| Shot | Time |\n|---|---|\n| The leap | 2+0 |\n", encoding="utf-8")
         self.assertEqual(references.shots(page), ["The leap", "Landing"])
         self.add()
         self.assertEqual([name for name, _ in references.check(self.film, references.shots(page))], ["Landing"])

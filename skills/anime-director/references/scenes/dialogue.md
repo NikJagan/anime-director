@@ -19,7 +19,7 @@
 | Mark each scene hold or cut, with a reason | Change the angle only when the balance changes |
 | Everyone reacts in their own way, and between pure feelings | Hide the faces. Can you tell who it is? Rewrite notes that only say sad or angry |
 | Overlapping lines carry one new fact at most | Never two competing subtitles |
-| Silence is a timed beat before the line or the music | Its length is written in frames, no line or music fills it, and the note says what the actor does |
+| Silence is a timed beat before the line or the next cue | Its length is written in frames, no line or new music starts in it, and the note says what the actor does |
 
 ## How fast they answer
 

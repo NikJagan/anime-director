@@ -14,6 +14,7 @@ Marks as in [everyday life](slice-of-life.md): shown, maker, guide, ours.
 ## Leave room round the line
 
 - One event and one line for each beat, with the last seconds free of speech. (shown)
+- A short line in a long clip can come back twice, or mumbled. Order a clip as short as the line allows, or say what fills the rest, and write that the line is said once. (maker)
 - A silence between two speakers: give its length in seconds right after the line, then say what the listener does. (guide)
 - In four voiced prompts we mapped, only about a third of the ranges had speech, never more than three in a row. For slower talk, make the range after a line a held listener shot. (ours)
 - Put an important line on a pause with nothing striking right after it. A line shouted into an impact can disappear. (shown)

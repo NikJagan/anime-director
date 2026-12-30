@@ -17,9 +17,20 @@
         "hooks": [
           {
             "type": "command",
-            "command": "p=$(command -v python || command -v python3) && \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" spend claude",
+            "command": "for p in python3 python py; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" spend claude 2>/dev/null && exit 0; done; echo \"Anime Director could not run its spending check, so commands are on hold. The usual cause is Python. Install 3.11 or newer, check that it starts in a new terminal, then open a new session.\" >&2; exit 2",
             "timeout": 15,
             "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for p in python3 python py; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" words claude 2>/dev/null && exit 0; done; exit 0",
+            "timeout": 10
           }
         ]
       }
@@ -29,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "p=$(command -v python || command -v python3) && \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" stop claude",
+            "command": "for p in python3 python py; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" stop claude 2>/dev/null && exit 0; done; exit 0",
             "timeout": 90
           }
         ]
@@ -37,11 +48,11 @@
     ],
     "SessionStart": [
       {
-        "matcher": "startup|resume|clear|compact",
+        "matcher": "startup|resume|clear|compact|fork",
         "hooks": [
           {
             "type": "command",
-            "command": "p=$(command -v python || command -v python3) && \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" start claude",
+            "command": "for p in python3 python py; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" start claude 2>/dev/null && exit 0; done; exit 0",
             "timeout": 15
           }
         ]
@@ -53,7 +64,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "p=$(command -v python || command -v python3) && \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" keep claude",
+            "command": "for p in python3 python py; do \"$p\" \"${CLAUDE_PROJECT_DIR}/tools/hooks.py\" keep claude 2>/dev/null && exit 0; done; exit 0",
             "timeout": 15
           }
         ]

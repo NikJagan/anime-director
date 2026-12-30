@@ -16,7 +16,7 @@ This example illustrates pacing. Adapt the line count to the scene. Read the int
 
 - Bridge time with a repeated shape, object, grip, gesture or sound. A hand tugging cloth outside can become the same hand asleep indoors. Decide what changed between the frames.
 - Give a living background independent movement. Stagger one nearby task, one middle-distance exchange and a distant landmark. Let people react to one another. Smooth motion can come from overlapping timings even in an empty lane.
-- Draw a small plan for repeated sets. Mark entrance, obstacles, camera side, practical light and shadow receiver. Reverse the apparent window order when looking back at the house. A sun visible in opposite views needs a correction.
+- Draw a small plan for repeated sets. Mark who stands or sits where, also at the back, entrance, obstacles, camera side, practical light and shadow receiver. Put the places of the people at the back into the prompt. Reverse the apparent window order when looking back at the house. A sun visible in opposite views needs a correction.
 - For action, name the goal, the failed attempt, the discovery and the decision that changes the result. Map each exchange to a consequence. Establish distance before changing it. Show anticipation, weight transfer, contact, recoil and the lag of hair and cloth. Keep an eye readable when a decision matters.
 - Test a hold at the decisive impact in the edit. Two frames at 24 fps last about 83 ms. Compare with uninterrupted movement. Treat cadence in a prompt as an artistic target and verify the resulting frame timing.
 

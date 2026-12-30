@@ -1,7 +1,7 @@
 """The learning loop: log every result, test a lesson on fresh shots, keep it only if it wins.
 
 Results, reactions and lessons live in the film folder, under Learning/. Only counts and general wording
-ever reach the toolkit (team/lessons.json). Nothing here can approve money, change a pass mark or edit a prompt.
+ever reach the toolkit (team/lessons.local.json, which Git leaves alone). Nothing here can approve money, change a pass mark or edit a prompt.
 """
 import argparse
 import datetime
@@ -18,7 +18,7 @@ import sys
 import records
 
 ROOT = Path(__file__).resolve().parents[1]
-SHARED = ROOT / "team/lessons.json"
+SHARED = ROOT / "team/lessons.local.json"
 # "team" is for lessons about how the agents and the order of work are set up.
 STAGES = [item["name"] for item in json.loads((ROOT / "team/pipeline.json").read_text(encoding="utf-8"))["stages"]] + ["team"]
 CHECKS = ("identity", "line", "acting", "staging", "timing", "sound", "story")

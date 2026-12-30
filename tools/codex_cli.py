@@ -32,7 +32,7 @@ def run(prompt, folder, images=(), write=False, effort="medium", timeout=600):
     with tempfile.TemporaryDirectory() as temp:
         answer = Path(temp) / "answer.txt"
         command = [find(), "exec", "--skip-git-repo-check", "--ephemeral",
-                   "-s", "workspace-write" if write else "read-only", "--effort", effort,
+                   "-s", "workspace-write" if write else "read-only", "-c", f"model_reasoning_effort={effort}",
                    "-C", str(folder), "-o", str(answer)]
         for item in images:
             command += ["-i", str(item)]
