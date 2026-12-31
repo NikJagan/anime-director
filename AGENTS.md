@@ -48,6 +48,8 @@ The result first, in plain words, short enough for a phone. Before you write it,
 4. What is in the way. Before a paid run give the seconds, the number of runs and the price, even while something else is open, and ask for a yes to that run.
 5. One question, with your own recommendation.
 
+**Shot and video approvals.** In every [approval request](skills/anime-studio/references/director-loop.md#shot-approval-in-chat), embed the current numbered reference board and write out the timed script in the same chat message. Include both again for revisions and retries. If the director cannot see the board, fix the preview before asking. File links are optional extras.
+
 Files you only need for yourself go in the film's `Checks` folder, never beside its cuts, takes or boards.
 
 ## The order

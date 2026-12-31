@@ -46,6 +46,8 @@ Put rough poses, spoken timing and scratch sound on a timeline. Test two to four
 
 ### Present one priced run
 
+Include the [reference board and timed script](director-loop.md#shot-approval-in-chat) in the approval message alongside the quote. Show which seconds each run covers.
+
 Use the active project's cost rules. Verify provider terms, billing increments, audio, resolution, supported lengths and optional inputs before proposing live work. Never hard-code old tutorial rates.
 
 | Include | Example of the required specificity |

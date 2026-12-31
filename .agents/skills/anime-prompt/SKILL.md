@@ -38,6 +38,8 @@ This saves a clean frame of a film, without a number on it, to send as a picture
 
 ## What to hand back
 
+When asking for shot or video approval, show the [reference board and timed script](../../../skills/anime-studio/references/director-loop.md#shot-approval-in-chat) together in chat. Embed the numbered image and write out the time ranges before the question.
+
 The prompt as plain text, the pictures in order, the settings, and the riskiest moment with a simpler version of it. If the job was to find out why a take failed, say which line or picture caused it.
 
 **Stop here.** Sending it leaves the computer and may cost money. That needs the director's yes for that exact version and its highest cost.

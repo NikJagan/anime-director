@@ -25,6 +25,26 @@ class Wiring(unittest.TestCase):
                     self.assertEqual((page.parent / link[1]).resolve(),
                                      studio.ROOT / "skills" / skill / "SKILL.md")
 
+    def test_shot_approval_instructions_reach_both_hosts(self):
+        guide = studio.ROOT / "skills/anime-studio/references/director-loop.md"
+        section = guide.read_text(encoding="utf-8").split("## Shot approval in chat\n", 1)[1].split("\n## ", 1)[0]
+        for requirement in ("same chat message", "Embed the actual numbered image",
+                            "Timed script", "finished duration", "seconds generated"):
+            self.assertIn(requirement, section)
+
+        generated = dict(studio.adapters())
+        pages = ["AGENTS.md", "skills/anime-studio/SKILL.md", "docs/kie.md",
+                 "skills/anime-studio/references/scene-and-production.md"]
+        pages.extend(f"{host}/skills/{skill}/SKILL.md" for host in (".agents", ".claude")
+                     for skill in ("anime-board", "anime-prompt"))
+        for path in pages:
+            with self.subTest(path=path):
+                page = studio.ROOT / path
+                text = generated[path] if path in generated else page.read_text(encoding="utf-8")
+                link = re.search(r"\(([^)]+)#shot-approval-in-chat\)", text)
+                self.assertIsNotNone(link)
+                self.assertEqual((page.parent / link[1]).resolve(), guide)
+
     def test_both_apps_get_every_job(self):
         made, jobs = dict(studio.adapters()), studio.workflows()
         self.assertGreaterEqual(len(jobs), 7)

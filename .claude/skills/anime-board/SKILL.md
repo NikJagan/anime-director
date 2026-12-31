@@ -37,6 +37,8 @@ python tools/frames.py board "../My film/Boards/board 2.png" "../My film/take.mp
 
 ## What to hand back
 
+When asking for shot or video approval, show the [reference board and timed script](../../../skills/anime-studio/references/director-loop.md#shot-approval-in-chat) together in chat. Embed the numbered image and write out the time ranges before the question.
+
 The board, then the key:
 
 | No. | File and time | Job, and what it does not decide | Seconds in the shot | Camera side, and who stands where | Hands | Line or sound | Shot, or detail only |

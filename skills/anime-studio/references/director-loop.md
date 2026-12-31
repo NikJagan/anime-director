@@ -37,6 +37,16 @@ The [production map](../../../docs/production-map.md) shows the seven steps, who
 4. When replacing rough boards with a take, compare the **actual** time of the key event, reaction and sound against the plan. Check entry, exit and the next cut. If a final movement lands late, recut or return to the director with the smallest trade-off. Use the [worked example](../../../docs/studio-practice.md#when-a-take-lands-late).
 5. After a decision, update the film’s existing record or [scene sheet](../../../templates/scene.md). Record the version, choice, protected material, affected checks and next open question. Resume from that decision. Keep “show me B” separate from “replace A with B.”
 
+## Shot approval in chat
+
+For each shot or video generation, put these together in the same chat message before asking the director to approve it. Repeat them for a revision or retry, even if the previous message showed a similar version.
+
+1. **Reference board.** Embed the actual numbered image at a readable size. Identify the frames that will appear on screen and the panels that only guide a pose or expression. If the board fails to display, show the numbered panels inline individually. If the director still cannot see them, pause the approval request. A link, PDF, tool preview or earlier message alone is insufficient.
+2. **Timed script.** Write out each time range, the panel it uses, the camera and visible acting, and the exact dialogue with speaker, sound or silence. Include facial changes, reactions and deliberate holds. Make the ranges cover the whole sequence.
+3. **Scope.** State the finished duration and the seconds generated in each run. Account for any time added in editing. When the model clock starts partway through the scene, give the offset. For example, a four-second opening made in the edit plus one sixteen-second generation makes a twenty-second sequence. Scene second 16 is second 12 of that generation.
+
+Ask one clear question about the version shown. Creative approval leaves uploads and spending undecided. For a paid run include the exact prompt and [full quote](scene-and-production.md#present-one-priced-run) before asking for permission.
+
 ## Which checks are automatic?
 
 - **Instructions.** [AGENTS.md](../../../AGENTS.md) and [Anime Studio](../SKILL.md) route each request to the relevant procedure. [Humanizer](../../humanizer/SKILL.md) supports the writing pass. Both hosts use the same source instructions. Specialist role files assign responsibility.
