@@ -17,7 +17,7 @@ So a rushed reaction usually starts in our prompt. We gave it no time, or too li
 
 1. **Give each key reaction its own shot or its own time range.** The cut is the one thing the model keeps, so let a cut protect the pause.
 2. **Ask for what you need on screen, plus a margin.** The [table of pauses](../pacing.md#starting-numbers) has a length to ask for and a length to keep. These are starting points to test.
-3. **One change for each range.** If a range holds a line, a look and a gesture, only the line is safe.
+3. **One change for each range.** If a range holds a line, a look and a gesture, only the line is safe. In the 20 clips 27 of the 731 beats never showed. 24 of those had no seconds of their own, and most were small: a nod, a swallow, a trembling chin.
 4. **Say when the voice stops.** "Her last word ends by 4.2. From 4.2 to 5.7 nobody speaks. She looks at the cup." Then the reaction has a place to be.
 5. **Give the pause something to do.** Breath, a blink, eyes, fingers on cloth. An empty hold gets skipped or filled with an invented move. Other makers saw a short movement played backwards to fill the clip, so give it a last pose or order a shorter clip.
 6. **Put the important beat before the end.** Add a spare second after it that you can lose. Never let the final hold carry the point.

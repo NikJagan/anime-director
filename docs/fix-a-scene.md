@@ -30,6 +30,7 @@ Open the **anime-studio** folder in your app, with your film folder beside it. T
 | "The music jumps at 0:55" | Draws a picture of where the music starts, stops and gets quieter, then moves the place where the song was cut |
 | "I can't hear the punch" | Measures the finished sound at that hit and makes room for it in the song |
 | "Go back to version 4, but keep the new ending" | Starts from version 4 and brings over only the ending |
+| "Two shots look warmer than the rest" | Matches them to the shot you like best in that scene, by skin and one neutral thing. A change the story wants stays, such as a lamp or a memory |
 | "I like the rain shot, keep it" | Writes it on the list of things that must stay |
 | "Would it be better without the last line?" | Tells you what you win and what you lose. Nothing changes. Say "show me both" if you want to see it |
 

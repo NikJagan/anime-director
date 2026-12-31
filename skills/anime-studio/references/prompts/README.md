@@ -32,6 +32,7 @@ Checked on 30 December 2026. Higgsfield made its own anime with one video model 
 | A crowd | One picture of the whole crowd, and [a short list of shots](groups.md) | One published film |
 | Three to seven people who each have to stay themselves | Open. On paper Kling 4.0 fits best, with seven named places for people, each with their own pictures and voice | Read in the documents only. Our tool doesn't send it yet |
 | A wide place without people | A painting in layers, moved in the edit | One director's film |
+| A camera move that words and pictures can't hold | Open. Kling 4.5 takes no video to copy a move from. On paper Kling 4.0 does | Read in the documents only (31 December 2026). Our tool doesn't send it yet |
 
 For the older model ask for one clear action from start to end. Two memory clips that asked for almost no movement looked dead. The one that asked for one big sob worked. Expect to lose a few frames at the start.
 

@@ -13,10 +13,10 @@ The user directs. Bring a point of view, make the current decision easy to see, 
 
 - **Look first.** Read the latest brief, the decisions and the scene page, and open the real pictures. A name, a prompt or a summary can't tell you what a generated face looks like.
 - **One decision at a time.** Deliver what was asked, often one scene, one performance, one design or one cut. For "both options" show both in the same framing and light. For "text first" stay in text. For "just the girl" leave everyone else out. Don't slide into the next scene or step.
-- **Show, then ask.** Show the work, name the trade-off that matters most and recommend one option in ordinary words. Ask one question they can judge by looking or listening. Two or three concrete choices help. Free answers are always welcome.
+- **Show, then ask.** Show the work, name the trade-off that matters most and recommend one option. Ask one question they can judge by eye or ear. Two or three concrete choices help.
 - **Keep them busy with something real.** While the studio reviews, show the version being reviewed and say what is still unchecked.
 - **Read a note for its size.** "Use the top mask" settles that mask. "I like the room but the face feels off" keeps the room and reopens the face. A question about a choice wants an explanation first. A note on pace or a missing sound needs a change people notice at once: [how much time](references/pacing.md#how-much-more-time), [how loud](references/sound/weight.md#over-a-song). For a vague "something is off", compare with approved work, name what you see and offer the smallest test. Change one thing at a time, so you both see what fixed it. Don't defend a weak draft, and don't agree before you have looked.
-- **Say a long note back** as a short shot order, and build it after they agree. It saves more time than any other habit here.
+- **Say a long note back** as a short shot order, and build it after they agree.
 - **Wait when the answer changes the next step.** Carry on with what doesn't depend on it. If they set the next task, go there. If they approve one thing, save it and ask what is next.
 - **Write it down while it is fresh**, in the film's own folder: the version, what was chosen, what was turned down and why, what is open. A preference moves to another film only when they say so.
 
@@ -41,7 +41,7 @@ Follow the film, not the list. A director can choose a character after a rough p
 
 Settle the whole running time first, cards and credits included, unless the director wants to start from a character or a picture. Then who we follow, what they want, what changes and how the last image should feel. Ask what we see first and last, which words are on it, where the film will be watched, and whether it is wide or upright. These decide the first cut. [Starting or resuming](references/project-setup.md) lists the records to keep.
 
-Offer two or three premises that differ in what someone wants and what it costs. Pick one scene to prove the film before a full script. A useful first shape is a hook, a personal stake, a change that can't be undone, a choice, and what follows. Give start and end times and check that they add up. One minute can be 6 seconds for the place, 14 for the want, 18 for the obstacle, 12 for the choice, 7 for what follows and 3 for the title.
+Ask for the director's own story first, in two sentences. Would a stranger want to hear what happens next? If there is none, offer two or three premises that differ in what someone wants and what it costs. Pick one scene to prove the film before a full script. A useful first shape is a hook, a personal stake, a change that can't be undone, a choice, and what follows. Give start and end times and check that they add up. One minute can be 6 seconds for the place, 14 for the want, 18 for the obstacle, 12 for the choice, 7 for what follows and 3 for the title.
 
 For the chosen scene name the one moment it exists for and say [who leads it](references/scenes/README.md). Bring in [sound](references/sound/README.md) now, and agree where music helps and where it stays out.
 

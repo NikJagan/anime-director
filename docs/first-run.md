@@ -65,7 +65,7 @@ Nothing in an existing film is overwritten. Let only one chat at a time change t
 | | The studio asks | Why it comes early |
 |---|---|---|
 | **Runtime** | How long is the whole film, titles and credits too? Where will people watch it, and is it wide or upright? | Everything else has to fit in it, and every picture is drawn in that shape |
-| **Story** | Who do we follow, what changes, what do we see first, and what does the last picture leave us feeling? | The opening has to set up the ending |
+| **Story** | What is your story in two sentences? What do we see first, and what does the last picture leave us feeling? | The opening has to set up the ending |
 | **Look** | How should it be drawn, and what should it never look like? | Every picture gets drawn this way. Bring two or three you like |
 | **Cast** | Who matters, and what does each one want? | The lines are written from what each person wants |
 | **World** | Which places come back? | The studio draws a map, so doors and windows stay where they are |
@@ -78,7 +78,7 @@ Nothing in an existing film is overwritten. Let only one chat at a time change t
 
 | Step | What you see | What you decide | Only this step |
 |---|---|---|---|
-| **Idea** | Two or three stories that cost the hero something different | Which one, and the moment each scene is for | `/anime-ask` three ideas about a lighthouse |
+| **Idea** | Your own story in two sentences, or two or three to pick from | Which one, and the moment each scene is for | `/anime-ask` three ideas about a lighthouse |
 | **Script** | The lines, read aloud with a clock | Which lines stay | `/anime-script-check` |
 | **Look** | One finished picture, then people, places and colours | The style, each person, each place | `/anime-ask` a sheet for my hero |
 | **Storyboard** | A rough reel with grey cards and your voice, then the boards | The timing first, the pictures second | `/anime-ask` a rough reel, then `/anime-board` |

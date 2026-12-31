@@ -74,6 +74,8 @@ Fix a wrong hand in the picture. Words in the prompt won't repair it.
 
 ## 3. Put them on a board
 
+Only one moment, without a cut? Skip the board. Use one full-screen picture as the start picture, leave the INPUT part out and begin the prompt with "One continuous shot, no cut".
+
 ![Six numbered pictures: the train and a small running figure, the run, a hand near the door, the train leaving, the woman alone from behind, and her face](../skills/anime-studio/assets/board-example.svg)
 
 Two pictures across and three down, with a small white number in the top left corner of each and nothing else on it. The numbers are the order in time. This command builds the board, and your own pictures stay as they are. Run it in a terminal in the **anime-studio** folder. It needs FFmpeg, and tells you how to get it if it is missing.
@@ -167,6 +169,8 @@ Crowds are hard for every model we looked at. Show everybody for a second or two
 | The board shows for a moment | Normal. Cut those frames off, with their sound |
 | It zooms out of the first panel | Keep the words "HARD CUT" and "Do not zoom out of a panel" |
 | Cuts you didn't ask for | Look if the word CUT stands only where you want one. For a clip without any cut write "one continuous shot" |
+| The camera goes its own way or hardly moves | Say who it moves with and when it stops: "The camera rises with her and stops when she stands." Draw the view where it ends as one of the pictures |
+| The camera tilts where you wanted a cut | "Cut down to the knife" can mean both. Write "CUT. Close on the knife." |
 | Music you didn't ask for | Write "No music" and say what we hear in its place |
 
 Most of these numbers come from one film, made with Kling 4.5 in December 2026. Test again when the model changes.

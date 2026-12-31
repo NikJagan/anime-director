@@ -37,7 +37,7 @@ The first shows the middle of every shot, numbered. The second shows one take ev
 6. **Clothes, jewellery, wounds, marks.** Count, side and colour. Does a mark come and go? Did something in the story change it?
 7. **Place.** Landmarks, sides, walls, where the light comes from. On one sheet, do doors, lamps and people keep their side, and does anybody grow? On flat ground a level line at the horizon crosses people of one height at the same part of the body. If it doesn't, somebody floats or has shrunk.
 8. **People at the back.** Copies of each other, or somebody nobody asked for?
-9. **Night, lamp and fire.** Did somebody choose the colour of skin and clothes in that light?
+9. **Night, lamp and fire.** Did somebody choose the colour of skin and clothes in that light? Is one shot warmer, darker or cleaner than its neighbours, without a reason in the story? See [match the colours](../../../skills/anime-studio/references/finishing.md#match-the-colours).
 10. **Movement.** Mouths closed when nobody speaks. A frozen drawing, a loop, or somebody who was crouching and now stands? In a long close-up, does the person ever blink, or did somebody choose that?
 11. **Once at normal speed, and once at phone size.** Can you still find the lead?
 

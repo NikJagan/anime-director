@@ -12,6 +12,10 @@ If a cut jumps, compare a cut during the turn with a cut after settling. Check f
 
 Settle the lengths first. The pacing editor's READY comes before the music is fitted, because every later change in time moves each word, hit and phrase after it. After the lock swap a shot only for one of the same length. If picture and sound stop matching near the end, change the picture and leave the mix alone. If the length really has to change, say so, and check time, sound and mix again.
 
+## Match the colours
+
+Do this after the lock. Run `python tools/frames.py shots CUT FOLDER` and look at one scene at a time. Is a shot warmer, darker or cleaner than its neighbours? Match it to the shot the director likes best in that scene, by skin and one neutral thing. Leave a change the story wants, such as a lamp or a memory. If no shot stands out, change nothing.
+
 ## Check the whole pass
 
 1. Compare timed read and actual dialogue, listener response, subtitle reveals and score at normal speed. Check the whole runtime against the director's target. Run `python tools/beats.py cut CUT` and inspect the flagged times. Use [pacing](pacing.md) for line holds.
