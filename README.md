@@ -6,7 +6,7 @@
   <a href="https://youtu.be/4qSFgOh6NvU"><img src="docs/assets/watch-trishul.svg" width="296" alt="Watch TRISHUL on YouTube"></a>
 </p>
 
-I made Trishul, a 3½ minute anime, with this studio of AI agents.
+I made Trishul, an Indian fantasy anime, with this studio of AI agents.
 
 ## Start
 
