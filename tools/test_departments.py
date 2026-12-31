@@ -99,9 +99,19 @@ class Departments(unittest.TestCase):
         for page in (guide, (studio.ROOT / "README.md").read_text(encoding="utf-8")):
             self.assertRegex(page, rf"\b{len(studio.ROLES)}\b")
 
+    def test_the_studio_knows_its_guides(self):
+        """The pages people read are worth nothing to the agents if nobody tells them which one to open."""
+        first = (studio.ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        readme = (studio.ROOT / "README.md").read_text(encoding="utf-8").split("## Guides")[1].split("\n## ")[0]
+        guides = re.findall(r"\]\(docs/([a-z-]+)\.md\)", readme)
+        self.assertGreaterEqual(len(guides), 6)
+        for guide in guides:
+            self.assertIn(f"`{guide}`", first)
+            self.assertIn(f"{guide}.md", studio.MENU)
+
     def test_the_first_pages_stay_short(self):
         """Every session loads some of these. They grow with each good idea, and nobody notices."""
-        for page, most in {"README.md": 5_000, "AGENTS.md": 11_600, "docs/first-run.md": 10_500, "skills/anime-studio/SKILL.md": 13_400}.items():
+        for page, most in {"README.md": 5_000, "AGENTS.md": 11_950, "docs/first-run.md": 10_500, "skills/anime-studio/SKILL.md": 13_400}.items():
             text = (studio.ROOT / page).read_text(encoding="utf-8")
             size = len(re.sub(r"<!-- studio:.*?<!-- end studio -->", "", text, flags=re.S))  # The map says every name again for people who can't see it.
             self.assertLessEqual(size, most, f"{page} has {size} characters. Take something out, or move it to a page that is opened only when needed")

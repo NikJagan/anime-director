@@ -32,6 +32,7 @@ Take the row that fits and open only its page. If the director names a specialis
 | What we should hear first, and where silence | `anime-sound-director` | `anime-mix-checker` | [Sound](../../../skills/anime-studio/references/sound/README.md) |
 | Titles, credits, a teaser | `anime-picture-editor` | `anime-pacing-editor` | [Titles](../../../skills/anime-studio/references/posters-and-titles.md) |
 | A poster, a thumbnail, a logo | `anime-layout-director` | `anime-style-reviewer` | [Posters](../../../skills/anime-studio/references/posters-and-titles.md) |
+| How to do it themselves, or what a word means | You, without a specialist | Nobody | [The guides](../../../README.md#guides). Read the one that fits and answer from it |
 | An opinion on the whole film | `anime-story-editor` | `anime-script-doctor` | [Whole film](../../../skills/anime-studio/references/whole-film.md) |
 
 ## Steps

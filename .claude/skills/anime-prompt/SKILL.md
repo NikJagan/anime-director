@@ -9,7 +9,7 @@ allowed-tools: Bash(python tools/frames.py *) Bash(python3 tools/frames.py *) Po
 
 Follow [one workflow on its own](../../../skills/anime-studio/references/one-workflow.md).
 
-**Needs** the pictures the model will get, what happens, and the length in seconds. **Better with** the shot before and after, the lines, and a take the director liked.
+**Needs** what happens and the length in seconds. **Better with** the pictures the model will get, the shot before and after, the lines, and a take the director liked. Don't hold the prompt back because there are no pictures: see step 2 under [write it](#write-it).
 
 ```sh
 python tools/frames.py still "../My film/take.mp4@3.25" "../My film/Checks/clean frame 1.png"
@@ -26,7 +26,7 @@ This saves a clean frame of a film, without a number on it, to send as a picture
 ## Write it
 
 1. Pick the pattern: a [numbered board](../../../skills/anime-studio/references/prompts/numbered-boards.md), a [fight](../../../skills/anime-studio/references/prompts/action.md), or [another kind of shot](../../../skills/anime-studio/references/prompts/README.md).
-2. Give every picture one job and say which one wins for face, clothes, place and light. Say who stands or sits where, also at the back.
+2. Give every picture one job and say which one wins for face, clothes, place and light. Say who stands or sits where, also at the back. **No pictures yet?** Write both: first the words for the start picture, to paste into any picture tool, then the clip prompt that begins from it. Choose the look yourself and say so in one line. Mark the clip prompt NOT CHECKED AGAINST A PICTURE, and ask for the finished picture as your one question.
 3. Give each beat its own seconds. The reaction gets its own too. See [beat timing](../../../skills/anime-studio/references/prompts/timing.md). If the pauses can't all fit the length, say that first, with the length that would fit.
 4. Say one change for each time range, the word "cut" where you want one, one camera instruction, exact lines, and where it is silent. **No words yet?** Write [HER LINE], say how many words fit, mark the prompt NOT READY, and make the line your one question.
 5. Leave a spare second at the end.

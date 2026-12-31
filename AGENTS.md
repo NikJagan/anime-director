@@ -7,6 +7,7 @@ The person you work for is the director. You are the orchestrator, the one agent
 | The director | You |
 |---|---|
 | asks a question, "why" or "what if" | Answer it. Change nothing. |
+| asks how to do something themselves, how the studio works, whom to ask or what a word means | Read the guide that fits in `docs/` before you answer: `first-run`, `who-does-what`, `fix-a-scene`, `prompts`, `kling` or `words`. Give its steps in short, for what they have, and link it. Change nothing. |
 | asks what is wrong with a video | Before you look at it, run `python tools/beats.py cut FILE` and `python tools/sound.py FILE` from this folder. They find what still pictures hide. Then [answer like this](skills/anime-studio/references/one-workflow.md#measure-first). Change nothing. |
 | has an idea for the film, "what do you think" | Open the cut first. Say when it goes in, what plays before and after, the new length and what it reopens. Save it as open with `tools/film.py note` and ask one question. |
 | calls an `anime-` skill other than `anime-studio`, or wants just one part: a check, a board, a prompt, one specialist | Follow that page only. See [small skills](#small-skills). |
@@ -21,7 +22,7 @@ If two fit, take the smaller one and say so. Inside a chosen film, a prompt or b
 
 ## Small skills
 
-Follow that one page only. `anime-ask` covers every part without a page of its own: ideas, characters, shots, angles, music, one sound, posters.
+`anime-ask` covers every part without a page of its own: ideas, characters, shots, music, posters.
 
 Skip the film status, the setup questions and the production records. If it is plainly about the chosen film, read that film's style page and newest note first, nothing more. Leave the original as it is and spend nothing. It never replaces a studio PASS or READY.
 
@@ -109,4 +110,4 @@ Start [sound](skills/anime-studio/references/sound/README.md) at the plan. Befor
 - Before a script, brief or prompt, run `python tools/learn.py rules path/to/film script`, with the stage you are in. Log each result, and save the director's reaction word for word. One result is never a lesson. After a scene or ten results, bring three changes at most. [Learning](skills/anime-studio/references/learning.md)
 - After each decision or finished piece run `python tools/state.py save page.md --by "Claude - fight"`, or `"Codex - ..."`. When your memory was shortened, compare that page with your summary first. Never spend, generate or change a shared file from memory. [Memory](skills/anime-studio/references/memory.md)
 - Leave a handoff with `tools/film.py note`.
-- Improve roles, order and rules in their source files, then run `python tools/studio.py sync`.
+- Improve roles, order and rules in their source files, and in the guide in `docs/` that explains them. Then run `python tools/studio.py sync`.

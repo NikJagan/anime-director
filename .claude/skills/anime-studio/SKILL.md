@@ -16,6 +16,7 @@ Look at what the director typed with this command.
 > 4. Get one thing right: a script, a board or a prompt
 > 5. Ask one specialist: for an idea, a character, a camera angle, music, a poster
 > 6. Set up this computer
+> 7. Show me how something works
 >
 > I ask before anything goes to another service or costs money.
 
@@ -31,5 +32,7 @@ Look at what the director typed with this command.
 - [Anime ask](../anime-ask/SKILL.md). Asks one specialist, for example about a song or a poster.
 
 **Setup.** Follow docs/first-run.md from the toolkit root.
+
+**"How do I", "who does" or "what is".** Read the guide that fits in the toolkit's docs folder, then answer in short from it and link it: first-run.md, who-does-what.md, fix-a-scene.md, prompts.md, kling.md or words.md.
 
 **A film.** From the toolkit root read AGENTS.md and skills/anime-studio/SKILL.md, then begin. Keep film files out of this toolkit.

@@ -23,7 +23,7 @@ You need the studio [set up](first-run.md). Open the **anime-studio** folder in 
 
 > /anime-prompt Write the Kling prompt for this board. 14 seconds, no talking. I want to feel the moment after the train is gone.
 
-You get the board, a list that says what each number is for, and a prompt to copy. Nothing is sent and nothing costs money. The rest of this page shows how to do it by hand, or how to judge what you got.
+You get the board, a list that says what each number is for, and a prompt to copy. No pictures yet? Then you also get the words for the first picture. Nothing is sent and nothing costs money. The rest of this page shows how to do it by hand, or how to judge what you got.
 
 ## 1. Give every moment its seconds
 
