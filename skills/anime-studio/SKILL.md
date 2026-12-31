@@ -57,6 +57,8 @@ Then build only [the sheets](references/design-sheets.md) the script needs: the 
 
 ### 4. Storyboard
 
+For every reference board or storyboard, including revisions, follow [`/anime-board`](../anime-board/SKILL.md). Use [`/anime-prompt`](../anime-prompt/SKILL.md) for every still or video prompt, including missing keyframes and edits. Apply both inside the film workflow even if the director didn't name them. Keep film checks and approvals in force. Deliver the numbered sheet, its separate key and the exact prompts with ordered references and settings. A presentation page is optional.
+
 When distance, height or a camera move matters, [block it in 3D](references/blocking.md) so the director can try angles before anything is drawn.
 
 Decide what each shot is for with [choosing shots](references/shot-selection.md), and keep [one card](references/scene-and-production.md#shot-card-for-the-reviewed-script) for each. Look for the place where one held wide says more than five cuts, and check [what the model does badly](references/prompts/README.md#what-to-give-the-video-model-and-what-to-keep-from-it). Then play the list as a rough reel, with grey cards or sketches and your own voice: `python tools/frames.py reel`. Let the director watch it, then somebody who knows nothing about it. Ask only: what happened? Change times now, while they are free. Draw the [numbered boards](references/prompts/numbered-boards.md) after that.

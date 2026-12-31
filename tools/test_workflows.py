@@ -14,6 +14,17 @@ import studio
 
 
 class Wiring(unittest.TestCase):
+    def test_film_entry_points_route_boards_and_prompts(self):
+        for path in ("AGENTS.md", "skills/anime-studio/SKILL.md"):
+            page = studio.ROOT / path
+            text = page.read_text(encoding="utf-8")
+            for skill in ("anime-board", "anime-prompt"):
+                with self.subTest(path=path, skill=skill):
+                    link = re.search(r"\[`/" + skill + r"`\]\(([^)]+)\)", text)
+                    self.assertIsNotNone(link)
+                    self.assertEqual((page.parent / link[1]).resolve(),
+                                     studio.ROOT / "skills" / skill / "SKILL.md")
+
     def test_both_apps_get_every_job(self):
         made, jobs = dict(studio.adapters()), studio.workflows()
         self.assertGreaterEqual(len(jobs), 7)

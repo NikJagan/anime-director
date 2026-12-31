@@ -22,6 +22,10 @@ If two fit, take the smaller one and say so. Inside a chosen film, a prompt or b
 
 ## Small skills
 
+Always use [`/anime-board`](skills/anime-board/SKILL.md) for reference boards and storyboards and [`/anime-prompt`](skills/anime-prompt/SKILL.md) for still and video prompts. This includes drafts, revisions, checks and work inside a film, even when the director doesn't name a skill. For a combined request, prepare any missing pictures through the still prompt and picture checks, build the numbered board and its separate key, then write the timed prompts against the exact pictures in order. A presentation page may accompany these files. It cannot replace them.
+
+Inside a film, use the skills' craft steps and deliverables with the film's records, department checks, independent reviews and approval gates. Only standalone jobs use the shortcuts below.
+
 `anime-ask` covers every part without a page of its own: ideas, characters, shots, music, posters.
 
 Skip the film status, the setup questions and the production records. If it is plainly about the chosen film, read that film's style page and newest note first, nothing more. Leave the original as it is and spend nothing. It never replaces a studio PASS or READY.
